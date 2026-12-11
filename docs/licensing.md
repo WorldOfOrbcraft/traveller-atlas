@@ -62,6 +62,24 @@ how the site follows them.
   reference index with credits rather than redistributing the files, but if a data author objects the sector is
   removed (one line in `scripts/sectors.ts`'s box or a filter in `fetch-travellermap.ts`).
 
+## robots.txt · robots 核对
+
+Checked 2026-12-11 (核对日期), robots.txt only; no page was fetched for this check.
+
+| Source | robots.txt | Result | Use |
+|---|---|---|---|
+| Traveller Map | <https://travellermap.com/robots.txt> | disallowed: `User-agent: *` with `Disallow: /api/`, `/data`, `/data/`, `/admin/`; no rule names AI agents (no ClaudeBot, GPTBot or ai-train lines) | sector data fetched once at build time from `/api/universe`, `/api/sec` and `/api/metadata` (`scripts/fetch-travellermap.ts`) |
+| Mongoose Publishing | <https://www.mongoosepublishing.com/robots.txt> | allowed: `User-agent: *` `Allow: /`; disallows only cart, checkout, account and admin paths; no AI-agent rule | the Fair Use Policy text, read by hand |
+| Shopify CDN (the policy PDF) | <https://cdn.shopify.com/robots.txt> | allowed: disallows two script patterns only | the policy PDF, read by hand |
+
+**Open item for the owner (robots):** Traveller Map's robots.txt disallows `/api/` for every crawler, while its API page
+says "All of these APIs may be called by other applications." and asks to be told. robots.txt addresses crawlers; this
+site is not one (a fixed list of 43 sectors, sequential requests with a pause, once, into a git-ignored cache), and the
+rule is not a refusal of AI agents, so the common rule of these sites (do not fetch from sources that refuse AI agents)
+does not exclude it. Still, the two statements pull different ways: the cache was not refreshed for this check, and
+before deploying the owner should either confirm the use with the maintainer (the notification above) or move the
+fetch off the deploy build (Vercel's `buildCommand` runs `bun run fetch` on an empty cache).
+
 ## 3. Conclusion · 结论
 
 Category 2 (official fan policy). The policy explicitly allows non-commercial fan web pages with the notice, so the
