@@ -1,0 +1,21 @@
+{
+  "id": "vargr-extents",
+  "kind": "polity",
+  "title": { "en": "Vargr Extents", "zh": "瓦格尔边区" },
+  "summary": {
+    "en": "The Vargr Extents is a region of Vargr-ruled worlds and states lying coreward of the Imperium, where clan leadership is decided by charisma and corsair raiding has a long history.",
+    "zh": "瓦格尔边区是位于帝国星区向心方向的瓦格尔人统治世界与国家的区域，领导权由个人魅力决定，私掠（corsair）行动历史悠久。"
+  },
+  "body": {
+    "en": "The Vargr Extents is the region of Vargr-ruled worlds and states that lies coreward of the Third Imperium. The Vargr were created by the Ancients from Terran wolf-like canines. Their homeworld is Lair, in the Provence sector outside this atlas's map. The Ancients destroyed themselves in the Final War and left ruins across charted space.\n\nLeadership among the Vargr is decided by charisma, so a Vargr who can hold followers gains power and one who loses them falls. States form and fall quickly. The Extents is therefore better described as a region of many rival polities than as a single state, and its political map changes often.\n\nThe Julian Protectorate, a multi-species polity of humans and Vargr trailing the Imperium, lies on the far side of the Imperium from the Extents. The Vargr are famous corsairs. Raiding shipping and worlds has been a central part of their history, and the Vargr fought as allies of the Zhodani in the Frontier Wars against the Imperium.\n\nVargr polities are not one bloc, and each has its own relations with the Imperium. The Alien Module 2: Vargr sourcebook describes the clans, the common customs and the main polities in more detail than this outline, so it is the best next step for a reader who wants the Vargr's institutions and history.",
+    "zh": "瓦格尔边区是位于第三帝国向心方向、由瓦格尔人统治的世界与国家所组成的区域。瓦格尔人是远古者（Ancients）以地球上类似狼的犬科动物改造而成的种族，其母星为 Lair，位于本图集地图之外的 Provence 星区。远古者在终极战争中自我毁灭，在已探索空间中留下了大量遗迹。\n\n瓦格尔人的领导权由个人魅力决定，能够聚拢追随者的人便获得权力，失去追随者的人则会倒台。国家的兴起与覆灭都很快。因此，边区更适合被理解为由众多相互竞争的政体组成的区域，而非单一国家，其政治版图也经常变化。\n\n瓦格尔人以私掠者闻名。对航运和世界的劫掠是其历史的核心部分，瓦格尔人也曾在对抗帝国的边境战争中作为佐丹尼的盟友参战。\n\n边区与帝国的关系并不一致。瓦格尔政体并非一个整体，各自与帝国的关系也各不相同。朱利安保护国是多种族国家，其中包括瓦格尔人，位于帝国的后方，与位于帝国向心方向的瓦格尔边区分处帝国两侧。《Alien Module 2: Vargr》比本文的概述更详细地介绍了氏族、共同习俗与主要政体，有意深入了解瓦格尔制度与历史的读者可以从此书开始。"
+  },
+  "sources": [
+    { "title": "Alien Module 2: Vargr", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 }
+  ],
+  "related": ["third-imperium", "vargr", "client-states-and-non-aligned", "scout-service", "imperial-navy", "zhodani-consulate", "ancients", "frontier-wars"],
+  "pending": [
+    { "en": "The list of the Extents' main polities, and which of them trade with or raid the Imperium in 1105, is to be checked against the Vargr Alien Module and Traveller Map.", "zh": "瓦格尔边区主要政体的名单，以及其中哪些在 1105 年与帝国通商或劫掠，需对照瓦格尔《Alien Module》与 Traveller Map 核实。" }
+  ]
+}

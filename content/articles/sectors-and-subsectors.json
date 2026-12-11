@@ -1,0 +1,41 @@
+{
+  "id": "sectors-and-subsectors",
+  "kind": "concept",
+  "title": {
+    "en": "Sectors and subsectors",
+    "zh": "星区与星分区"
+  },
+  "summary": {
+    "en": "The space of the Third Imperium is divided into sectors, and each sector is divided into sixteen subsectors. Sectors are the large map regions, while subsectors are the units travellers often use when naming a location.",
+    "zh": "第三帝国的空间划分为星区，每个星区再分为十六个星分区。星区是地图上的大区域，星分区则是旅行者提及某地时常用的单位。"
+  },
+  "body": {
+    "en": "The map of the Third Imperium uses a hexagonal grid in which each hex is one parsec across. A sector is a block of 32 by 40 hexes with a name such as Core, Spinward Marches or Solomani Rim. This atlas covers 43 official sectors and 17,383 worlds from the M1105 Second Survey data, so the sector is the largest unit a reader meets on the map.\n\nEvery sector divides into sixteen subsectors in a four-by-four grid, each covering 8 by 10 hexes. A subsector is often named after an important world within it and may have a capital that serves as the local centre of administration and trade. The Spinward Marches sector capital is Mora at Spin 3124, and Regina, Rhylanor, Lunion and Glisten are among its subsector capitals.\n\nA world's location is written as the sector name followed by four digits, such as Core 2118 or Spin 1910. The first two digits give the column and the last two give the row, so a position is found by reading across the map and then down. Atlas links use the same format. Imperial domains are political regions rather than map units, so keep the two systems apart when following a world's history. Spin 1910 is therefore column 19, row 10.\n\nThe atlas's world data comes from the Second Survey, and its coordinates use the same grid as the survey crews who recorded each world. Each hex is one parsec across, so a one-parsec jump takes a ship from one hex to a neighbouring one. A location written with the sector name and four digits therefore always points to the same place on the map. The Second Survey data is the reference for every world in the atlas, so the sector maps are the reader's main way of moving between worlds.",
+    "zh": "第三帝国的地图以六角格网络绘制，每个六角格宽一秒差距，秒差距是恒星之间距离的基本单位。一个星区是 32 乘 40 个六角格的区块，各有名字，例如核心星区（Core）、旋臂边境（Spinward Marches）或索罗曼尼边缘（Solomani Rim）。本图集依据 M1105 年第二次勘测的数据，涵盖 43 个官方星区与 17,383 颗世界，星区因此是读者在地图上遇到的最大单位。\n\n每个星区都细分为十六个星分区，排列成四乘四的网格，每个星分区覆盖 8 乘 10 个六角格。星分区常以其中一颗重要世界命名，也可能设有首府，作为当地的行政与贸易中心。旋臂边境的星区首府是 Spin 3124 的摩拉（Mora），雷吉纳（Regina）、里兰诺（Rhylanor）、伦尼恩（Lunion）和格利斯滕（Glisten）则是其中若干星分区的首府。\n\n一颗世界的位置写作星区名加四位数字，例如 Core 2118 或 Spin 1910。前两位数字是列，后两位是行，因此在地图上先横向、再纵向即可找到位置。本图集的链接也采用同一格式。帝国的领地（domain）是政治区域，而非地图单位，读者在追溯某颗世界的历史时应将两套体系分开。因此 Spin 1910 位于第 19 列第 10 行。\n\n本图集的世界数据来自第二次勘测，其坐标与勘测船员记录各世界时所用的网格相同。每个六角格宽一秒差距，因此一次一秒差距的跃迁会把飞船从一个六角格带到相邻的六角格。以星区名加四位数字书写的位置，因此总是指向地图上的同一地点。第二次勘测的数据是本图集中每颗世界的参照，因此星区地图是读者在世界之间移动的主要途径。"
+  },
+  "related": [
+    "uwp",
+    "world-capital",
+    "world-regina",
+    "xboat-network",
+    "imperial-domains"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data (Second Survey)"
+    }
+  ],
+  "pending": [
+    {
+      "en": "Subsectors are said to be often named after an important world within them; the naming convention is to be checked.",
+      "zh": "星分区常以其中的重要世界命名，这一命名惯例待核对。"
+    }
+  ]
+}

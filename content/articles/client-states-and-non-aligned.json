@@ -1,0 +1,21 @@
+{
+  "id": "client-states-and-non-aligned",
+  "kind": "concept",
+  "title": { "en": "Client States and Non-Aligned Powers", "zh": "附庸国与不结盟势力" },
+  "summary": {
+    "en": "Client states depend on a larger power for protection, trade or support and accept its influence over their foreign policy, while non-aligned powers keep their independence and avoid formal alliances.",
+    "zh": "附庸国依赖更强大的势力获得保护、贸易或支持，并接受其对外交政策的影响；不结盟势力则保持独立，避免结成正式同盟。"
+  },
+  "body": {
+    "en": "The politics of the M1105 region are not made up only of empires and their open enemies. Two categories help explain the states that fall between them. A client state depends on a larger power for protection, trade or support, and in return it accepts that power's influence over its foreign policy, often over some internal affairs too. A non-aligned power keeps its independence and declines a formal alliance with any great power.\n\nThe line between the two is not always sharp. A client may be formally independent while bound by trade and security agreements, and a non-aligned power may trade heavily with its larger neighbours. Taking a side in a war does not by itself make a state a client. The Sword Worlds Confederation sided with the Zhodani in the Fifth Frontier War, which begins in 1107, but that wartime choice is not the same as a standing dependence.\n\nFor the Third Imperium, client states extend its influence beyond its borders without full incorporation. They can give the frontier a buffer, a market for Imperial goods and a source of support against rival powers. Non-aligned states are harder to predict. The Imperium, like its rivals, has to win them through diplomacy and trade rather than command. The Zhodani Consulate, which contests the Spinward Marches with the Imperium, is a rival rather than a client.\n\nThe Julian Protectorate shows the independent end of the range. The Julian War (175–191) ended without Imperial conquest, and the Protectorate remains independent, trailing of the Imperium. A state can keep that independence for centuries, so its place on the map depends on its record of agreements rather than on a fixed label.",
+    "zh": "1105 年代该地区的政治并非只由帝国及其公开的敌人构成。有两个类别有助于理解介于两者之间的国家。附庸国依赖更强大的势力获得保护、贸易或支持，作为交换，它接受该势力对其外交政策的影响，有时也包括部分内政。不结盟势力则保持独立，拒绝与任何强国结成正式同盟。\n\n两者之间的界限并不总是清晰。附庸国可能在形式上保持独立，却受贸易与安全协议的约束；不结盟势力也可能与较大的邻国有大量贸易往来。参与一场战争本身并不会使一个国家成为附庸。剑世界联邦在 1107 年爆发的第五次边境战争中站在佐丹尼一边，但这种战时的选择并不等同于长期的依附关系。\n\n对于第三帝国而言，附庸国使其影响力超越国界，却无需完全吞并。它们可以为边境提供缓冲，为帝国商品提供市场，并在对抗敌对势力时提供支持。不结盟国家则更难预测，帝国与其竞争者一样，必须通过外交与贸易而非命令来争取它们。佐丹尼执政国与帝国争夺旋臂边境，是对手而非附庸。\n\n朱利安保护国代表了范围中独立的一端。朱利安战争（175–191）以帝国未能征服告终，保护国至今保持独立，位于帝国的后方。一个国家可以保持这种独立数百年，因此它在地图上的位置取决于其协议记录，而非某个固定的标签。"
+  },
+  "sources": [
+    { "title": "The Third Imperium", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 }
+  ],
+  "related": ["third-imperium", "imperial-domains", "zhodani-consulate", "aslan-hierate", "solomani-confederation", "vargr-extents", "sword-worlds-confederation", "darrian-confederation", "julian-protectorate", "fifth-frontier-war"],
+  "pending": [
+    { "en": "Which states were formally tied to the Third Imperium as client states in 1105 is not settled by the atlas data and is to be checked against the sourcebooks before the article names any of them.", "zh": "1105 年哪些国家与第三帝国存在正式的附庸关系，图集数据中尚未确定，在本文列出任何附庸国之前需对照资料书核实。" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ancients",
+  "kind": "species",
+  "title": {
+    "en": "Ancients",
+    "zh": "远古者（Ancients）"
+  },
+  "summary": {
+    "en": "The Ancients were a starfaring culture descended from the Droyne, active about 300,000 years ago. They destroyed themselves in the Final War, and their ruins lie across charted space.",
+    "zh": "远古者（Ancients）是源自德罗因的星际文明，活跃于约30万年前。他们在最终战争（Final War）中自我毁灭，遗迹遍布已探明的星空。"
+  },
+  "body": {
+    "en": "The Ancients were a starfaring culture descended from the Droyne. About 300,000 years ago they were led by a figure called Grandfather, and they took humans from Terra and transplanted them to many worlds. They also uplifted the Vargr from Terran wolf-like canines, so the Vargr owe their origin to them.\n\nThe Ancients destroyed themselves in the Final War. Their ruins survive across charted space, and some of the machines and structures found there have purposes that are not fully understood.\n\nThe Ancients appear in the histories of several species. The Droyne are their ancestral people, the Vargr owe their origin to Ancient uplift, and the spread of humaniti across the galaxy began with the Ancients' transplantation.",
+    "zh": "远古者（Ancients）是源自德罗因的星际文明。约30万年前，他们由一位名为Grandfather的领袖带领，将人类从地球（Terra）带走，移居到许多星球上。他们还把地球上的类狼犬科动物提升为智慧种族，即瓦格尔（Vargr），因此瓦格尔的起源可归于远古者。\n\n远古者在最终战争中自我毁灭。他们的遗迹遍布已探明的星空，其中一些机械与结构的用途尚未完全弄清。\n\n远古者的历史牵连着多个物种。德罗因是他们的祖先民族，瓦格尔的起源来自远古者的提升，人类在银河中的散布则始于远古者的移居。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "droyne",
+    "hivers"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ]
+}

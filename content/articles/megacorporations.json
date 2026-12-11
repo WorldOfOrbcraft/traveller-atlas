@@ -1,0 +1,40 @@
+{
+  "id": "megacorporations",
+  "kind": "organisation",
+  "title": {
+    "en": "Megacorporations",
+    "zh": "巨型企业"
+  },
+  "summary": {
+    "en": "Megacorporations are enormous companies that operate across many worlds and sectors, with trade, manufacturing and shipping interests that can rival those of some governments.",
+    "zh": "巨型企业是跨越众多世界和星区经营的庞大公司，其贸易、制造与航运业务可与部分政府相匹敌。"
+  },
+  "body": {
+    "en": "Megacorporations are the largest commercial organisations in the Third Imperium. They trade and manufacture across many worlds and sectors, and their interests include shipping, manufacturing and trade alike. Their size gives them influence over local economies, and a world that depends on a single corporation may find its fortunes rise and fall with that firm's choices. Their interests reach the same starports, shipping lanes and worlds that governments, merchants and Scouts all use.\n\nThe setting names thirteen: Tukera Lines, General Products, Ling-Standard Products, Instellarms, Sharurshid, Makhidkarun, Naasirka, SuSAG, Hortalez et Cie, Delgado Trading, Sternmetal Horizons, Zirunkariish and GSbAG. Ling-Standard Products, often shortened to LSP, is among the best known and works across a broad range of goods. Each corporation has its own home sector, products and rivals, and a dispute between two firms can spread across several worlds. Each entry is a starting point for a world's history rather than a complete account of a firm.\n\nMegacorporations sit between the state and the market. They are not governments, but they can shape policy, fund ventures a government might not attempt and employ large numbers of people. For travellers they are a source of jobs, contracts and rivalries, and a corporate agent can open doors that a noble or an official cannot. A dispute over one shipping contract can draw in a family, a Scout route and a naval escort. Their interests reach the same worlds as the Scouts and the Navy, so a referee can bring a corporate agent into any of those stories.\n\nFor a reader of this atlas, corporations matter most where a world's history depends on them, and a firm's name on a cargo is a prompt to look up its home sector and products before drawing conclusions about a route. Rivalries are a common source of plots, since a company that loses a contract on one world may pursue the same supplier elsewhere.",
+    "zh": "巨型企业是第三帝国中规模最大的商业组织。它们在众多世界和星区之间从事贸易与制造，业务范围包括航运、制造和贸易等。规模使其对当地经济具有影响力，一个依赖单一企业的世界，其命运可能随该企业的选择而起伏。它们的业务触及政府、商人和侦察员所共同使用的星港、航线与世界。\n\n设定中提到的巨型企业共十三家：Tukera Lines、General Products、Ling-Standard Products、Instellarms、Sharurshid、Makhidkarun、Naasirka、SuSAG、Hortalez et Cie、Delgado Trading、Sternmetal Horizons、Zirunkariish 与 GSbAG。其中 Ling-Standard Products，常简称为 LSP，最为人熟知，业务遍及多种货物。每家企业都有自己的总部星区、产品和对手，两家公司之间的争端可能波及多个世界。每个条目都是了解一个世界历史的起点，而非对某家公司的完整记述。\n\n巨型企业处于国家与市场之间。它们不是政府，却能影响政策，资助政府未必愿意尝试的项目，并雇用大量人员。对旅行者而言，它们是工作、合同与竞争的来源，一名企业代理人有时能打开贵族或官员无法打开的大门。一宗航运合同的争端，就可能牵连一个家族、一条侦察航线和一支海军护航舰队。它们的业务与侦察局和海军所及的世界相同，因此主持人可以把企业代理人带入任何一个相关故事。\n\n对本图集的读者而言，企业最重要之处在于一个世界的历史依赖它们的地方。货物上的企业名称，是提醒读者在对某条航线下结论之前，先查看其总部星区与产品。企业间的竞争是常见的情节来源，因为在一个世界丢失合同的公司，可能会在别处追查同一供应商。"
+  },
+  "related": [
+    "imperial-nobility",
+    "starports",
+    "trade-codes",
+    "third-imperium",
+    "scout-service"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing"
+    }
+  ],
+  "pending": [
+    {
+      "en": "The home sector and main products of Ling-Standard Products are to be checked.",
+      "zh": "Ling-Standard Products 的总部星区与主要产品，待核对。"
+    }
+  ]
+}

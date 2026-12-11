@@ -1,0 +1,36 @@
+{
+  "id": "hivers",
+  "kind": "species",
+  "title": {
+    "en": "Hivers",
+    "zh": "海弗（Hivers）"
+  },
+  "summary": {
+    "en": "The Hivers are six-limbed, radially symmetric sophonts organised in a decentralised Hiver Federation. They prefer manipulation to war, and their homeworld Guaran lies outside this atlas.",
+    "zh": "海弗（Hivers）是六肢、辐射对称的智慧生物，社会组织为分散化的海弗联邦（Hiver Federation）。他们更偏好操纵而非战争，其母星瓜兰（Guaran）位于本图集之外。"
+  },
+  "body": {
+    "en": "The Hivers are sophonts with six limbs and radial symmetry, so their bodies have no single front or back. Their society is a decentralised Hiver Federation, which means that authority is spread across its communities rather than concentrated in one centre. Their homeworld, Guaran, lies outside this atlas.\n\nThe Hivers prefer manipulation to war. Their influence is therefore more likely to appear in dealings with other species than in battle.\n\nOther species often misread the Hivers, and the decentralised federation is one reason, since a human looking for a single Hiver leader may not find one. Whether the Hivers predate humaniti is not yet settled, and that claim is pending. This atlas does not set out their history or the scale of their presence in the Imperium.",
+    "zh": "海弗（Hivers）是六肢、辐射对称的智慧生物，身体没有唯一的前后之分。他们的社会是分散化的海弗联邦（Hiver Federation），权力分布于各个社群之间，而非集中于某一中心。其母星瓜兰（Guaran）位于本图集之外。\n\n海弗更偏好操纵而非战争，因此他们的影响更可能出现在与其他物种的交往中，而不是战场上。\n\n其他物种常误解海弗，分散化的联邦结构便是原因之一：寻找单一海弗领袖的人类可能根本找不到这样的人物。海弗是否早于人类存在，尚无定论，该说法列为待核对事项。本图集未说明海弗的历史，也未说明他们在帝国中的存在规模。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "droyne",
+    "ancients",
+    "kkree"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ],
+  "pending": [
+    {
+      "en": "Whether the Hivers predate humaniti is to be checked against the source books.",
+      "zh": "海弗是否早于人类存在，须对照原始资料核对。"
+    }
+  ]
+}

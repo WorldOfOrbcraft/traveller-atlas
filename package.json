@@ -1,0 +1,36 @@
+{
+  "name": "traveller-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "fetch": "bun scripts/fetch-travellermap.ts",
+    "data": "bun scripts/site-data.ts",
+    "dev": "bun run data && vite",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
+    "build": "bun run data && bun run typecheck && vite build",
+    "precompress": "bun scripts/precompress.ts",
+    "test": "bun test tests",
+    "perf:size": "bun scripts/perf-size.ts",
+    "perf": "bun scripts/perf.ts",
+    "smoke": "bun scripts/smoke.ts",
+    "check": "bun run build && bun run test && bun run perf:size && bun scripts/vercel-json.ts --check"
+  },
+  "dependencies": {
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.15.9.tgz",
+    "d3-geo": "3.1.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/d3-geo": "^3.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "playwright-core": "1.65.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
+}

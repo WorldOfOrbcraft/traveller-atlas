@@ -1,0 +1,39 @@
+{
+  "id": "solomani",
+  "kind": "species",
+  "title": {
+    "en": "Solomani",
+    "zh": "索罗曼尼人（Solomani）"
+  },
+  "summary": {
+    "en": "The Solomani are the humans of Terra, who place Terran descent at the centre of their identity. Their Solomani Confederation fought the Imperium in the Solomani Rim War of 990 to 1002.",
+    "zh": "索罗曼尼人（Solomani）是地球（Terra）上的人类，以地球血统为身份认同的核心。他们的索罗曼尼联邦（Solomani Confederation）在990年至1002年的索罗曼尼边缘战争中与帝国交战。"
+  },
+  "body": {
+    "en": "The Solomani are the humans of Terra. Their culture centres on Terran descent, and the Solomani Movement holds that Terran humans are superior to other human peoples. That belief shapes Solomani politics and their dealings with the Third Imperium. Terra is hex 1827 in the Solomani Rim sector, and its starport is rated A, the highest grade.\n\nThe Solomani Confederation grew out of the Imperium's Solomani Sphere. It broke away and fought the Solomani Rim War against the Imperium from 990 to 1002. The Imperium won, took Terra in 1002, and by 1105 Terra lies within the Domain of Sol. The Confederation itself lies further rimward and spinward of Terra.\n\nSolomani history is bound up with the Terran past. Terrans won the Interstellar Wars of -2408 to -2219 against the Ziru Sirka, and under the Rule of Man, proclaimed in -2204, they governed the former Vilani empire until it collapsed in -1776. Sword Worlders, a minor human race of the Spinward Marches, are descended from Solomani settlers, so Solomani ancestry reaches well beyond the Confederation.",
+    "zh": "索罗曼尼人（Solomani）是地球上的人类。他们的文化以地球血统为核心，索罗曼尼运动（Solomani Movement）认为地球人优于其他人类族群。这种信念塑造了索罗曼尼的政治，也决定了他们与第三帝国的交往。地球位于索罗曼尼边缘星区（Solomani Rim）的1827星格，其星港评级为A，即最高等级。\n\n索罗曼尼联邦（Solomani Confederation）脱胎于帝国的索罗曼尼势力圈（Solomani Sphere）。它脱离帝国，并在990年至1002年间与帝国爆发索罗曼尼边缘战争。帝国获胜，并于1002年攻占地球。到帝国历1105年，地球位于索尔领地（Domain of Sol）之内。联邦本身则位于地球更靠边缘、更靠旋臂的方向。\n\n索罗曼尼的历史与地球的过往紧密相连。在帝国历前2408年至前2219年的星际战争中，地球人击败了维兰的Ziru Sirka；随后，在人治时代（Rule of Man）中，地球人统治了维兰的旧有帝国，直到该帝国于前1776年崩溃。旋臂边境（Spinward Marches）的剑世界人（Sword Worlders）是索罗曼尼移民的后裔，可见索罗曼尼的血统远远超出联邦的范围。"
+  },
+  "links": {
+    "polity": "So",
+    "world": "Solo-1827"
+  },
+  "related": [
+    "humaniti",
+    "solomani-confederation",
+    "world-terra",
+    "sector-solomani-rim",
+    "vilani"
+  ],
+  "sources": [
+    {
+      "title": "Solomani Front",
+      "publisher": "Mongoose Publishing",
+      "locator": "Solomani Rim"
+    },
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

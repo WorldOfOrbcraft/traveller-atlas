@@ -1,0 +1,35 @@
+{
+  "id": "vilani",
+  "kind": "species",
+  "title": {
+    "en": "Vilani",
+    "zh": "维兰人（Vilani）"
+  },
+  "summary": {
+    "en": "The Vilani are the humans of Vland. They founded the First Imperium, known as the Ziru Sirka, and their bureaucratic habits still shape Imperial institutions.",
+    "zh": "维兰人（Vilani）是维兰（Vland）地区的人类。他们建立了第一帝国（First Imperium，即Ziru Sirka），其官僚习惯至今仍影响着帝国的各项制度。"
+  },
+  "body": {
+    "en": "The Vilani are the humans of Vland. In -5400, at the end of the Consolidation Wars, they proclaimed the Ziru Sirka, the Grand Empire of Stars, which historians call the First Imperium. The empire was ruled from Vland through three great bureaux, called shuginii, and it was bound by strict tradition.\n\nVilani society is conservative and bureaucratic, and its work is organised through guilds and bureaux. Later Imperial administration carries these habits, although the Third Imperium is a separate state, founded in year 0. Vilani language and names have also lasted: Makhidkarun and Sharurshid, both Vilani names, are among the megacorporations of the Third Imperium.\n\nThe Vilani lost their supremacy in the Interstellar Wars, fought from -2408 to -2219 between the Terran Confederation and the Ziru Sirka. Terra won. The Terrans then ruled the former Vilani empire in the Rule of Man, proclaimed in -2204, which collapsed in -1776. The Long Night followed, when interstellar trade and technology declined and many worlds were cut off from one another.",
+    "zh": "维兰人（Vilani）是维兰地区的人类。在帝国历前5400年，即巩固战争（Consolidation Wars）结束之际，他们宣告建立Ziru Sirka，意为「星辰的大帝国」，史学界称之为第一帝国（First Imperium）。该帝国由维兰统治，依靠三座大型官署（shuginii）运转，并受到严格传统的约束。\n\n维兰社会保守而重官僚，其工作以行会与官署组织。后来的帝国行政延续了这些习惯，不过第三帝国是另一个独立的国家，建立于帝国历元年。维兰的语言与名字也得以留存：Makhidkarun与Sharurshid两个维兰名字，如今都是第三帝国的巨型企业（megacorporation）。\n\n维兰人在星际战争中失去了优势。这场战争发生在帝国历前2408年至前2219年，交战双方为地球邦联（Terran Confederation）与Ziru Sirka，最终地球获胜。随后，地球人在人治时代（Rule of Man）统治了维兰的旧有帝国，该政权于前2204年宣告成立，前1776年崩溃。随之而来的是漫漫长夜（Long Night），星际贸易与技术衰退，许多星球彼此隔绝。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "solomani",
+    "first-imperium",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ]
+}

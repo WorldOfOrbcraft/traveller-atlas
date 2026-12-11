@@ -1,0 +1,39 @@
+{
+  "id": "xboat-network",
+  "kind": "concept",
+  "title": {
+    "en": "Xboat network",
+    "zh": "X 快船网络"
+  },
+  "summary": {
+    "en": "The Xboat network is the Express Boat service run by the Scout Service, carrying mail and news along fixed routes to worlds with little regular traffic. Its couriers are called Xboats.",
+    "zh": "X 快船网络是侦察局运营的快船（Express Boat）服务，沿固定航线把信件与新闻送往缺少定期航班的世界。其信使船称为 X 快船（Xboat）。"
+  },
+  "body": {
+    "en": "The Xboat network is the Express Boat service of the Imperium, carrying mail and news along fixed routes. Its couriers, called Xboats, are jump-4 boats that travel from station to station. Jump drives can reach distant systems, but commercial traffic does not always go there, so the Xboats fill the gap for news, orders and official dispatches. Their routes are fixed, so a traveller knows in advance which stations a letter will reach.\n\nEach route is a chain of stations. At every station a tender recovers the arriving boat, and the boat then continues along its route. A message may therefore pass through several boats before it reaches its destination, and its arrival date depends on every leg. The Scout Service runs the network, using its crews to keep distant worlds in contact with the rest of the Imperium.\n\nFor travellers and referees the network is rich in plot. A delayed Xboat can mean that news of a war, a famine or an election has not yet reached a subsector, and a courier can carry a message that changes a deal or warns a crew of danger. Because orders and information travel where regular trade does not, the network is one of the clearest ways the Imperium holds together across its sectors. A break at one station delays every message beyond it, so the network is only as reliable as its weakest stop.\n\nBecause each boat covers up to four parsecs per jump, a long route is a chain of short legs, each with its own station. A crew bound for a distant world can work out the path a letter must follow, although the time it takes depends on how many legs lie between the two ends. The network carries news as well as orders, so a late letter can leave a remote world uninformed for a long while.",
+    "zh": "X 快船网络是帝国的快船（Express Boat）服务，沿固定航线传递信件与新闻。其信使船称为 X 快船（Xboat），是跃迁数为 4 的快速船只，在各站点之间往返。跃迁引擎能抵达遥远的星系，但商业航班未必经常前往，因此 X 快船承担起新闻、命令和官方公文的传递。它们的航线是固定的，因此旅行者能预先知道一封信会经过哪些站点。\n\n每条航线都是由一连串站点组成的。在每个站点，一名补给船（tender）会回收抵达的快船，随后快船继续沿航线飞行。因此，一封信件可能要经过好几艘快船才能送达，其抵达时间取决于每一段航程。侦察局运营该网络，由其船员飞行航线，让遥远的世界与帝国其他地方保持联系。\n\n对旅行者和主持人而言，这一网络富有剧情价值。一艘 X 快船的延误，可能意味着某场战争、饥荒或选举的消息尚未传到某个星分区。信使还可能带来一封改变交易的信件，或向船员警告危险。由于命令与情报能够抵达常规贸易所不及之处，X 快船网络是帝国跨越各星区维系统一的最清楚方式之一。一个站点中断，会延误其后的每一封信件，因此该网络的可靠性取决于其中最薄弱的一站。\n\n由于每艘快船每次跃迁最多跨越四秒差距，一条长航线便是由许多短程航段串联而成，每段都有自己的站点。前往遥远世界的船员可以推算信件必须经过的路径，但所需时间取决于两端之间有多少航段。该网络既传递新闻也传递命令，因此一封迟到的信件，可能让偏远世界长时间得不到消息。"
+  },
+  "links": {
+    "polity": "Im"
+  },
+  "related": [
+    "scout-service",
+    "jump-drive",
+    "starports",
+    "sectors-and-subsectors",
+    "imperial-navy"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ],
+  "pending": [
+    {
+      "en": "Xboat stations are described as usually at starports; whether every station sits in a starport is to be checked.",
+      "zh": "X 快船站点通常设在星港内；是否每个站点都位于星港，待核对。"
+    }
+  ]
+}

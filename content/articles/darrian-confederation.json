@@ -1,0 +1,23 @@
+{
+  "id": "darrian-confederation",
+  "kind": "polity",
+  "title": { "en": "Darrian Confederation", "zh": "达里安邦联" },
+  "summary": {
+    "en": "The Darrian Confederation is a polity of the Darrian subsector in the Spinward Marches, settled by the Darrians, a minor human race whose advanced technology survived a stellar flare.",
+    "zh": "达里安邦联是位于旋臂边境达里安星分区的政体，由达里安人（Darrian）这一人类次族群建立。其先进科技在恒星耀斑的打击之后得以保存。"
+  },
+  "body": {
+    "en": "The Darrian Confederation is a polity of the Darrian subsector in the Spinward Marches, settled and governed by the Darrians. The Darrians are a minor human race, and their worlds are organised as a confederation. The Confederation's capital is Mire, at hex 0527 of the Spinward Marches sector.\n\nDarrian civilisation was set back when a stellar flare from their sun damaged its development. Its recovery left the Darrians with notably high technology: the map data give one Darrian world a technology level of G (16 in hexadecimal notation), which is high for the region. Like the other minor human races, the Darrians descend from the humans that the Ancients took from Terra about 300,000 years ago.\n\nThe Darrian subsector lies in the Spinward Marches, the sector that the Imperium and the Zhodani Consulate contested in their Frontier Wars. The Sword Worlds subsector is in the same sector, so the Darrian Confederation and the Sword Worlds Confederation share the Marches. The sector's capital is Mora, at hex 3124.\n\nThe Darrians' relations with the Imperium and with the Zhodani, and the confederation's founding date, remain open in this atlas. Behind the Claw covers the Spinward Marches and Deneb, and it is the sourcebook to check for the Darrian worlds and their history.",
+    "zh": "达里安邦联是位于旋臂边境达里安星分区的政体，由达里安人定居并治理。达里安人是人类的一个次族群，其世界以邦联形式组织。邦联首府为 Mire，位于旋臂边境星区 0527 格。\n\n达里安文明曾因其太阳释放的恒星耀斑而遭受挫折。此后的恢复使达里安人保持了相当高的科技水平：地图数据中，有一颗达里安世界的科技等级为 G（以十六进制计为 16），在该地区属于很高的水平。与其他次族群一样，达里安人的祖先是约 30 万年前被远古者从地球迁往各地的人类。\n\n达里安星分区位于旋臂边境，这里是帝国与佐丹尼执政国在边境战争中争夺的地区。剑世界星分区也位于同一星区，因此达里安邦联与剑世界联邦共处于旋臂边境。该星区的首府为 3124 格的 Mora。\n\n达里安人与帝国和佐丹尼之间的关系，以及邦联的建国年份，在本图集中仍属待定。《Behind the Claw》涵盖旋臂边境与德内布，是核对达里安世界及其历史的资料书。"
+  },
+  "links": { "polity": "DaCf" },
+  "related": ["third-imperium", "sword-worlds-confederation", "julian-protectorate", "client-states-and-non-aligned", "sector-spinward-marches", "zhodani-consulate", "solomani"],
+  "sources": [
+    { "title": "Behind the Claw", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 },
+    { "title": "MegaTraveller Imperial Encyclopedia", "publisher": "Game Designers' Workshop", "year": 1987 }
+  ],
+  "pending": [
+    { "en": "The Darrian Confederation's founding date and its member worlds are to be checked against the sourcebooks and Traveller Map.", "zh": "达里安邦联的建国年份及其成员世界，需对照资料书与 Traveller Map 核实。" }
+  ]
+}

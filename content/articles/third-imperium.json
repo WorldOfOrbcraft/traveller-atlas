@@ -1,0 +1,23 @@
+{
+  "id": "third-imperium",
+  "kind": "polity",
+  "title": { "en": "Third Imperium", "zh": "第三帝国" },
+  "summary": {
+    "en": "The Third Imperium is the human-ruled state that dominates the M1105 era, founded in Imperial year 0 and ruled by Emperor Strephon from the Imperial capital in the Core sector.",
+    "zh": "第三帝国是 1105 年代占据主导地位的人类统治国家，建立于帝国历元年，由皇帝斯特雷蓬（Strephon）从核心星区的帝国首都统治。"
+  },
+  "body": {
+    "en": "The Third Imperium is the human-ruled state that dominates the M1105 era of the setting. It was founded in Imperial year 0, when Cleon Zhunastu proclaimed it on the foundation of the Sylean Federation, a Long Night-era federation centred on Sylea. He took the throne as Cleon I. The emperor in 1105 is Strephon, who rules from the Imperial capital, the world in the Core sector at hex 2118 that was once Sylea, the Sylean Federation's centre.\n\nThe Imperium regards itself as heir to the First Imperium, the Ziru Sirka, which the Vilani proclaimed in -5400 and ruled from Vland through three great bureaux. Two collapses separate the empires. The Interstellar Wars (-2408 to -2219) ended with the Terran Confederation defeating the Ziru Sirka. The Rule of Man, the Second Imperium, was proclaimed in -2204 and collapsed in -1776, and the Long Night that followed saw interstellar trade and technology decline and many worlds isolated.\n\nPower is layered. Sectors and subsectors have their own administrations. The largest regional units are the domains, seven of them in the 1105 data, each held by an archduke from a noble house. Nobility runs from knight and baronet up to duke and archduke, and the Moot, an assembly of nobles, meets on the capital. Regina, in the Spinward Marches, is the subsector capital of the Domain of Deneb.\n\nThe Imperial Navy guards the borders, and the Scout Service surveys and makes contact. X-boat couriers carry mail and news along fixed routes. Trade depends on jump travel, which takes about a week per jump whatever the distance, and ships must clear a world's 100-diameter limit before they jump. The Imperium's chief rival in the Spinward Marches is the Zhodani Consulate. The two fought Frontier Wars there in 589–604, 615–620, 979–986 and 1082–1084, and the Fifth Frontier War begins in 1107. The Solomani Confederation lost Terra to the Imperium in 1002 at the end of the Solomani Rim War.",
+    "zh": "第三帝国是 1105 年代占据主导地位的人类统治国家。它建立于帝国历元年，当年克利翁·祖纳斯图（Cleon Zhunastu）以长夜时代以塞利安（Sylea）为中心的塞利安联邦（Sylean Federation）为基础宣告建立帝国，并以克利翁一世（Cleon I）的身份登上皇位。1105 年在位的皇帝是斯特雷蓬（Strephon），他从帝国首都统治。首都位于核心星区 2118 格，即昔日塞利安联邦的中心塞利亚。\n\n帝国自认为是第一帝国（Ziru Sirka）的继承者。第一帝国由维兰人（Vilani）建立，于 -5400 年宣告成立，以 Vland 为统治中心，依靠三大官僚机构（shuginii）维持严格的传统。两者之间隔着两次崩溃。星际战争（-2408 至 -2219）以地球人建立的邦联（Terran Confederation）击败第一帝国告终。随后的人治时代（Rule of Man）即第二帝国于 -2204 年宣告成立，并在 -1776 年崩溃。接下来的漫漫长夜中，星际贸易与科技衰退，许多世界陷入孤立。\n\n权力分为多个层级。星区与星分区各有行政机构。最大的地方单位是领地（domain），1105 年的数据中共有七个，每个领地由一位出自贵族家族的大公（archduke）掌管。贵族等级从骑士、准男爵一直到公爵和大公，首都星上的贵族议会称为莫特会议（Moot）。旋臂边境的 Regina 是德内布（Deneb）领地的星分区首府。\n\n帝国海军守卫边界，侦察局负责测绘与接触，X 快船（Xboat）则沿固定航线传递信件与新闻。帝国的贸易依赖跃迁，每次跃迁约需一周，与距离无关，星舰跃迁前必须离开世界 100 直径的范围。帝国在旋臂边境的主要对手是佐丹尼执政国，双方在此打过多次边境战争（589–604、615–620、979–986、1082–1084），第五次边境战争将于 1107 年爆发。索罗曼尼联邦则在 1002 年索罗曼尼边缘战争结束时失去地球，地球归帝国所有。"
+  },
+  "links": { "polity": "Im", "world": "Core-2118" },
+  "related": ["imperial-domains", "client-states-and-non-aligned", "zhodani-consulate", "aslan-hierate", "solomani-confederation", "vargr-extents", "first-imperium", "sylean-federation", "rule-of-man", "long-night", "interstellar-wars", "imperial-navy", "scout-service", "xboat-network", "jump-drive", "world-capital", "world-regina", "sector-spinward-marches", "sector-core", "sword-worlds-confederation", "darrian-confederation", "julian-protectorate", "fifth-frontier-war"],
+  "sources": [
+    { "title": "The Third Imperium", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 },
+    { "title": "Traveller Map", "publisher": "https://travellermap.com", "locator": "Sector data, Second Survey" }
+  ],
+  "pending": [
+    { "en": "The exact boundary between the Imperium and its Zhodani, Solomani and Vargr neighbours in 1105 is to be checked against the Traveller Map sector data.", "zh": "1105 年帝国与佐丹尼、索罗曼尼及瓦格尔邻国的确切边界，需对照 Traveller Map 的星区数据核实。" }
+  ]
+}

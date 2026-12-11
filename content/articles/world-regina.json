@@ -1,0 +1,44 @@
+{
+  "id": "world-regina",
+  "kind": "world",
+  "title": {
+    "en": "Regina",
+    "zh": "雷吉纳（Regina）"
+  },
+  "summary": {
+    "en": "Regina is the subsector capital of the Regina subsector in the Spinward Marches, a world within the Domain of Deneb with a class A starport and a large population.",
+    "zh": "雷吉纳（Regina）是旋臂边境中雷吉纳星分区的首府，位于德内布领（Domain of Deneb）之内，拥有 A 级星港和较多人口。"
+  },
+  "body": {
+    "en": "Regina is the subsector capital of the Regina subsector in the Spinward Marches. It lies at hex 1910 of that sector and has the Universal World Profile A788899-C. Its class A starport lets ships refuel, trade and take on passengers, and its population is large for a frontier region. Its tech level, C, follows the dash in the profile.\n\nRegina lies within the Domain of Deneb, one of the archduchies of the Imperium, each under an Archduke. As subsector capital it is the local centre of administration and trade, and it draws ships and people from the worlds around it. Crews that need fuel, supplies or repairs can use its starport. Because it is a subsector capital, Regina is where a subsector's officials and merchants are most likely to meet. Regina's starport therefore serves the subsector as well as the world itself.\n\nThe Spinward Marches saw the Frontier Wars between the Imperium and the Zhodani Consulate, the first beginning in 589. Regina sits in the Imperial part of the sector. The sector capital is Mora at Spin 3124, and Regina is one of several subsector capitals, alongside Rhylanor, Lunion and Glisten. The Darrian and Sword Worlds subsectors hold the two confederations nearby. For a referee, Regina's starport and neighbours make it a convenient starting point for missions. Several subsector capitals sit in the sector, so its business runs through more than one centre.\n\nRegina shares one feature with Capital, a class A starport, but its place in the Imperium is very different. Capital is the seat of government in the Core, while Regina is a subsector capital on the frontier, so its administrative reach covers a much smaller area. A reader comparing the two can see how the same starport grade serves different roles. A reader can use the pair of entries to see how a sector capital and a subsector capital differ in scale.",
+    "zh": "雷吉纳（Regina）是旋臂边境中雷吉纳星分区的首府。它位于该星区的 1910 号六角格，通用世界档案为 A788899-C。其 A 级星港让飞船可以补给燃料、进行贸易并接载乘客，作为边境地区，它的人口也相对较多。其科技等级为 C，位于档案中的短横之后。\n\n雷吉纳位于德内布领（Domain of Deneb）之内，这是帝国的大公领之一，由大公统治。作为星分区首府，它是该地区行政与贸易的中心，吸引着附近世界的飞船与人员。需要燃料、补给或维修的船员，都可以使用其星港。由于是星分区首府，雷吉纳是该星分区的官员与商人最可能会面之处。因此雷吉纳的星港既服务于本世界，也服务于整个星分区。\n\n旋臂边境曾是帝国与佐丹尼执政国之间边境战争的战场，第一次边境战争始于 589 年。雷吉纳位于该星区的帝国部分。星区首府为 Spin 3124 的摩拉（Mora），雷吉纳则与里兰诺（Rhylanor）、伦尼恩（Lunion）和格利斯滕（Glisten）同为星分区首府。附近的达里安（Darrian）与索德世界（Sword Worlds）星分区分别是两个邦联的所在地。对主持人而言，雷吉纳的星港与邻近世界，使其成为任务的便利起点。该星区内设有数个星分区首府，因此其事务经由的中心不止一处。\n\n雷吉纳与首都星有一项相同之处，即都是 A 级星港，但二者在帝国中的地位截然不同。首都星是核心星区的政府所在地，雷吉纳则是边境的星分区首府，其行政影响的范围小得多。比较两者的读者，可以看到同样的星港等级如何服务于不同的角色。读者可以对照本图集中的两个条目，了解星区首府与星分区首府在规模上的差异。"
+  },
+  "links": {
+    "world": "Spin-1910"
+  },
+  "related": [
+    "sector-spinward-marches",
+    "starports",
+    "uwp",
+    "imperial-domains",
+    "sectors-and-subsectors"
+  ],
+  "sources": [
+    {
+      "title": "Behind the Claw",
+      "publisher": "Mongoose Publishing",
+      "locator": "Spinward Marches"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Spin 1910 (Second Survey)"
+    }
+  ],
+  "pending": [
+    {
+      "en": "The boundaries of the Domain of Deneb as they stood in 1105 are to be checked against Behind the Claw.",
+      "zh": "1105 年时德内布领的边界，待对照《Behind the Claw》核对。"
+    }
+  ]
+}

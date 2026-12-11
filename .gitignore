@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.local/
+# Traveller Map data: fetched at build time, not redistributed in git (docs/licensing.md)
+.cache/
+src/generated/

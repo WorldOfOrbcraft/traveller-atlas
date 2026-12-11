@@ -1,0 +1,43 @@
+{
+  "id": "humaniti",
+  "kind": "species",
+  "title": {
+    "en": "Humaniti",
+    "zh": "人类（Humaniti）"
+  },
+  "summary": {
+    "en": "Humaniti is the setting's name for the human species as a whole. The Ancients took humans from Terra about 300,000 years ago and transplanted them to many worlds.",
+    "zh": "人类（Humaniti）是本设定中对整个人类物种的统称。约30万年前，远古者（Ancients）将人类从地球（Terra）带走，移居到许多星球上。"
+  },
+  "body": {
+    "en": "Humaniti is the setting's name for the human species as a whole. About 300,000 years ago the Ancients took humans from Terra and transplanted them to many worlds, so the species had spread across the galaxy long before the first human states rose. Terra is now in the Solomani Rim sector, yet by 1105 Imperial it is Imperial territory within the Domain of Sol. That outcome followed the Solomani Rim War, which ended in 1002 with the Imperium taking Terra.\n\nHumaniti is made up of several major human races and many minor ones. The Vilani, who founded the First Imperium, the Solomani, who are the people of Terra, and the Zhodani, whose nobles openly use psionics, are the major races. Minor races include the Darrians, whose civilisation was set back by a flare from their sun, and the Sword Worlders, who descend from Solomani settlers. All of these peoples share one biology, but their languages, politics and customs differ enough to drive much of the setting's conflict.\n\nHuman states have followed one another. In the Interstellar Wars of -2408 to -2219 the Terran Confederation defeated the Vilani Ziru Sirka, and Terrans then ruled its former territory in the Rule of Man. Cleon Zhunastu proclaimed the Third Imperium in year 0 on the base of the Sylean Federation. Human history is therefore a sequence of states, not one continuous empire.\n\nHumaniti also shares the galaxy with other intelligent species. The Ancients uplifted the Vargr from Terran wolf-like canines, and the Droyne are linked to the Ancients. The K'kree and the Hivers have homeworlds outside this atlas. The Aslan fought Border Wars with humans, which ended long before 1105.",
+    "zh": "人类（Humaniti）是本设定中对整个人类物种的统称。约30万年前，远古者（Ancients）将人类从地球（Terra）带走，移居到许多星球上，因此在第一批人类国家兴起之前，人类已经遍布银河。地球如今位于索罗曼尼边缘星区，但到帝国历1105年，它已是帝国的领土，位于索尔领地（Domain of Sol）之内。这一结果源于索罗曼尼边缘战争，帝国于1002年攻占地球，赢得了这场战争。\n\n人类可分为若干主要人种与众多次要人种。建立第一帝国的维兰人（Vilani）、居于地球的索罗曼尼人（Solomani），以及其贵族公开运用心灵感应的佐丹尼人（Zhodani），都是主要人种。次要人种包括达利安人（Darrians），其文明因恒星耀斑而倒退；还有剑世界人（Sword Worlders），他们是索罗曼尼移民的后裔。这些人群拥有相同的生物学基础，但语言、政治与习俗的差异足以引发设定中的大部分冲突。\n\n人类国家一个接一个地更替。在帝国历前2408年至前2219年的星际战争中，地球邦联（Terran Confederation）击败了维兰人的Ziru Sirka，随后地球人在人治时代（Rule of Man）统治了其旧有领土。第三帝国则由克利昂·朱纳祖（Cleon Zhunastu）于帝国历元年宣告成立，其基础是塞利安联邦（Sylean Federation）。因此，人类历史是一连串相继更替的国家，而非一个持续不断的帝国。\n\n人类也与其他智慧物种共享银河。远古者将地球上的类狼犬科动物提升为瓦格尔（Vargr），德罗因（Droyne）则与远古者有着渊源。科里（K'kree）与海弗（Hivers）的母星都位于本图集之外。阿斯兰（Aslan）曾与人类爆发边境战争，这些战争早在帝国历1105年之前就已结束。"
+  },
+  "links": {
+    "world": "Solo-1827"
+  },
+  "related": [
+    "vilani",
+    "solomani",
+    "zhodani",
+    "aslan",
+    "vargr",
+    "kkree",
+    "hivers",
+    "droyne",
+    "ancients",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing",
+      "locator": "Core sector"
+    }
+  ]
+}

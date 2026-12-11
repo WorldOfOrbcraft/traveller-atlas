@@ -1,0 +1,36 @@
+{
+  "id": "interstellar-wars",
+  "kind": "history",
+  "title": {
+    "en": "Interstellar Wars",
+    "zh": "星际战争（Interstellar Wars）"
+  },
+  "summary": {
+    "en": "The Interstellar Wars ran from -2408 to -2219 and pitted the Terran Confederation against the Ziru Sirka. Terra won, and the peace that followed was the Rule of Man.",
+    "zh": "星际战争发生于-2408年至-2219年，地球邦联与第一帝国（Ziru Sirka）交战。地球获胜，随后开启的是人治时代。"
+  },
+  "body": {
+    "en": "The Interstellar Wars were fought from -2408 to -2219, a span of 189 years. On one side stood the Ziru Sirka, the First Imperium ruled from Vland by the Vilani. On the other stood the Terran Confederation, made up of the Solomani of Terra. The war decided who would govern the human worlds that had belonged to the Ziru Sirka. Both sides were human, so the war was fought between two human powers over human worlds.\n\nTerra won. The defeat removed the Vilani from the position they had held since the proclamation of the Ziru Sirka in -5400, a rule of more than three thousand years. The victors then took over the Vilani empire, so the war's outcome shaped everything that followed in the atlas's early history. The victory also placed Terran rule over worlds that had been Vilani for thousands of years.\n\nThe Terran victory led straight into the Rule of Man. Terrans took over the Vilani empire, and their state was proclaimed in -2204, fifteen years after the war ended. Setting material calls it the Ramshackle Empire, and the atlas also refers to it as the Second Imperium. That state lasted until its collapse in -1776. The Solomani of Terra were the victors, and the Solomani Movement later holds that Terran humans are superior, so the outcome still colours Solomani thinking.\n\nA few dates fix the sequence of this period. The war began in -2408 and ended in -2219. After a gap of fifteen years, the Rule of Man was proclaimed in -2204 and collapsed in -1776, and the Long Night followed. Readers placing the period in the timeline should keep these dates in that order. The period is therefore anchored by its dates, and the war's two sides can be told apart by their homeworlds: Terra for the Terrans and Vland for the Vilani.",
+    "zh": "星际战争发生于-2408年至-2219年，历时189年。一方是由维兰人统治、以Vland为中心的第一帝国（Ziru Sirka）；另一方是由地球上的索罗曼尼人组成的地球邦联（Terran Confederation）。这场战争决定了原属Ziru Sirka的人类星球将由谁来统治。交战双方皆为人类，这场战争是两个人类强权之间为争夺人类星球而进行的较量。\n\n地球获胜。Ziru Sirka的战败使维兰人失去了自-5400年建国以来三千余年间的统治地位。胜利者随之接管维兰帝国，此后的早期历史也由这一结局所决定。这一胜利也使地球人的统治覆盖了已为维兰人统治数千年的星球。\n\n这场胜利直接通向人治时代。地球人接管维兰帝国，新国家于-2204年宣告成立，距战争结束已过去15年。设定资料称之为「松散的帝国」（Ramshackle Empire），本图集也称其为第二帝国。该国一直延续到-1776年崩溃。获胜的是地球上的索罗曼尼人，后来的索罗曼尼运动认为地球人优于其他人类，因此这一结局至今仍影响索罗曼尼人的观念。\n\n几个日期确定了这一时期的顺序：战争始于-2408年，终于-2219年；随后是15年的间隔，人治时代于-2204年宣告成立，至-1776年崩溃，漫漫长夜随之开始。读者在时间线上定位这一时期时，应按此顺序理解这些日期。因此，这一时期以其年代为锚点，交战双方可以用各自的根据地区分：地球人以地球为根据地，维兰人以Vland为根据地。"
+  },
+  "links": {},
+  "related": [
+    "rule-of-man",
+    "long-night",
+    "third-imperium",
+    "frontier-wars"
+  ],
+  "sources": [
+    {
+      "title": "GURPS Traveller: Interstellar Wars",
+      "publisher": "Steve Jackson Games",
+      "year": 2006
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": []
+}

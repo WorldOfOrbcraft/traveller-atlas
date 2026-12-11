@@ -1,0 +1,35 @@
+{
+  "id": "frontier-wars",
+  "kind": "history",
+  "title": {
+    "en": "Frontier Wars",
+    "zh": "边境战争（Frontier Wars）"
+  },
+  "summary": {
+    "en": "The Frontier Wars were five numbered conflicts between the Third Imperium and the Zhodani Consulate, fought mostly in the Spinward Marches from 589 to 604, 615 to 620, 979 to 986, 1082 to 1084 and 1107 to 1110.",
+    "zh": "边境战争是第三帝国与佐丹尼执政国之间编号相连的五场冲突，主要发生在旋臂边境，年代分别为589年至604年、615年至620年、979年至986年、1082年至1084年以及1107年至1110年。"
+  },
+  "body": {
+    "en": "The Frontier Wars were five numbered conflicts between the Third Imperium and the Zhodani Consulate, fought mostly in the Spinward Marches. Vargr allies also took part. The wars were not one continuous struggle. Each is a separate numbered war with its own dates. The Vargr were created by the Ancients from Terran canines, and their states form and fall quickly. The Vargr Extents lie coreward of the Imperium, away from the spinward frontier where these wars were fought.\n\nThe First Frontier War ran from 589 to 604, and the Second from 615 to 620. The Third ran from 979 to 986, the Fourth from 1082 to 1084, and the Fifth from 1107 to 1110. The Fifth is the only one that falls after the atlas's 1105 snapshot, so in 1105 the frontier stands between the Fourth War, which ended in 1084, and the Fifth, which began in 1107.\n\nThe gaps between the wars vary widely. The Second War ended in 620 and the Third began in 979, so 359 years passed without a numbered war. By contrast, the Fourth War ended in 1084 and the Fifth began in 1107, a gap of 23 years. The gaps show that the frontier conflicts came in bursts rather than as steady warfare.\n\nThe Third Frontier War ended in 986, four years before the Solomani Rim War began in 990. The Rim War was fought between the Imperium and the Solomani Confederation on a different frontier, so readers should not confuse the two numbered series. The Fifth Frontier War has its own article because it falls after 1105. Its fighting centred on the Spinward Marches, and the Sword Worlds Confederation sided with the Zhodani in it. The Zhodani Consulate is ruled by councils of nobles, and its nobles and intendants openly use psionics. Its Thought Police watch for discontent.",
+    "zh": "边境战争是第三帝国与佐丹尼执政国之间编号相连的五场冲突，主要发生在旋臂边境。瓦格尔（Vargr）盟友也曾参与其中。它们并非一场连续的战争，每一场都有各自的起止年代。瓦格尔是远古者从地球的犬类动物改造而来，其国家兴起与覆灭都很迅速。瓦格尔领域（Vargr Extents）位于帝国的星核一侧，远离这些战争发生的旋臂边境。\n\n第一次边境战争自589年至604年，第二次自615年至620年。第三次自979年至986年，第四次自1082年至1084年，第五次自1107年至1110年。第五次是唯一发生在本图集1105年快照之后的一场，因此1105年的边境处于第四次（1084年结束）与第五次（1107年开始）之间。\n\n各次战争之间的间隔差异很大。第二次于620年结束，第三次于979年开始，其间359年没有编号战争；而第四次1084年结束，第五次1107年开始，间隔仅23年。这些间隔表明，边境冲突是一阵阵爆发，而非持续不断的战事。\n\n第三次边境战争于986年结束，四年后即990年，索罗曼尼边缘战争（Solomani Rim War）开始。后者是帝国与索罗曼尼联邦之间的另一场冲突，发生在另一片边境，读者不应将两个系列混淆。第五次边境战争设有单独条目。在该战中，剑世界邦联（Sword Worlds Confederation）站在佐丹尼一方，战斗主要集中于旋臂边境。佐丹尼执政国由贵族议会统治，其贵族与行政官公开运用心灵力量（psionics）。其思想警察（Thought Police）监视不满情绪。"
+  },
+  "links": {},
+  "related": [
+    "fifth-frontier-war",
+    "zhodani-consulate",
+    "sector-spinward-marches",
+    "interstellar-wars",
+    "sword-worlds-confederation"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Behind the Claw",
+      "publisher": "Mongoose Publishing"
+    }
+  ],
+  "pending": []
+}

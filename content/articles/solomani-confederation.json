@@ -1,0 +1,24 @@
+{
+  "id": "solomani-confederation",
+  "kind": "polity",
+  "title": { "en": "Solomani Confederation", "zh": "索罗曼尼联邦" },
+  "summary": {
+    "en": "The Solomani Confederation is a human state formed inside the Imperium's Solomani Sphere that broke away and lost the Solomani Rim War, after which the Imperium took Terra in 1002.",
+    "zh": "索罗曼尼联邦是在帝国索罗曼尼势力范围内形成、随后脱离帝国的人类国家，在索罗曼尼边缘战争中落败，帝国于 1002 年夺取地球。"
+  },
+  "body": {
+    "en": "The Solomani Confederation is a human state that formed inside the Imperium's Solomani Sphere. It broke away from the Imperium and fought the Solomani Rim War from 990 to 1002. The war ended with the Imperium taking Terra, and in 1105 Terra is still an Imperial world in the Domain of Sol.\n\nThe Solomani are the humans of Terra, and the Solomani Movement holds that Terran humans are superior to other human races. The Solomani are one of the three major human races, alongside the Vilani and the Zhodani. Humaniti as a whole was taken from Terra about 300,000 years ago by the Ancients and transplanted to many worlds, so Terra is the origin of every human people. The Confederation's claim to Terran heritage echoes the Terran Confederation, which won the Interstellar Wars (-2408 to -2219) by defeating the Ziru Sirka.\n\nTerra lies at hex 1827 of the Solomani Rim sector, with the world profile A867A69-F. The Solomani Rim sector holds about 400 worlds, and its sector capital is Dingir, at hex 1222. The Confederation's own worlds lie outside the Domain of Sol, so the homeworld that it claims is held by the Imperium.\n\nThe Solomani Front sourcebook covers the Rim and the Confederation's worlds in detail. Read it alongside the Imperium's account of the Rim War to see how each side describes the loss of Terra.",
+    "zh": "索罗曼尼联邦是在帝国索罗曼尼势力范围内形成的人类国家。它脱离帝国，并于 990 年至 1002 年间与帝国进行索罗曼尼边缘战争。战争以帝国夺取地球告终，到 1105 年，地球仍是太阳领地（Domain of Sol）内的帝国世界。\n\n索罗曼尼人是地球上的人类，索罗曼尼运动（Solomani Movement）认为地球人优于其他人类种族。索罗曼尼人是三个主要人类种族之一，另两个是维兰人与佐丹尼。远古者约在 30 万年前将人类从地球迁往许多世界，因此地球是所有人类的起源。联邦对地球遗产的主张，让人联想到地球人建立的邦联（Terran Confederation）。该邦联在星际战争（-2408 至 -2219）中击败第一帝国（Ziru Sirka）并取得胜利。\n\n地球位于索罗曼尼边缘星区 1827 格，世界档案为 A867A69-F。索罗曼尼边缘星区约有 400 颗世界，其星区首府位于 1222 格的 Dingir。联邦自身的世界位于太阳领地之外，它所主张的母星则由帝国掌控。\n\n《Solomani Front》一书详细介绍了索罗曼尼边缘及联邦的世界。读者可将它与帝国对边缘战争的叙述并读，以了解双方各自如何描述地球的失陷。"
+  },
+  "links": { "polity": "So", "world": "Solo-1827" },
+  "related": ["third-imperium", "world-terra", "sector-solomani-rim", "solomani", "zhodani-consulate", "client-states-and-non-aligned", "fifth-frontier-war", "interstellar-wars", "imperial-domains"],
+  "sources": [
+    { "title": "Solomani Front", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Map", "publisher": "https://travellermap.com", "locator": "Sector data, Second Survey" }
+  ],
+  "pending": [
+    { "en": "The Confederation's head of state and governing institutions, and their dates, are to be checked against the Solomani Front sourcebook.", "zh": "联邦国家元首及治理机构，以及相关年份，需对照《Solomani Front》核实。" },
+    { "en": "The exact location of the Confederation's own worlds relative to Terra is to be checked against Traveller Map.", "zh": "联邦自身世界相对于地球的确切位置，需对照 Traveller Map 核实。" },
+    { "en": "The Confederation's role in the Fifth Frontier War is to be checked before the article links the two.", "zh": "在本文将联邦与第五次边境战争相联系之前，需核实联邦在该战争中的角色。" }
+  ]
+}

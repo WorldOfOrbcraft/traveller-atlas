@@ -1,0 +1,39 @@
+{
+  "id": "world-terra",
+  "kind": "world",
+  "title": {
+    "en": "Terra",
+    "zh": "地球（Terra）"
+  },
+  "summary": {
+    "en": "Terra is the homeworld of humaniti at hex 1827 in the Solomani Rim sector, with a Universal World Profile of A867A69-F. The Imperium took it in 1002 after the Solomani Rim War, and in 1105 it is part of the Domain of Sol.",
+    "zh": "地球是人类的故乡，位于索罗曼尼边缘星区1827坐标，通用星球概况为A867A69-F。帝国于1002年在索罗曼尼边缘战争后夺取该星球，到1105年它属于索尔领地。"
+  },
+  "body": {
+    "en": "Terra is the original homeworld of humaniti and the source of human settlement across the atlas. About 300,000 years ago the Ancients took humans from Terra and transplanted them to many worlds. Terra is also the homeworld of the Solomani, the humans whose identity is tied to the planet. The Ancients also destroyed themselves in the Final War, leaving ruins across charted space. The Ancients were a starfaring culture descended from the Droyne, led by a figure called Grandfather.\n\nTerra lies at hex 1827 in the Solomani Rim sector. Its Universal World Profile is A867A69-F, and its starport is rated A. The planet's data comes from the Second Survey, as presented by Traveller Map, and the atlas uses that source for its basic profile. Starports are graded from A to E, with X, and Terra's is graded A.\n\nThe Solomani Rim War ran from 990 to 1002. In it the Imperium fought the Solomani Confederation, which had formed inside the Imperium's Solomani Sphere and broken away before the war. The Imperium took Terra in 1002. By 1105 Terra is Imperial territory within the Domain of Sol, while the Solomani Confederation lies further rimward and spinward. A jump takes about a week whatever its distance, and each jump covers one to six parsecs.\n\nThe Solomani Movement holds that Terran humans are superior. That belief gives Terra symbolic weight under Imperial rule, and it is one reason statements about the planet are often disputed. This article keeps to what the atlas has checked. Its population, government and tech level in 1105 are not yet verified.",
+    "zh": "地球是人类的原始故乡，也是本图集中人类定居的源头。约30万年前，远古者（Ancients）把人类从地球带走，移居到许多星球。地球也是索罗曼尼人的故乡，索罗曼尼人的身份认同与这颗星球紧密相连。远古者也在「最终战争」（Final War）中自我毁灭，在已探索的星域留下大量遗迹。远古者是源自德罗因（Droyne）的星际文明，由一位名为「祖父」（Grandfather）的领袖领导。\n\n地球位于索罗曼尼边缘星区的1827坐标。其通用星球概况（UWP）为A867A69-F，星港等级为A。这些数据来自Traveller Map的第二次勘测（Second Survey），本图集以此作为其基本概况的来源。星港分为A至E级及X级，地球的星港为A级。\n\n索罗曼尼边缘战争发生于990年至1002年。在这场战争中，帝国与索罗曼尼联邦交战。该联邦在索罗曼尼势力范围（Solomani Sphere）内形成，战前已脱离帝国。1002年，帝国夺取了地球。到1105年，地球是帝国领土，属于索尔领地（Domain of Sol）；索罗曼尼联邦则位于更靠外缘、偏向旋臂的方向。每次跃迁约需一周，与距离无关，每次跃迁可跨越一至六秒差距。\n\n索罗曼尼运动（Solomani Movement）认为地球人优于其他人类。这一观念使地球在帝国统治之下仍具有强烈的象征意义，也是关于这颗星球的说法常有争议的原因。本条目只保留已核实的内容，1105年地球的人口、政府形式与科技水平仍有待核实。"
+  },
+  "links": {
+    "world": "Solo-1827"
+  },
+  "related": [
+    "sector-solomani-rim",
+    "solomani-confederation",
+    "solomani",
+    "humaniti",
+    "imperial-domains",
+    "uwp"
+  ],
+  "sources": [
+    {
+      "title": "Solomani Front",
+      "publisher": "Mongoose Publishing",
+      "locator": "Solomani Rim"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data, Second Survey"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "imperial-domains",
+  "kind": "organisation",
+  "title": { "en": "Imperial Domains", "zh": "帝国领地" },
+  "summary": {
+    "en": "Imperial domains are the large regional units of the Third Imperium, each held by an archduke from a noble house on the Emperor's behalf between the central government and the sectors.",
+    "zh": "帝国领地是第三帝国的大型区域单位，每个领地由贵族家族出身的大公（archduke）代表皇帝掌管，位于中央政府与各星区之间。"
+  },
+  "body": {
+    "en": "Imperial domains are the large regional units of the Third Imperium. Each is held by an archduke from a noble house on the Emperor's behalf, and the holder governs under Imperial law. A domain sits between the central government and the sectors, which lets the Imperium administer a very large territory without managing each world directly.\n\nThe seven domains in the 1105 data are Deneb, Vland, Ilelish, Sylea, Antares, Sol and Gateway. The Domain of Deneb includes the Spinward Marches, where Regina is the subsector capital. The Domain of Sol holds Terra, which the Solomani Confederation also claims. The Domain of Vland takes its name from the Vilani homeland, where the Ziru Sirka ruled from, and the Domain of Sylea takes its name from Sylea, the former centre of the Sylean Federation and now the world called Capital.\n\nA holder has considerable authority, so a domain is both a source of stability and a possible source of rivalry. The archduke must keep the domain's worlds loyal and productive, and must deal with neighbouring domains, the sectors and the central administration. The balance between the domain's interests and the Emperor's wishes recurs throughout Imperial politics.\n\nDomains sit alongside the sector and subsector administrations, which run the day-to-day government of individual worlds. Noble ranks run from knight and baronet to archduke, and the Moot, the assembly of nobles, meets on Capital.",
+    "zh": "帝国领地是第三帝国的大型区域单位。每个领地由贵族家族出身的大公代表皇帝掌管，领主依帝国法律治理。领地位于中央政府与各星区之间，使帝国无需直接管理每一颗世界，也能治理极为广阔的疆域。\n\n1105 年的数据中有七个领地：德内布（Deneb）、沃兰（Vland）、伊勒利什（Ilelish）、塞利亚（Sylea）、安塔雷斯（Antares）、太阳（Sol）和门户（Gateway）。德内布领地包括旋臂边境，Regina 是该领地内的星分区首府。太阳领地掌管地球，索罗曼尼联邦同样声称拥有这颗母星。沃兰领地以维兰人的故土为名，第一帝国（Ziru Sirka）曾以此为统治中心；塞利亚领地以塞利亚为名，该地曾是塞利安联邦的中心，如今的首都星即为其旧址。\n\n领主拥有很大的权力，因此领地既是稳定的来源，也可能成为竞争的源头。大公必须让领地内的世界保持忠诚与生产力，并处理与相邻领地、星区及中央行政机构的关系。领地利益与皇帝意愿之间的平衡，贯穿帝国政治的始终。\n\n领地与星区及星分区的行政机构并存，后者负责各世界的日常治理。贵族等级从骑士、准男爵一直到大公，首都星上的贵族议会称为莫特会议（Moot）。"
+  },
+  "links": { "polity": "Im" },
+  "related": ["third-imperium", "sector-spinward-marches", "sector-solomani-rim", "world-regina", "world-terra", "imperial-nobility", "sectors-and-subsectors", "solomani-confederation", "first-imperium", "sylean-federation", "world-capital"],
+  "sources": [
+    { "title": "The Third Imperium", "publisher": "Mongoose Publishing" },
+    { "title": "Behind the Claw", "publisher": "Mongoose Publishing" }
+  ],
+  "pending": [
+    { "en": "The noble holder of each domain, and the exact boundaries of each domain in 1105 (including Antares, Ilelish and Gateway), are to be checked against the Third Imperium sourcebook and Traveller Map.", "zh": "1105 年各领地的贵族领主，以及每个领地的确切边界（包括安塔雷斯、伊勒利什与门户领地），需对照第三帝国资料书与 Traveller Map 核实。" }
+  ]
+}

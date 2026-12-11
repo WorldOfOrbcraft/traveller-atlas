@@ -1,0 +1,42 @@
+{
+  "id": "long-night",
+  "kind": "history",
+  "title": {
+    "en": "Long Night",
+    "zh": "漫漫长夜（Long Night）"
+  },
+  "summary": {
+    "en": "The Long Night ran from -1776 to year 0, the founding of the Third Imperium. Interstellar trade and technology declined during it, and many worlds were left cut off from one another.",
+    "zh": "漫漫长夜自-1776年持续至第0年第三帝国的建立。其间星际贸易与科技衰退，许多星球彼此断绝联系。"
+  },
+  "body": {
+    "en": "The Long Night began in -1776, when the Rule of Man collapsed, and ended with the founding of the Third Imperium in year 0. It therefore lasted 1776 years. Across that span interstellar trade and technology declined, and many worlds were left cut off from one another.\n\nIsolation was the period's defining condition. Once the central government failed, the routes that bound worlds together fell out of use, and each world had to manage with what it had. Contact returned only slowly. The end of the Long Night came through a single event, the proclamation of the Third Imperium in year 0, and the atlas does not describe its internal stages in detail. A jump still took about a week whatever its distance, and ships had to leave a world's 100-diameter limit and carry fuel for every jump, so a lapsed route could not be restored quickly.\n\nThe Sylean Federation was a federation of this era, centred on Sylea, the world now called Capital at hex 2118 in the Core sector. It held the base on which Cleon Zhunastu proclaimed the Third Imperium in year 0, and Cleon took the title Cleon I. Readers who want the origin of the Imperial capital should start with this period, because the capital world was the Federation's centre before it became the centre of the Imperium.\n\nThe Third Imperium therefore began with a map of worlds that had spent a long time apart from one another. Its founders could not assume that the old trade routes still worked, and every reconnection had to be rebuilt from what remained. The Long Night therefore explains why the Third Imperium began with fragmented worlds, rather than with an empty gap in the record. It is the last of the four eras that begin with the First Imperium's proclamation in -5400.",
+    "zh": "漫漫长夜始于-1776年人治时代崩溃之际，终于第0年第三帝国的建立，前后共1776年。在此期间，星际贸易与科技衰退，许多星球彼此断绝了联系。\n\n孤立是这一时代的基本状态。中央政府失去作用后，把星球连在一起的航线相继废弃，每个星球只能依靠现有资源维持。联系的恢复十分缓慢。这一时代以单一事件告终，即第0年第三帝国的宣告建立；本图集不详细描述其内部各阶段。跃迁仍需约一周，与距离无关；飞船须驶离星球的百直径界限，并为每次跃迁携带燃料，因此废弃的航线无法迅速恢复。\n\n塞利安联邦是这一时代的一个联邦，以塞利亚（Sylea）为中心。塞利亚即如今名为Capital的星球，位于核心星区2118坐标。第0年，Cleon Zhunastu以该联邦为基础宣告建立第三帝国，并自称Cleon I。因此，要了解帝国首都的来历，应从这一时代入手：该星球先是联邦的中心，后来成为帝国的中心。\n\n第三帝国因此是在一张星球分散、长期彼此隔绝的版图上开始的。其建立者不能假定旧有的航线仍然可用，每一次重新联系都必须从残存的基础重建。漫漫长夜解释了第三帝国初期为何面对的是零散的版图，而非仅仅是史料中的空白。它是始于-5400年第一帝国建立的四个时代中的最后一个。"
+  },
+  "links": {},
+  "related": [
+    "first-imperium",
+    "rule-of-man",
+    "interstellar-wars",
+    "jump-drive",
+    "sylean-federation"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": [
+    {
+      "en": "The internal stages of the Long Night and their dates are not yet checked against canon.",
+      "zh": "漫漫长夜的内部阶段及其年代尚未对照正典核实。"
+    }
+  ]
+}

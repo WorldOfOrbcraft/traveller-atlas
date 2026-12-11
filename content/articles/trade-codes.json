@@ -1,0 +1,30 @@
+{
+  "id": "trade-codes",
+  "kind": "concept",
+  "title": {
+    "en": "Trade codes",
+    "zh": "贸易代码"
+  },
+  "summary": {
+    "en": "Trade codes are short two-letter tags, such as Ag for agricultural or Hi for high population, that summarise what a world produces and needs. They are derived from the digits of its Universal World Profile.",
+    "zh": "贸易代码是简短的两字母标签，例如农业世界（Ag）或高人口（Hi），概括一个世界出产什么、需要什么。它们由通用世界档案的数字推导而来。"
+  },
+  "body": {
+    "en": "Trade codes are two-letter tags attached to a world, derived from the digits of its Universal World Profile, so anyone who reads the profile can work out many of them. Some describe the surface. Va (vacuum) marks a world without a usable atmosphere, Wa (water world) one that is mostly ocean, and Ba (barren) one without a living biosphere. Together these give a quick picture of what a world looks like before anyone lands. A Va world, for example, offers no air to breathe, so visitors arrive in sealed suits or not at all.\n\nOthers describe production and need. Ag (agricultural) worlds tend to supply food and raw goods. Ni (non-industrial) worlds have little manufacturing and so buy manufactured goods, while In (industrial) and Hi (high population) worlds tend to need food and raw materials in quantity. Ri (rich) and Po (poor) describe wealth and affect how goods are valued.\n\nCodes guide what a merchant carries, though they are not a fixed price list. Manufactured goods suit a non-industrial world, and food suits a populous world with little farmland. The value of a cargo also depends on the starport, the travel zone and local markets. Codes combine into a richer picture: a world marked both Ag and Ni grows food but makes little, so its trading partners need different cargoes from a world marked In and Hi. This atlas lists each world's codes beneath it, so a reader can compare a route at a glance.\n\nTrade codes also show what a world will pay for. A world marked In and Hi often buys raw materials, while a world marked Po may have little to offer in return for a valuable cargo. Reading the codes together with the profile digits gives a fuller view than either alone. A reader can therefore use the codes to shortlist destinations before opening any detailed world entry.",
+    "zh": "贸易代码是附在世界上的两字母标签，由通用世界档案的数字推导而来，因此读懂档案的人就能推出其中许多代码。部分代码描述地表：Va（真空）表示世界没有可用的大气，Wa（水世界）表示以海洋为主，Ba（贫瘠）表示没有生命圈。这些代码能在任何人登陆之前，让人对世界的样貌有大致印象。例如 Va 世界没有可供呼吸的空气，访客只能身穿密封服前往，否则便无法前往。\n\n另一些代码描述生产与需求。Ag（农业）世界多供应粮食和原材料。Ni（非工业）世界制造业薄弱，因而购入制成品；In（工业）和 Hi（高人口）世界则往往需要大量粮食与原材料。Ri（富裕）和 Po（贫困）描述财富水平，影响货物的估值。\n\n代码能指引商人运载什么，但它并非固定的价目表。制成品适合非工业世界，粮食则适合耕地稀少的人口大国。一批货物的实际价值还取决于星港、旅行区域以及当地市场。多个代码组合起来，画面更加丰富：同时标为 Ag 和 Ni 的世界产出粮食却几乎不搞制造，其贸易伙伴所需的货物便与标为 In 和 Hi 的世界大不相同。本图集在每个世界下方列出其代码，读者可以据此快速比较航线。\n\n贸易代码也显示一个世界愿意为什么付出代价。标为 In 和 Hi 的世界往往购买原材料，而标为 Po 的世界用来换取贵重货物的东西可能不多。把代码与档案中的数字结合来读，比单看任何一方都更完整。因此读者可以先凭代码筛选目的地，再去查看各世界的详细条目。"
+  },
+  "related": [
+    "uwp",
+    "starports",
+    "travel-zones",
+    "world-regina",
+    "world-capital"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}
