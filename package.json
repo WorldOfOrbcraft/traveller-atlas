@@ -10,12 +10,12 @@
     "dev": "bun run data && vite",
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
     "build": "bun run data && bun run typecheck && vite build",
-    "precompress": "bun scripts/precompress.ts",
+    "precompress": "orbcraft-site precompress",
     "test": "bun test tests",
     "perf:size": "bun scripts/perf-size.ts",
     "perf": "bun scripts/perf.ts",
-    "smoke": "bun scripts/smoke.ts",
-    "check": "bun run build && bun run test && bun run perf:size && bun scripts/vercel-json.ts --check"
+    "smoke": "orbcraft-site smoke",
+    "check": "bun run build && bun run test && orbcraft-site precompress && bun run perf:size && orbcraft-site check"
   },
   "dependencies": {
     "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",

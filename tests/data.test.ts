@@ -1,10 +1,10 @@
 /** Checks on the generated data (run `bun run data` first): the territory file decodes to two seamless layers, each
- *  sector chunk is well formed, articles are bilingual, and vercel.json matches what scripts/vercel-json.ts writes. */
+ *  sector chunk is well formed and articles are bilingual
+ *  (vercel.json against site.config.mjs and the build: `orbcraft-site check`). */
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { checkRegionTopology, decodeRegionLayers, regionAt } from '@dajiaohuang/orbcraft/content'
 import { globalHex, hexPoint } from '../src/hex'
-import { vercelJson } from '../scripts/vercel-json'
 
 const gen = 'src/generated'
 test('generated data exists', () => { expect(existsSync(`${gen}/territory.bin`)).toBe(true) })
@@ -42,8 +42,4 @@ test('articles are bilingual and cite sources', () => {
     for (const f of ['title', 'summary', 'body']) { expect(a[f].en.length).toBeGreaterThan(0); expect(a[f].zh.length).toBeGreaterThan(0) }
     expect(a.sources.length).toBeGreaterThan(0)
   }
-})
-
-test('vercel.json is current and its Brotli rewrites cover what precompress.ts compresses', () => {
-  expect(JSON.parse(readFileSync('vercel.json', 'utf8'))).toEqual(vercelJson())
 })

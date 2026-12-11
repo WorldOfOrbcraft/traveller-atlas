@@ -263,6 +263,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
         ctx.fillStyle = label.color; ctx.fillText(label.text, label.x, label.y + 4)
       }
       canvas.dataset.k = k.toFixed(2)
+      if (s.territory && !performance.getEntriesByName('map-drawn').length) performance.mark('map-drawn')
       canvas.dataset.worlds = String(chunks.reduce((n, c) => n + c.worlds.length, 0))
       clearTimeout(viewTimer)
       viewTimer = window.setTimeout(() => onViewRef.current?.({ ...view }), 250)
