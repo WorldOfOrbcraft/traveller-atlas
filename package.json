@@ -18,7 +18,7 @@
     "check": "bun run build && bun run test && bun run perf:size && bun scripts/vercel-json.ts --check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.15.9.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
     "d3-geo": "3.1.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
