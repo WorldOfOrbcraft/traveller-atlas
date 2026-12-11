@@ -1,0 +1,36 @@
+{
+  "id": "travel-zones",
+  "kind": "concept",
+  "title": {
+    "en": "Travel zones",
+    "zh": "旅行区域"
+  },
+  "summary": {
+    "en": "Travel zones classify a world and its surrounding space for travellers, using Green for ordinary conditions, Amber for caution and Red for places the Imperium interdicts.",
+    "zh": "旅行区域为世界及其周边空间划分安全等级：绿色为一般状况，琥珀色为警示，红色则是帝国禁止通行的区域。"
+  },
+  "body": {
+    "en": "Every world carries a travel zone, a category that tells travellers how carefully to behave. Green is the default and means ordinary conditions. Amber is a caution, and the Travellers' Aid Society recommends that travellers take care there. Red is the most serious rating: the Imperium interdicts it, which bars ordinary traffic from entering. Green worlds need only ordinary prudence.\n\nZones describe conditions at a given date, and a rating can be raised or lowered as events change. A zone is advice for people who must decide whether to visit: merchants weighing a cargo, Scouts planning a survey, and naval officers judging how much force a place needs. A zone does not tell a captain what to do in every case, but it gives warning before the ship commits to a jump.\n\nZones matter most on the frontier and along the borders of domains and client states, where central control is thinner and local powers are more active. For a referee, a zone adds risk to a voyage, and it can be changed to suit a campaign's events. Because a route can pass through several zones, a captain plans each stop against its zone, its starport grade and its trade codes together. A zone rating says nothing by itself about the cause of danger, so the reader must look to the world's history or the events around it.\n\nTravel zones also work as a warning between the ship and the government. A captain reads the zone of the destination and its neighbours before committing to a jump, because adjacent worlds can carry different ratings. A Scout survey, a merchant convoy and a naval patrol each weigh the same rating differently, and the rating gives all of them a common reference point. Reading a zone therefore means reading the world it is attached to, not the sector around it.",
+    "zh": "帝国的每颗世界都标有旅行区域，这一分类告诉旅行者应当多么谨慎。绿色为默认值，表示一般状况。琥珀色是警示，旅行者援助协会（Travellers' Aid Society）建议旅行者在那里多加小心。红色是最严重的等级，帝国对其实行禁止，普通飞船不得进入。绿色世界只需一般的谨慎即可。\n\n旅行区域反映的是某一日期的状况，等级会随事件变化而提高或降低。它是给需要决定是否前往者的建议：权衡货物的商人、规划勘测的侦察员，以及判断某地需要多少兵力的海军军官。区域并不能替船长决定每一种情况下的行动，但它能在飞船做出跃迁之前给出警告。\n\n旅行区域在边境地带以及领地和附庸国的边界上最为重要，那里的中央控制较为薄弱，地方势力更为活跃。对主持人而言，区域为航行增添风险，也可以依据战役的事件加以调整。由于一条航线可能经过多个区域，船长在规划每一站时，需要将其区域、星港等级和贸易代码一并考虑。等级本身并未说明危险的成因，读者需要查看该世界的历史或其周边的事件。\n\n旅行区域也是飞船与政府之间的一种警示。船长在做出跃迁之前，会同时查看目的地及其邻近世界的区域，因为相邻的世界可能标示不同的等级。侦察勘测、商船护航与海军巡逻对同一等级的权衡各不相同，但等级为他们提供了共同的参照。因此，解读旅行区域就是解读它所附着的那颗世界，而不是其周围的星区。"
+  },
+  "related": [
+    "starports",
+    "trade-codes",
+    "uwp",
+    "imperial-domains",
+    "client-states-and-non-aligned"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ],
+  "pending": [
+    {
+      "en": "Who assigns travel zones in the setting (the Imperial government, planetary authorities or the Scout Service) is to be checked.",
+      "zh": "设定中由谁划定旅行区域（帝国政府、行星当局还是侦察局），待核对。"
+    }
+  ]
+}

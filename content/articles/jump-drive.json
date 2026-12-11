@@ -1,0 +1,33 @@
+{
+  "id": "jump-drive",
+  "kind": "concept",
+  "title": {
+    "en": "Jump drive",
+    "zh": "跃迁引擎"
+  },
+  "summary": {
+    "en": "The jump drive lets a starship cross interstellar distances by entering jump space, a region outside normal space, and re-emerging at its destination. Each jump takes about one week whatever its distance.",
+    "zh": "跃迁引擎让星舰通过进入跃迁空间（常规空间之外的一个区域）跨越星际距离，并在目的地重新出现。无论跃迁距离多远，每次大约需要一周。"
+  },
+  "body": {
+    "en": "The jump drive is the device that makes interstellar travel practical in the Third Imperium. A ship fitted with one enters jump space, a region outside normal space, and emerges at its destination after the passage. Distance is measured in parsecs, and the jump number of the drive, from 1 to 6, sets how many parsecs each jump covers. A jump-2 ship crosses two parsecs at a time, so a route six parsecs long takes three jumps. Jump numbers are the main thing a ship's rating tells its crew about its reach.\n\nEvery jump takes about one week of ship time whatever its distance, so a long jump costs no more time than a short one. Before jumping, a ship must leave the 100-diameter limit of any world, which means clearing its gravity well first. Each jump also uses fuel, and a ship refuels at a starport or by skimming a gas giant before its next leap. A route of four jumps therefore keeps a crew out of contact for about four weeks.\n\nThe drive sets the pace of travel, and so it shapes the economy. Trade routes follow the worlds reachable in a few jumps, and starports on those routes become hubs that other worlds depend on. A route without a refuelling point limits how far a ship can go, because it cannot carry enough fuel for every jump it would need. The Scout Service's Xboat network runs on the same principle, and the Imperium's governance across its sectors rests on the same capability.\n\nFor a referee a jump is a useful unit of distance. It tells the crew how far they must travel and how long they will be out of contact, and it fixes when a message or a replacement part can arrive. Because every jump takes the same week, a referee can schedule arrivals without measuring each route's length.",
+    "zh": "跃迁引擎是让星际旅行在第三帝国切实可行的装置。装备它的飞船进入跃迁空间，即常规空间之外的一个区域，经过航程后在目的地重新出现。距离以秒差距计，引擎的跃迁数从 1 到 6，决定每次跃迁能跨越的秒差距数。例如跃迁数为 2 的飞船每次跨越两秒差距，因此六秒差距的航线需要三次跃迁。跃迁数是飞船等级告诉船员其航程范围的主要信息。\n\n无论距离远近，每次跃迁大约都需要一周的船上时间，较远的跃迁耗时并不更多。跃迁前，飞船必须驶出任何世界 100 个直径的范围，也就是先脱离行星的引力井。每次跃迁都要消耗燃料，飞船需在星港补给，或在气态巨行星上采集燃料，才能进行下一次跃迁。因此，一条四次跃迁的航线会让船员大约四周与外界失去联络。\n\n跃迁引擎决定了旅行的节奏，也塑造了经济格局。航线沿几次跃迁内可抵达的世界展开，沿途的星港便成为其他世界所依赖的枢纽。若航线上缺少补给点，飞船携带的燃料便不足以支撑所需的全部跃迁。侦察局的 X 快船网络同样依靠这一原理运行，帝国跨越各星区的治理也以同样的能力为基础。\n\n对主持人而言，跃迁是一个实用的距离单位。它告诉船员要走多远、将有多久与外界失去联系，也决定了一条消息或一件备件何时能够送达。由于每次跃迁耗时相同，主持人无需逐条测量航线长度，即可安排抵达的时间。"
+  },
+  "links": {
+    "polity": "Im"
+  },
+  "related": [
+    "starports",
+    "xboat-network",
+    "scout-service",
+    "uwp",
+    "sectors-and-subsectors"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

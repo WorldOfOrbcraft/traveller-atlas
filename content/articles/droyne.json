@@ -1,0 +1,29 @@
+{
+  "id": "droyne",
+  "kind": "species",
+  "title": {
+    "en": "Droyne",
+    "zh": "德罗因（Droyne）"
+  },
+  "summary": {
+    "en": "The Droyne are small winged sophonts whose society is organised into castes. They are scattered across many worlds and are linked to the Ancients, a starfaring culture descended from them.",
+    "zh": "德罗因（Droyne）是有翅膀的小型智慧生物，社会按种姓组织。他们散居于许多星球，与远古者有着渊源，远古者是源自德罗因的星际文明。"
+  },
+  "body": {
+    "en": "The Droyne are small winged sophonts scattered across many worlds. Their society is organised into castes: workers, warriors, drones, technicians, sport and leaders. Each Droyne takes a caste in a rite of youth that uses the Coyns.\n\nA caste decides the duties of its members, so a Droyne's role is fixed in youth. Understanding the caste system is the starting point for any account of Droyne society.\n\nThe Droyne are linked to the Ancients, a starfaring culture descended from the Droyne and led by a figure called Grandfather. The Ancients lived about 300,000 years ago, and they destroyed themselves in the Final War, leaving ruins across charted space. The Droyne are therefore the ancestral people of the Ancients, and their scattered communities survive today.",
+    "zh": "德罗因（Droyne）是有翅膀的小型智慧生物，散居于许多星球。他们的社会分为若干种姓：工人（workers）、战士（warriors）、drone、技师（technicians）、sport与领袖（leaders）。每个德罗因都在青年仪式中选定自己的种姓，仪式使用名为Coyns的器物。\n\n种姓决定成员的职责，因此德罗因的角色在青年时即已确定。理解种姓制度，是了解德罗因社会的起点。\n\n德罗因与远古者（Ancients）有着密切联系。远古者是源自德罗因的星际文明，由一位名为Grandfather的领袖带领，活跃于约30万年前。他们在最终战争（Final War）中自我毁灭，遗迹遍布已探明的星空。因此，德罗因是远古者的祖先民族，其分散的社群至今仍然存在。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "ancients",
+    "hivers"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

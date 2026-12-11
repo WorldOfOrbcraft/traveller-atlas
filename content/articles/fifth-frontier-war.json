@@ -1,0 +1,40 @@
+{
+  "id": "fifth-frontier-war",
+  "kind": "history",
+  "title": {
+    "en": "Fifth Frontier War",
+    "zh": "第五次边境战争（Fifth Frontier War）"
+  },
+  "summary": {
+    "en": "The Fifth Frontier War was fought from 1107 to 1110 between the Third Imperium and the Zhodani Consulate in the Spinward Marches. The Sword Worlds Confederation sided with the Zhodani, and the war began two years after the atlas's 1105 snapshot.",
+    "zh": "第五次边境战争发生于1107年至1110年，交战双方为第三帝国与佐丹尼执政国，战场集中于旋臂边境。剑世界邦联站在佐丹尼一方参战。战争始于本图集1105年快照之后两年。"
+  },
+  "body": {
+    "en": "The Fifth Frontier War was fought from 1107 to 1110 Imperial between the Third Imperium and the Zhodani Consulate, the last of the five numbered Frontier Wars over the Spinward Marches. The earlier four ran 589–604, 615–620, 979–986 and 1082–1084, so the fifth broke out only twenty-three years after the fourth had ended.\n\nThis atlas shows the year 1105, two years before the war. Its map is therefore the frontier on the eve of the fighting: the Zhodani Consulate's Iadr Nsobl Province holds the coreward-spinward corner of the Spinward Marches, the Imperial worlds of the Domain of Deneb face it, and the Sword Worlds and Darrian confederations lie in the rimward part of the sector, towards the Trojan Reach. The Imperial and Zhodani fleets already stood watch on each other in 1105.\n\nThe Sword Worlds Confederation, whose Solomani-descended worlds take Germanic and Norse names and are governed from Gram, joined the Zhodani side. That turned a subsector inside the Marches into a hostile front at the Imperium's back.\n\nThe Zhodani Consulate is governed by councils of nobles who, with its intendants, openly use psionic powers. For the Imperium the Frontier Wars were contests over a distant border sector rather than over its heartland.",
+    "zh": "第五次边境战争发生于帝国历 1107 至 1110 年，交战双方是第三帝国与佐丹尼执政国，是围绕旋臂边境的五次「边境战争」中的最后一次。前四次分别在 589–604 年、615–620 年、979–986 年和 1082–1084 年，第五次距第四次结束只有二十三年。\n\n本图集描绘的是 1105 年，即开战前两年。因此地图上是战前的边境：佐丹尼执政国的 Iadr Nsobl 行省占据旋臂边境的核心—旋臂方向一角，帝国德内布领域（Domain of Deneb）的世界与之对峙，剑之世界与达里安两个联邦则位于星区的边缘方向，靠近特洛伊河段（Trojan Reach）。1105 年时，帝国与佐丹尼的舰队已在边境相互戒备。\n\n剑之世界联邦（Sword Worlds Confederation）站到了佐丹尼一方。这些由索罗曼尼人后裔建立的世界多用日耳曼和北欧式名字，以 Gram 为首府。它的参战让旋臂边境内部的一个星分区变成了帝国背后的敌对战线。\n\n佐丹尼执政国由贵族议会统治，贵族和行政官公开使用心灵能力。对帝国来说，历次边境战争争夺的是一个遥远的边境星区，而不是帝国腹地。"
+  },
+  "links": {},
+  "related": [
+    "frontier-wars",
+    "zhodani-consulate",
+    "sword-worlds-confederation",
+    "sector-spinward-marches",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Behind the Claw",
+      "publisher": "Mongoose Publishing"
+    }
+  ],
+  "pending": [
+    {
+      "en": "The outcome and peace terms of the war are to be checked.",
+      "zh": "战争的结局与和约条款待核。"
+    }
+  ]
+}

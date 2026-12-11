@@ -1,0 +1,23 @@
+{
+  "id": "sword-worlds-confederation",
+  "kind": "polity",
+  "title": { "en": "Sword Worlds Confederation", "zh": "剑世界联邦" },
+  "summary": {
+    "en": "The Sword Worlds Confederation is a human polity of the Sword Worlds subsector in the Spinward Marches, settled by Solomani-descended people and led from Gram.",
+    "zh": "剑世界联邦是位于旋臂边境的剑世界星分区中的人类政体，由索罗曼尼后裔定居，首府为格拉姆（Gram）。"
+  },
+  "body": {
+    "en": "The Sword Worlds Confederation is a human polity made up of the worlds of the Sword Worlds subsector in the Spinward Marches. Its settlers are Solomani-descended, and their names follow Germanic and Norse patterns. The Confederation's capital is Gram, at hex 1223 of the Spinward Marches sector.\n\nThe Solomani descent of the Sword Worlders links them to Terra, the homeworld of the Solomani. The Terra they trace their ancestry to has been an Imperial world since 1002, when the Imperium took it at the end of the Solomani Rim War.\n\nThe Confederation lies in the Spinward Marches, the sector where the Imperium and the Zhodani Consulate fought their Frontier Wars in 589–604, 615–620, 979–986 and 1082–1084. The Fifth Frontier War begins in 1107, and the Sword Worlds side with the Zhodani in it. That alignment puts the Confederation against the Imperium in that war.\n\nThe Spinward Marches sector is centred on Mora (Spin 3124, world profile AA99AC7-F). Its other subsector capitals include Regina (1910), Rhylanor (2716), Lunion (2124) and Glisten (2036), and its subsectors include the Sword Worlds and Darrian subsectors. The Confederation therefore shares its sector with the Darrian Confederation and with the Zhodani corner of the Marches. Behind the Claw covers the Spinward Marches and Deneb, and it is the best sourcebook for the Confederation's worlds and history.",
+    "zh": "剑世界联邦是由旋臂边境剑世界星分区中的各世界组成的人类政体。其定居者是索罗曼尼人的后裔，名字带有日耳曼与北欧的风格。联邦首府为格拉姆（Gram），位于旋臂边境星区 1223 格。\n\n剑世界人的索罗曼尼血统使他们与索罗曼尼人的母星地球相连。他们所追溯的地球自 1002 年起便由帝国掌控，那是索罗曼尼边缘战争结束时帝国夺取的世界。\n\n联邦位于旋臂边境，这里是帝国与佐丹尼执政国进行边境战争的地区，战争时间为 589–604、615–620、979–986 和 1082–1084 年。第五次边境战争将于 1107 年爆发，届时剑世界将站在佐丹尼一边参战。这一立场使联邦在该战争中与帝国对立。\n\n旋臂边境星区以 Mora（Spin 3124，世界档案 AA99AC7-F）为中心，其星分区包括剑世界与达里安星分区。该星区的其他星分区首府还有 Regina（1910）、Rhylanor（2716）、Lunion（2124）与 Glisten（2036）。因此，联邦与达里安邦联共处同一星区，也与旋臂边境中佐丹尼的角落相邻。《Behind the Claw》涵盖旋臂边境与德内布（Deneb），是了解联邦世界与历史的最佳资料书。"
+  },
+  "links": { "polity": "SwCf" },
+  "related": ["third-imperium", "darrian-confederation", "julian-protectorate", "client-states-and-non-aligned", "sector-spinward-marches", "zhodani-consulate", "fifth-frontier-war", "solomani-confederation", "world-regina"],
+  "sources": [
+    { "title": "Behind the Claw", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 },
+    { "title": "MegaTraveller Imperial Encyclopedia", "publisher": "Game Designers' Workshop", "year": 1987 }
+  ],
+  "pending": [
+    { "en": "The Confederation's founding date and its governing structure are to be checked against the sourcebooks before the article describes them.", "zh": "在本文描述之前，需对照资料书核实联邦的建国年份与治理结构。" }
+  ]
+}

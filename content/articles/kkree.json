@@ -1,0 +1,41 @@
+{
+  "id": "kkree",
+  "kind": "species",
+  "title": {
+    "en": "K'kree",
+    "zh": "科里（K'kree）"
+  },
+  "summary": {
+    "en": "The K'kree are large, centaur-like herbivores whose realm is known as the Two Thousand Worlds. Their homeworld Kirur lies outside this atlas, and they are strongly herd-minded and hostile to carnivores.",
+    "zh": "科里（K'kree）是体型高大、外形类似人马的草食性种族，其国度称为两千世界（Two Thousand Worlds）。他们的母星基鲁尔（Kirur）位于本图集之外，种群具有强烈的群体本能，并敌视肉食性生物。"
+  },
+  "body": {
+    "en": "The K'kree are large, centaur-like herbivores. Their realm is known as the Two Thousand Worlds, and their homeworld, Kirur, lies outside this atlas, trailing of the Third Imperium. K'kree society is strongly herd-minded, so individuals are expected to act for the group rather than alone.\n\nThe K'kree are hostile to carnivores. That hostility shapes any contact between K'kree and predatory species, such as the Aslan, whose ancestors were pouncing predators.\n\nOne point remains open. This atlas does not yet settle how the K'kree are governed, and that question is listed as pending. Writers who need a K'kree governing body should treat it as unknown rather than invent one.",
+    "zh": "科里（K'kree）是体型高大、外形类似人马的草食性种族。他们的国度称为两千世界（Two Thousand Worlds），母星基鲁尔（Kirur）位于本图集之外，处于帝国的后随一侧。科里社会具有强烈的群体本能，个人通常为整体行动，而非单独行动。\n\n科里敌视肉食者。这种敌意影响着科里与肉食性物种之间的一切接触，例如祖先为伏击型捕食者的阿斯兰（Aslan）。\n\n尚有一点未定：本图集尚未确定科里的治理方式，该问题列为待核对事项。需要科里的统治机构时，应视其为未知，而不要虚构。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "aslan",
+    "zhodani",
+    "hivers"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": [
+    {
+      "en": "How the K'kree are governed is not settled and is to be checked against the source books.",
+      "zh": "科里的治理方式尚未确定，须对照原始资料核对。"
+    }
+  ]
+}

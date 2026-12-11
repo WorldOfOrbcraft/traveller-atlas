@@ -1,0 +1,30 @@
+{
+  "id": "starports",
+  "kind": "concept",
+  "title": {
+    "en": "Starports",
+    "zh": "星港"
+  },
+  "summary": {
+    "en": "A starport is the landing and service facility of a world, graded A to E in the first character of its Universal World Profile, with X for a world that has none. The grade decides which services ships can expect, from fuel and repairs to berths.",
+    "zh": "星港是世界的降落与服务设施，在通用世界档案的首个字符中以 A 至 E 标示等级，X 表示无星港。等级决定飞船能获得的服务，从燃料、维修到泊位不等。"
+  },
+  "body": {
+    "en": "Every world in the Third Imperium carries a starport grade as the first character of its Universal World Profile. Grades A to E run from the most developed to the least: class A has the largest facility, the most berths and the fullest services, class B is good, class C is routine and class D is poor. Class E is a frontier site, little more than a landing area marked out on open ground. A world marked X has no starport, so ships must land unaided or obtain supplies elsewhere.\n\nA starport sells fuel, supplies and repair work to passing ships. Refined fuel may be available to buy at a good port, while at a poorer one a ship may need to skim fuel from a gas giant instead. Berthing fees, cargo handling and passenger services also depend on the grade, so a traveller can judge much of what a world offers from a single letter before jumping in. Worlds too small for a starport may have a spaceport graded F to H instead, and the code Y marks minor worlds.\n\nStarports also shape commerce. Class A and B facilities are the hubs of trade, while lower grades, spaceports and no-port worlds offer fewer services and depend more on local arrangements. Merchants plan routes around the hubs, and the Scout Service and the Xboat network rely on the same starports to refuel their ships and pass on messages. The atlas notes each world's grade, so a reader can see where a route is well supported.\n\nBecause the starport grade is the first character of the profile, it is the first thing to read when comparing destinations. Two worlds of the same size and atmosphere can differ greatly in grade. A class E landing area offers little beyond the ground itself, so a ship arriving there must carry its own supplies for the next jump.",
+    "zh": "每个世界的通用世界档案首个字符都是星港等级。等级从高到低：A 级设施最大，泊位与服务最完备；B 级为良好，C 级为常规，D 级为较差。E 级为边境，只是开阔地上划出的一块降落区。标为 X 的世界没有星港，飞船只能自行降落，或另寻他处补给。\n\n星港向过往飞船出售燃料、补给并提供维修。较好的星港可能备有精炼燃料供购买；档次较低的港口，飞船可能只能从气态巨行星中自行采集燃料。泊位费、货物装卸和客运服务同样取决于等级，旅行者只看一个字母，就能大致判断一个世界能提供什么。规模太小、不设星港的世界，可能只有 F 至 H 级的太空港（spaceport）；Y 则标示小型世界。\n\n星港也塑造了商业格局。A 级和 B 级设施是贸易的核心，较低等级的星港、太空港与无港世界则服务较少，更依赖当地的安排。商人围绕这些枢纽规划航线，侦察局与 X 快船网络同样依靠相同的星港补充燃料、交接信件。本图集在每个世界上标注星港等级，读者由此可以看出一条航线大致能获得怎样的支持。\n\n由于星港等级是档案的首个字符，比较不同目的地时最先看到的就是它。两个大小与大气相同的世界，星港等级可能相差甚远。E 级降落区除了地面本身几乎别无所有，因此抵达那里的飞船必须自带下一次跃迁所需的补给。"
+  },
+  "related": [
+    "uwp",
+    "trade-codes",
+    "jump-drive",
+    "travel-zones",
+    "xboat-network"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "uwp",
+  "kind": "concept",
+  "title": { "en": "Universal World Profile", "zh": "通用世界档案" },
+  "summary": {
+    "en": "The Universal World Profile (UWP) sums up a world in one line of eight digits: starport, size, atmosphere, hydrographics, population, government, law level and tech level.",
+    "zh": "通用世界档案（UWP）用一行八位代码概括一个世界：星港、尺寸、大气、水圈、人口、政府、法律等级和科技等级。"
+  },
+  "body": {
+    "en": "A UWP such as A788899-C is read left to right. The first character is the starport class, from A (excellent) to E (frontier) or X (none). The next six digits are size, atmosphere, hydrographics, population, government and law level, each written in extended hexadecimal so that values above 9 use letters. After the dash comes the tech level.\n\nThe profile is a compact reference for travellers and referees: it says whether a ship can refuel, how hostile the air is, roughly how many people live there and how strictly they are governed. Trade codes such as Ag (agricultural) or Hi (high population) follow from these digits, and this atlas lists them under each world.\n\nThe digits describe the mainworld of a system, the world that matters most to interstellar traffic. Other planets of the system are summed up by the PBG figure (population multiplier, planetoid belts, gas giants) and the count of worlds.",
+    "zh": "像 A788899-C 这样的 UWP 从左往右读。第一个字符是星港等级，从 A（优良）到 E（边境），X 表示没有星港。接下来六位依次是尺寸、大气、水圈、人口、政府和法律等级，用扩展十六进制书写，大于 9 的值用字母表示。短横之后是科技等级。\n\n这份档案是旅行者和主持人的速查卡：能否补给燃料、空气有多危险、大约住着多少人、管得有多严，一眼可见。农业（Ag）、高人口（Hi）等贸易代码由这些数字推出，本图集在每个世界页面上列出。\n\nUWP 描述的是星系的主世界，也就是对星际交通最重要的那颗星球。星系里的其他天体由 PBG（人口乘数、小行星带、气态巨行星）和世界数量概括。"
+  },
+  "sources": [{ "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022, "locator": "World creation" }]
+}

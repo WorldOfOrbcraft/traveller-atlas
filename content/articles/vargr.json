@@ -1,0 +1,33 @@
+{
+  "id": "vargr",
+  "kind": "species",
+  "title": {
+    "en": "Vargr",
+    "zh": "瓦格尔（Vargr）"
+  },
+  "summary": {
+    "en": "The Vargr are a dog-like species that the Ancients uplifted from Terran wolf-like canines. Most live in the Vargr Extents, coreward of the Imperium, and their homeworld Lair lies outside this atlas.",
+    "zh": "瓦格尔（Vargr）是一种犬型种族，由远古者从地球上的类狼犬科动物提升而来。多数瓦格尔人居住在帝国核心一侧的瓦格尔边域（Vargr Extents），其母星拉尔（Lair）位于本图集之外。"
+  },
+  "body": {
+    "en": "The Vargr are a dog-like species. The Ancients uplifted them from Terran wolf-like canines, so the Vargr owe their origin to the Ancients. Their homeworld is Lair in the Provence sector, which lies outside this atlas. Vargr communities live across the Vargr Extents, which lie coreward of the Third Imperium, and in other regions where Vargr have settled.\n\nCharisma decides leadership among the Vargr. States therefore form and fall quickly. Vargr corsairs are famous in Imperial accounts, and raiding is a well-known part of their reputation, though many Vargr also work as traders and crew.\n\nVargr fought as allies of the Zhodani in the Frontier Wars of the Spinward Marches, against the Third Imperium. Vargr also live in the Julian Protectorate, a multi-species state of humans and Vargr trailing of the Imperium. The Protectorate is heir to the coalition that halted Imperial expansion in the Julian War of 175 to 191, so Vargr and humans there have cooperated as well as fought.",
+    "zh": "瓦格尔（Vargr）是一种犬型种族。远古者将地球上的类狼犬科动物提升为智慧种族，因此瓦格尔的起源可追溯至远古者。他们的母星拉尔（Lair）位于普罗旺斯星区（Provence），不在本图集之内。瓦格尔社群分布在帝国核心一侧的瓦格尔边域，也散居于他们定居的其他地区。\n\n瓦格尔的领导权取决于个人魅力，因此其国家形成与瓦解都很迅速。瓦格尔海盗（corsair）在帝国的记载中名声显赫，劫掠是其声誉的重要组成部分，不过许多瓦格尔人也从事贸易与船员工作。\n\n在旋臂边境的边境战争中，瓦格尔与佐丹尼人结盟，对抗第三帝国。瓦格尔也生活在朱利安保护领（Julian Protectorate）中，这是一个由人类与瓦格尔组成的多物种国家，位于帝国的后随一侧。该保护领是朱利安联盟的继承者，这一联盟在175年至191年的朱利安战争中阻止了帝国的扩张，因此瓦格尔与人类在其中既有合作，也有冲突。"
+  },
+  "links": {},
+  "related": [
+    "humaniti",
+    "vargr-extents",
+    "aslan"
+  ],
+  "sources": [
+    {
+      "title": "Alien Module 2: Vargr",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

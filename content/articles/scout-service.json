@@ -1,0 +1,33 @@
+{
+  "id": "scout-service",
+  "kind": "organisation",
+  "title": {
+    "en": "Scout Service",
+    "zh": "侦察局"
+  },
+  "summary": {
+    "en": "The Scout Service, formally the Imperial Interstellar Scout Service, explores and surveys the Imperium, provides the Second Survey world data and runs the Xboat network. It is a separate service from the Imperial Navy.",
+    "zh": "侦察局即帝国星际侦察局，负责探索和勘测帝国领地，提供第二次勘测的世界数据，并运营 X 快船网络。它是独立于帝国海军的机构。"
+  },
+  "body": {
+    "en": "The Scout Service, formally the Imperial Interstellar Scout Service, has four main jobs: exploration, survey, communications and contact. Its crews travel to unknown or poorly recorded systems and collect data on the worlds they visit. The Second Survey world data that this atlas uses comes from that survey work, and the sector maps are built on it. Their records then feed the planning of routes and the choice of where ships are sent. Exploration and survey are the core of the work, and the other two jobs depend on them: communications needs known routes, and contact needs known worlds.\n\nCommunications means the Xboat network, which the Scout Service runs as a courier service carrying mail and news between distant worlds. Contact is its fourth role, and it puts Scout crews in direct dealings with worlds and peoples the Imperium knows little about. Its ships and bases are its own, so the service's reach depends on its own resources.\n\nThe Scout Service is separate from the Imperial Navy, and its ships report back to the wider service and to the government. Those reports help decide which frontier worlds to watch. Survey records age, and the Imperium's knowledge of distant worlds is never perfectly current, so an outdated profile can become a plot point. For a referee, a Scout ship is a simple way to bring a new character or world into a story. Because the Navy and the Scouts answer to separate commands, a report from a Scout crew does not pass through a naval officer.\n\nSurvey data is recorded as Universal World Profiles, with fields from starport and size through to tech level, so every surveyed world can be compared on the same terms. That common format is what lets the atlas place thousands of worlds on one map and lets a reader compare a world in one sector with one in another.",
+    "zh": "侦察局即帝国星际侦察局，主要承担四项工作：探索、勘测、通信和接触。其船员前往未知或记录不足的星系，收集所访问世界的资料。本图集所用的第二次勘测世界数据即来自这一勘测工作，星区地图也建立在这些数据之上。其记录随后用于规划航线，并决定飞船派往何处。探索与勘测是工作的核心，其余两项都依赖于它们：通信需要已知的航线，接触则需要已知的世界。\n\n通信指的是 X 快船网络，侦察局将其作为信使服务运营，在遥远的世界之间传递信件与新闻。接触是侦察局的第四项职能，它使侦察船员直接与帝国知之甚少的世界和族群打交道。其船只与基地都属于自身，因此该机构的能力范围取决于它自己的资源。\n\n侦察局独立于帝国海军，其船只向整个机构和政府汇报。这些报告有助于决定应当关注哪些边境世界。勘测记录会逐渐老化，而帝国对遥远世界的认识从来不是完全及时的，因此过时的档案也可能成为情节线索。对主持人而言，侦察船是把新角色或新世界带入故事的简便途径。由于海军与侦察局分属不同的指挥系统，侦察船员的报告不会经过海军军官之手。\n\n勘测数据以通用世界档案的形式记录，字段从星港与大小一直到科技等级，因此每颗被勘测的世界都可以在同样的标准下比较。正是这种统一格式，让本图集能把数千颗世界放在同一张地图上，也让读者能比较不同星区的世界。"
+  },
+  "links": {
+    "polity": "Im"
+  },
+  "related": [
+    "xboat-network",
+    "imperial-navy",
+    "sectors-and-subsectors",
+    "jump-drive",
+    "uwp"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

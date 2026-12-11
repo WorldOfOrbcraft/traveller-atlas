@@ -1,0 +1,22 @@
+{
+  "id": "zhodani-consulate",
+  "kind": "polity",
+  "title": { "en": "Zhodani Consulate", "zh": "佐丹尼执政国" },
+  "summary": {
+    "en": "The Zhodani Consulate is a large human state beyond the Imperium's frontier, ruled by councils of nobles, where psionic ability is openly used in public power.",
+    "zh": "佐丹尼执政国是位于帝国边境之外的庞大人类国家，由贵族议会统治，灵能在公共权力中被公开运用。"
+  },
+  "body": {
+    "en": "The Zhodani Consulate is a large human state that lies beyond the Imperium's frontier. It is ruled by councils of nobles. The Zhodani are one of the major human races, and their state is organised around collective discipline rather than around the domains that structure the Imperium. Its homeworld, Zhdant, lies outside this atlas's map. The Zhodani are one of the three major human races, alongside the Solomani and the Vilani.\n\nPsionics is central to Zhodani government. Nobles and intendants openly use psionic abilities, so psionic power is part of how the state rules rather than a hidden talent. The Consulate's Thought Police (Tavrchedl') watch the population for discontent, and the state's control rests on that combination of visible psionic power and constant surveillance.\n\nThe Zhodani hold the coreward-spinward corner of the Spinward Marches, in Iadr Nsobl Province. There the Imperium and the Consulate have fought a series of Frontier Wars: 589–604, 615–620, 979–986 and 1082–1084. The Zhodani fought these wars with Vargr allies. In 1105 the Imperial fleets of the Spinward Marches face the Zhodani across that frontier, and the Fifth Frontier War begins in 1107, two years after this atlas's date.\n\nSet beside the Imperium, the Consulate is a state of councils and training, while the Imperium is an empire run through noble-held domains. Alien Module 4: Zhodani describes the Consulate's institutions and military in detail, and it is the place to start for readers who want more than this outline.",
+    "zh": "佐丹尼执政国是位于第三帝国边境之外的庞大人类国家，由贵族议会统治。佐丹尼是主要的人类种族之一，其国家围绕集体纪律组织起来，而不是像帝国那样围绕领地构建。其母星佐丹尼（Zhdant）位于本图集地图之外。佐丹尼是三个主要人类种族之一，另两个是索罗曼尼人与维兰人。\n\n灵能（psionics）是佐丹尼政府的核心。贵族与行政官员公开运用灵能，灵能因此成为统治方式的一部分，而不是隐藏的天赋。执政国的思想警察（Tavrchedl'）监视民众是否心生不满，国家的控制力正来自这种公开的灵能权力与持续的监视相结合。\n\n佐丹尼控制着旋臂边境的东北侧角落，即 Iadr Nsobl 省。在这里，帝国与执政国打过一系列边境战争：589–604、615–620、979–986 和 1082–1084 年。佐丹尼在这些战争中有瓦格尔盟友相助。1105 年，旋臂边境的帝国舰队正与佐丹尼隔界相对，第五次边境战争将于 1107 年爆发，比本图集的年代晚两年。\n\n与帝国相比，执政国是一个以议会与训练为基础的国家，而帝国则是通过贵族持有的领地来治理的帝国。《Alien Module 4: Zhodani》详细介绍了执政国的制度与军事，有意深入了解的读者应从此书开始。"
+  },
+  "links": { "polity": "Zh" },
+  "related": ["third-imperium", "zhodani", "client-states-and-non-aligned", "aslan-hierate", "imperial-navy", "solomani-confederation", "sector-spinward-marches", "frontier-wars", "fifth-frontier-war", "vargr-extents"],
+  "sources": [
+    { "title": "Alien Module 4: Zhodani", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 }
+  ],
+  "pending": [
+    { "en": "The names and membership of the councils of nobles that rule the Consulate are to be checked against Alien Module 4: Zhodani.", "zh": "统治执政国的贵族议会的名称与成员构成，需对照《Alien Module 4: Zhodani》核实。" }
+  ]
+}

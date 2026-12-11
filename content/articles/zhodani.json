@@ -1,0 +1,35 @@
+{
+  "id": "zhodani",
+  "kind": "species",
+  "title": {
+    "en": "Zhodani",
+    "zh": "佐丹尼人（Zhodani）"
+  },
+  "summary": {
+    "en": "The Zhodani are a major human race who form the Zhodani Consulate, which holds the coreward-spinward corner of the Spinward Marches. Their nobles and intendants openly use psionics.",
+    "zh": "佐丹尼人（Zhodani）是人类中的一个主要人种，组成了佐丹尼执政国（Zhodani Consulate）。该国占据旋臂边境（Spinward Marches）靠近核心、靠近旋臂一侧的一角，其贵族与行政官公开运用心灵感应能力。"
+  },
+  "body": {
+    "en": "The Zhodani are a major human race, and the Zhodani Consulate is their state. It holds the Iadr Nsobl Province in the coreward-spinward corner of the Spinward Marches, and its homeworld, Zhdant, lies outside this atlas. The Consulate is ruled through councils of nobles, and its nobles and intendants openly use psionics, which sets Zhodani public life apart from Imperial practice.\n\nPsionic talent is an open part of Zhodani public life rather than a hidden skill. Nobles and intendants use it in administration, and the Thought Police, called Tavrchedl', watch the population for discontent. Dissent is therefore a matter for the state's watch rather than private opinion alone.\n\nThe Zhodani and the Third Imperium have fought repeated Frontier Wars in the Spinward Marches, and Vargr fought as Zhodani allies. The first ran from 589 to 604, the second from 615 to 620, the third from 979 to 986 and the fourth from 1082 to 1084. The fifth, from 1107 to 1110, falls two years after this atlas's year, and the Sword Worlds side with the Zhodani in it.\n\nThis atlas does not record how the Consulate's councils of nobles choose their members, so that detail is left out.",
+    "zh": "佐丹尼人（Zhodani）是人类中的一个主要人种，佐丹尼执政国（Zhodani Consulate）则是他们的国家。该国占据旋臂边境靠近核心、靠近旋臂一侧的亚德尔·恩索布尔省（Iadr Nsobl Province）。其母星Zhdant位于本图集之外。执政国由贵族议会统治，贵族与行政官公开运用心灵感应能力，这使佐丹尼的公共生活与帝国的做法截然不同。\n\n心灵感应能力在佐丹尼的公共生活中是公开的，而非隐秘的技能。贵族与行政官在行政中运用它，而名为Tavrchedl'的思想警察则监视民众的不满。因此，不满首先是国家监控的对象，而不只是私下的意见。\n\n佐丹尼人与第三帝国在旋臂边境已多次爆发边境战争，佐丹尼一方还有瓦格尔盟友。第一次战争从589年打到604年，第二次从615年打到620年，第三次从979年打到986年，第四次从1082年打到1084年。第五次战争在1107年至1110年间进行，发生在本图集年代之后两年，届时剑世界（Sword Worlds）站在佐丹尼一方参战。\n\n本图集未记录执政国的议会如何选出成员，因此该细节从略。"
+  },
+  "links": {
+    "polity": "Zh"
+  },
+  "related": [
+    "humaniti",
+    "zhodani-consulate",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "Alien Module 4: Zhodani",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

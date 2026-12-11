@@ -1,0 +1,41 @@
+{
+  "id": "sylean-federation",
+  "kind": "history",
+  "title": {
+    "en": "Sylean Federation",
+    "zh": "塞利安联邦（Sylean Federation）"
+  },
+  "summary": {
+    "en": "The Sylean Federation was a Long Night-era federation centred on Sylea, the world now called Capital in Core sector hex 2118. In year 0 Cleon Zhunastu proclaimed the Third Imperium on its base.",
+    "zh": "塞利安联邦是漫漫长夜时代的一个联邦，以塞利亚（Sylea）为中心，该星球如今名为Capital，位于核心星区2118坐标。第0年，Cleon Zhunastu以该联邦为基础宣告建立第三帝国。"
+  },
+  "body": {
+    "en": "The Sylean Federation was a human federation of the Long Night era. Its centre was Sylea, the world now called Capital, at hex 2118 in the Core sector. From that world it held a region of surrounding space at a time when most worlds had lost the old routes that once linked them. The Federation's reach depended on jump routes, and each jump took about a week whatever its distance. The world's later name, Capital, reflects its role as the seat of the Imperium.\n\nThe Federation's end was also the basis for what followed. In year 0 Cleon Zhunastu proclaimed the Third Imperium on the base of the Sylean Federation and took the title Cleon I. The new state kept Sylea as its centre. In 1105 that world, Capital, is the Imperial capital, with a Universal World Profile of A586A98-F.\n\nThe Federation therefore connects two parts of the atlas's timeline. Its institutions and borders came out of the Long Night, and the Third Imperium was built on them. The name survives in the Domain of Sylea, one of the Imperium's domains, which is why the name recurs on the Imperial map. The Core sector, with 546 worlds, contains the region around Capital, so the Federation's former centre lies within it.\n\nReaders who want to trace the Federation further should start with the Core sector article, which covers the region around Sylea, and then turn to The Third Imperium sourcebook cited here. The Federation's founding date and its full extent are not yet checked, and those are the open questions for this article.",
+    "zh": "塞利安联邦是漫漫长夜时代的一个人类联邦。其中心为塞利亚（Sylea），即如今名为Capital的星球，位于核心星区2118坐标。在多数星球已失去旧有航线的时代，该联邦依托这一星球控制了周边的一片空间。联邦的势力范围依赖跃迁航线，每次跃迁约需一周，与距离无关。该星球后来的名称Capital，反映了它作为帝国所在地的角色。\n\n联邦的终结同时也是其后续的基础。第0年，Cleon Zhunastu以塞利安联邦为基础宣告建立第三帝国，并自称Cleon I。新国家仍以塞利亚为中心。到1105年，这一星球即Capital，是帝国首都，通用星球概况为A586A98-F。\n\n因此，联邦把本图集时间线的两段连接起来：其制度与疆域源于漫漫长夜，第三帝国则建立在其之上。联邦的名称至今保留在塞利亚领地（Domain of Sylea）之中，这也是该名称在帝国地图上反复出现的原因。核心星区共有546个星球，塞利亚周边地区即在其中，因此联邦的旧中心位于该星区之内。\n\n想追溯联邦历史的读者，可先阅读核心星区条目（其中包括塞利亚周边地区），再查阅本条目所引的《The Third Imperium》。联邦的建立年代与完整疆域尚未核实，它们是本条目仍待解决的问题。"
+  },
+  "links": {},
+  "related": [
+    "sector-core",
+    "third-imperium",
+    "first-imperium",
+    "long-night",
+    "imperial-domains"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": [
+    {
+      "en": "The Sylean Federation's founding date and full extent are not yet checked against canon.",
+      "zh": "塞利安联邦的建立年代与完整疆域尚未对照正典核实。"
+    }
+  ]
+}

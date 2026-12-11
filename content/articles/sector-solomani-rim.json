@@ -1,0 +1,39 @@
+{
+  "id": "sector-solomani-rim",
+  "kind": "sector",
+  "title": {
+    "en": "Solomani Rim",
+    "zh": "索罗曼尼边缘（Solomani Rim）"
+  },
+  "summary": {
+    "en": "The Solomani Rim sector contains Terra, at hex 1827, and has 400 worlds. Its sector capital is Dingir at hex 1222, and in 1105 Terra belongs to the Domain of Sol.",
+    "zh": "索罗曼尼边缘星区包含地球（1827坐标），共有400个星球。其星区首府为1222坐标的Dingir。到1105年，地球属于索尔领地。"
+  },
+  "body": {
+    "en": "The Solomani Rim is the sector that contains Terra, the homeworld of humaniti, at hex 1827. It has 400 worlds in the Second Survey data used by Traveller Map. Its sector capital is Dingir, at hex 1222. Its 400 worlds are a small share of the atlas's 17,383 worlds across 43 official sectors, and its data come from the Second Survey carried out by the Scout Service.\n\nThe sector is tied to the Solomani Rim War, which ran from 990 to 1002. The Solomani Confederation formed inside the Imperium's Solomani Sphere and broke away before fighting the Imperium. The Imperium took Terra in 1002. In 1105 Terra is Imperial territory, part of the Domain of Sol, while the Solomani Confederation lies further rimward and spinward.\n\nThe Solomani identity is the sector's central theme. The Solomani trace their heritage to Terra, and the Solomani Movement holds that Terran humans are superior. That belief gives Terra a symbolic weight in the sector even though the planet is now under Imperial control.\n\nThe Solomani Front sourcebook covers the Solomani Rim and the neighbouring Alpha Crucis, and it is the source this atlas cites for the sector's detail. Subsector boundaries and world codes should be checked there and in Traveller Map before they are repeated.",
+    "zh": "索罗曼尼边缘是包含地球（人类的故乡）的星区，位于1827坐标，共有400个星球。其星区首府为1222坐标的Dingir，数据来自Traveller Map的第二次勘测（Second Survey）。该星区的400个星球，只占本图集所载43个官方星区、17,383个星球中的一小部分，其数据来自侦察局（Scout Service）进行的第二次勘测（Second Survey）。\n\n该星区与索罗曼尼边缘战争相关，该战争发生于990年至1002年。索罗曼尼联邦在帝国的索罗曼尼势力范围内形成，战前脱离帝国，随后与帝国交战。1002年，帝国夺取了地球。到1105年，地球是帝国领土，属于索尔领地，而索罗曼尼联邦位于更远的边缘方向，偏向旋臂一侧。\n\n索罗曼尼的身份认同是该星区的核心主题。索罗曼尼人认为自己的血统源自地球，索罗曼尼运动（Solomani Movement）更认为地球人优于其他人类。这一信念使地球即使在帝国控制之下，仍具有象征性的分量。\n\n《Solomani Front》资料书涵盖索罗曼尼边缘及相邻的阿尔法十字（Alpha Crucis），是本图集引用该星区细节的主要来源。星分区边界与星球代码，应先与该资料书和Traveller Map核对，再予以转述。"
+  },
+  "links": {
+    "sector": "Solo"
+  },
+  "related": [
+    "world-terra",
+    "solomani-confederation",
+    "solomani",
+    "humaniti",
+    "imperial-domains"
+  ],
+  "sources": [
+    {
+      "title": "Solomani Front",
+      "publisher": "Mongoose Publishing",
+      "locator": "Solomani Rim"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data, Second Survey"
+    }
+  ],
+  "pending": []
+}

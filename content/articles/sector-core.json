@@ -1,0 +1,40 @@
+{
+  "id": "sector-core",
+  "kind": "sector",
+  "title": {
+    "en": "Core",
+    "zh": "核心星区（Core）"
+  },
+  "summary": {
+    "en": "Core is the heartland sector of the Third Imperium, with 546 worlds and the Imperial capital, Capital, at hex 2118. In 1105 the Emperor is Strephon.",
+    "zh": "核心星区是第三帝国的心脏星区，共有546个星球，帝国首都Capital位于2118坐标。1105年在位的皇帝是Strephon。"
+  },
+  "body": {
+    "en": "Core is the sector at the centre of the Third Imperium, and it holds 546 worlds. Its best-known world is the Imperial capital at hex 2118, Capital, whose Universal World Profile is A586A98-F. In 1105 the Emperor is Strephon. Core's 546 worlds are a part of the atlas's 17,383 worlds in 43 official sectors, and the sector's data come from the Second Survey carried out by the Scout Service.\n\nCapital was once Sylea, the centre of the Sylean Federation. In year 0 Cleon Zhunastu proclaimed the Third Imperium on the Federation's base and took the title Cleon I. In 1105 the same world is still the Imperial capital, so the sector's history runs from the Long Night directly into the present.\n\nCore is defined by its role inside the Imperium rather than by contact with rivals. The Spinward Marches, by contrast, is defined by its border with the Zhodani. The Moot, the assembly of nobles, sits on Capital, so the sector's politics centre on the capital.\n\nNoble rank runs from Knight through Baronet, Baron, Marquis, Viscount and Count to Duke and Archduke. The Imperium's domains are archduchies, each under an Archduke: Deneb, Vland, Ilelish, Sylea, Antares, Sol and Gateway. The Third Imperium sourcebook cited here covers Core in more depth than this summary can.",
+    "zh": "核心星区位于第三帝国的中心，共有546个星球。其最著名的星球是位于2118坐标的帝国首都Capital，其通用星球概况为A586A98-F。1105年在位的皇帝是Strephon。核心星区的546个星球，只是本图集所载43个官方星区、17,383个星球中的一部分，其数据来自侦察局（Scout Service）进行的第二次勘测（Second Survey）。\n\nCapital曾经名为塞利亚（Sylea），是塞利安联邦的中心。第0年，Cleon Zhunastu以该联邦为基础宣告建立第三帝国，并自称Cleon I。到1105年，同一星球仍是帝国首都，该星区的历史因此从漫漫长夜一直延续到当下。\n\n核心星区以其在帝国内部的角色为特征，而非以与对手的接触为特征。旋臂边境则以与佐丹尼执政国的边界为特征。帝国的贵族议会（Moot）是贵族的集会，设在Capital，该星区的政治因而以首都为中心。\n\n贵族爵位由骑士起，依次为准男爵（Baronet）、男爵（Baron）、侯爵（Marquis）、子爵（Viscount）、伯爵（Count），直至公爵（Duke）与大公（Archduke）。帝国的领地为大公爵领，每处由一位大公统治，包括Deneb、Vland、Ilelish、Sylea、Antares、Sol与Gateway。想要更深入的内容，可参阅本条目所引的《The Third Imperium》。"
+  },
+  "links": {
+    "sector": "Core"
+  },
+  "related": [
+    "world-capital",
+    "sylean-federation",
+    "third-imperium",
+    "sectors-and-subsectors",
+    "imperial-nobility",
+    "imperial-domains"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing",
+      "locator": "Core"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data, Second Survey"
+    }
+  ],
+  "pending": []
+}

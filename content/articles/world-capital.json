@@ -1,0 +1,44 @@
+{
+  "id": "world-capital",
+  "kind": "world",
+  "title": {
+    "en": "Capital",
+    "zh": "首都星（Capital）"
+  },
+  "summary": {
+    "en": "Capital is the Imperial capital in the Core sector and the seat of the Third Imperium's government. It was formerly called Sylea, the seat of the Sylean Federation.",
+    "zh": "首都星（Capital）是核心星区的帝国首都，也是第三帝国政府的所在地。该星球旧称塞利亚（Sylea），曾是塞利安联邦的所在地。"
+  },
+  "body": {
+    "en": "Capital is the Imperial capital world, at hex 2118 in the Core sector, with the Universal World Profile A586A98-F. Its class A starport and high tech level suit a world that receives ships and officials from across the Imperium. The world was formerly called Sylea, the seat of the Sylean Federation, a federation of the Long Night era. The atlas uses Capital as the reference point for the Core sector entries.\n\nIn year 0, Cleon Zhunastu proclaimed the Third Imperium on the base of the Sylean Federation and became Cleon I. The Imperium's government has been seated on Capital since then, and the Moot, the assembly of the nobles, meets there. Capital is therefore where the government sits and where the nobles gather. The Long Night, the era of declining trade and isolated worlds, lay between the Sylean Federation and the founding of the Imperium. Its place in the Imperium's history is recorded in its former name, which the atlas keeps for reference.\n\nCapital is also a centre of wealth and diplomacy, where trade and official business pass through the starport. The Core sector counts 546 worlds in the atlas data, and the Xboat network connects Capital to the rest of the Imperium. For a referee, Capital is the setting for court intrigue, formal missions and high-level meetings, and it is the point from which the Imperium's geography is most naturally read. A visitor to Capital meets the government and the starport first.\n\nCapital's position in the Core sector makes it a point from which routes radiate, and its class A starport means a ship can refuel, repair and take on cargo there without outside help. A world that hosts the government must handle official visitors as well as trade, and its starport serves both. The Xboat network carries official dispatches onward to worlds across the Imperium.",
+    "zh": "首都星（Capital）是帝国的首都星，位于核心星区的 2118 号六角格，通用世界档案为 A586A98-F。其 A 级星港与较高的科技等级，适合接待来自整个帝国的飞船与官员。该星球旧称塞利亚（Sylea），曾是长夜时代的塞利安联邦（Sylean Federation）的所在地。本图集以首都星作为核心星区各条目的参照点。\n\n公元元年，克利昂·朱纳斯图（Cleon Zhunastu）以塞利安联邦为基础宣告建立第三帝国，并成为克利昂一世。此后帝国政府便设于首都星，贵族大会（Moot）也在此召开。因此，首都星既是政府所在地，也是贵族聚会之处。长夜时代（Long Night）是贸易衰落、世界相互隔绝的时期，它处于塞利安联邦与帝国建立之间。它在帝国历史中的地位，记录在其旧名之中，本图集保留该旧名以供参照。\n\n首都星同样是财富与外交的中心，贸易和公务都经由其星港进行。本图集的数据中，核心星区共有 546 颗世界，而 X 快船网络把首都星与帝国其他地方连接起来。对主持人而言，首都星是宫廷阴谋、正式任务与高层会晤的舞台，也是理解帝国地理最自然的出发点。前往首都星的访客，首先接触到的便是政府与星港。\n\n首都星位于核心星区，许多航线由此辐射而出；其 A 级星港让飞船无需外援即可在此补给、维修并装载货物。承载政府职能的世界，既要接待官方访客，也要处理贸易，而其星港同时服务于两者。X 快船网络则把官方公文传递到帝国各地的世界。"
+  },
+  "links": {
+    "world": "Core-2118"
+  },
+  "related": [
+    "world-regina",
+    "sectors-and-subsectors",
+    "third-imperium",
+    "imperial-nobility",
+    "starports"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing",
+      "locator": "Core sector"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Core 2118 (Second Survey)"
+    }
+  ],
+  "pending": [
+    {
+      "en": "The offices that oversee the Imperial domains, and where they are based, are to be checked.",
+      "zh": "管理帝国各领地的部门及其所在地，待核对。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "aslan",
+  "kind": "species",
+  "title": {
+    "en": "Aslan",
+    "zh": "阿斯兰（Aslan）"
+  },
+  "summary": {
+    "en": "The Aslan are a non-human species descended from pouncing predators, organised into clans. From Kusyu in the Dark Nebula they built the Aslan Hierate, which the Tlaukhu, a council of 29 great clans, rules.",
+    "zh": "阿斯兰（Aslan）是一种非人类种族，祖先为伏击型捕食者，社会以氏族组织。他们以暗星云（Dark Nebula）星区的库苏（Kusyu）为基地建立了阿斯兰统阶（Aslan Hierate），统阶由二十九个大氏族组成的议会Tlaukhu统治。"
+  },
+  "body": {
+    "en": "The Aslan are a non-human species descended from pouncing predators, and each hand carries a dewclaw. Their homeworld is Kusyu, hex 1226 in the Dark Nebula sector, and from it they built the Aslan Hierate, which the Tlaukhu rules. The Tlaukhu is a council of the 29 great clans. Land is the measure of status in Aslan society, so a clan's standing rests on the land it holds.\n\nAslan gender roles are strict. Males are associated with land, honour and war, while females are associated with trade, industry, science and administration. A person's place in the clan follows from this division.\n\nThe Aslan Border Wars with humans ended long before 1105, and the atlas records the Hierate's territory as Aslan space in the Dark Nebula. The K'kree, who are hostile to carnivores, are a useful comparison, since the Aslan descend from predators.",
+    "zh": "阿斯兰（Aslan）是一种非人类种族，祖先为伏击型捕食者，每只手上都有一根距爪（dewclaw）。他们的母星库苏（Kusyu）位于暗星云星区，坐标为1226，他们以此为基地建立了阿斯兰统阶（Aslan Hierate）。统阶由Tlaukhu统治，这是一个由二十九个大氏族组成的议会。在阿斯兰社会中，土地是衡量地位的标准，因此氏族的声望取决于其所拥有的土地。\n\n阿斯兰的性别分工十分严格。男性与土地、荣誉和战争相关，女性则与贸易、工业、科学和行政相关。个人在氏族中的位置由此分工决定。\n\n阿斯兰与人类之间的边境战争早在帝国历1105年之前就已结束。本图集将统阶的领土标注为暗星云中的阿斯兰疆域。科里（K'kree）同样是非人类种族，且敌视肉食者，可与祖先为捕食者的阿斯兰相互对照。"
+  },
+  "links": {
+    "polity": "As",
+    "world": "Dark-1226"
+  },
+  "related": [
+    "humaniti",
+    "aslan-hierate",
+    "world-kusyu",
+    "vargr"
+  ],
+  "sources": [
+    {
+      "title": "The Aslan Hierate",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

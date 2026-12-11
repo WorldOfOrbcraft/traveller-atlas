@@ -1,0 +1,42 @@
+{
+  "id": "sector-spinward-marches",
+  "kind": "sector",
+  "title": {
+    "en": "Spinward Marches",
+    "zh": "旋臂边境（Spinward Marches）"
+  },
+  "summary": {
+    "en": "The Spinward Marches is the frontier sector facing the Zhodani Consulate, with sector capital Mora at hex 3124. Regina, at hex 1910, is the capital of the Regina subsector and lies in the Domain of Deneb.",
+    "zh": "旋臂边境是面对佐丹尼执政国的边境星区，星区首府为3124坐标的Mora。1910坐标的雷吉纳是雷吉纳星分区首府，位于迪内布领地之内。"
+  },
+  "body": {
+    "en": "The Spinward Marches is the sector on the spinward frontier of the Third Imperium, facing the Zhodani Consulate. Its sector capital is Mora, at hex 3124, with a Universal World Profile of AA99AC7-F. The spinward side has been the Imperium's most contested region, and the Frontier Wars were fought here. Its world data come from the Second Survey, the survey work of the Scout Service.\n\nThe sector is divided into subsectors, each with its own capital. Regina, at hex 1910 (UWP A788899-C), is the capital of the Regina subsector and lies in the Domain of Deneb. Rhylanor at 2716, Lunion at 2124 and Glisten at 2036 are also subsector capitals. Travel zones mark the risk along the frontier. Amber means caution, as the Travellers' Aid Society recommends, and the Imperium interdicts Red worlds.\n\nTwo subsectors hold the human confederations on the frontier. The Darrian Confederation holds the Darrian subsector, whose capital is Mire at hex 0527. The Sword Worlds Confederation holds the Sword Worlds subsector, whose capital is Gram at hex 1223. The Darrians are a minor human race whose civilisation was set back by a stellar flare of their sun, yet their worlds show notably high technology. The Sword Worlders are Solomani-descended settlers with Germanic and Norse naming, and their subsector's capital is Gram.\n\nThe Zhodani Consulate holds the coreward-spinward corner of the sector, in Iadr Nsobl Province. That border made the sector the arena of the Frontier Wars, from the First, 589 to 604, to the Fifth, 1107 to 1110. The Sword Worlds sided with the Zhodani in the Fifth. In 1105 the sector's fleets, part of the Imperial Navy with subsector navies, face the Zhodani across the border.",
+    "zh": "旋臂边境是第三帝国旋臂一侧的边境星区，面对佐丹尼执政国。其星区首府为3124坐标的Mora，通用星球概况为AA99AC7-F。帝国旋臂一侧长期是争议最多的区域，边境战争也在此进行。该星区的星球数据来自侦察局（Scout Service）的第二次勘测（Second Survey）。\n\n该星区划分为若干星分区，每个星分区都有自己的首府。位于1910坐标的雷吉纳（UWP为A788899-C）是雷吉纳星分区的首府，位于迪内布领地之内。2716坐标的Rhylanor、2124坐标的Lunion和2036坐标的Glisten也都是星分区首府。旅行区域标示边境沿线的风险。琥珀区（Amber）意为谨慎，这是旅行者援助协会（Travellers' Aid Society）的建议；红区（Red）则由帝国禁止进入。\n\n有两个星分区是边境上人类邦联的所在地。达里安邦联（Darrian Confederation）占据达里安星分区，首府为0527坐标的Mire；剑世界邦联（Sword Worlds Confederation）占据剑世界星分区，首府为1223坐标的Gram。达里安人是一个次要的人类种族，其文明曾因母星的一次恒星耀斑而倒退，但其星球仍展现出显著的高科技水平。剑世界人是索罗曼尼人的后裔，取用日耳曼与北欧式的名字，其星分区首府为Gram。\n\n佐丹尼执政国占据该星区靠近星核、偏向旋臂一侧的一角，位于伊阿德尔·恩索尔省（Iadr Nsobl Province）。这一边界使该星区成为边境战争的主战场，从589年至604年的第一次，到1107年至1110年的第五次。剑世界在第五次战争中站在佐丹尼一方。1105年，该星区的舰队（属于帝国海军及星分区海军的力量）隔着边界与佐丹尼对峙。"
+  },
+  "links": {
+    "sector": "Spin"
+  },
+  "related": [
+    "world-regina",
+    "sectors-and-subsectors",
+    "zhodani-consulate",
+    "frontier-wars",
+    "fifth-frontier-war",
+    "imperial-domains",
+    "sword-worlds-confederation",
+    "darrian-confederation"
+  ],
+  "sources": [
+    {
+      "title": "Behind the Claw",
+      "publisher": "Mongoose Publishing",
+      "locator": "Spinward Marches"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data, Second Survey"
+    }
+  ],
+  "pending": []
+}

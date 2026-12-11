@@ -1,0 +1,9 @@
+.git
+.vercel
+.local
+.cache
+.env*
+node_modules
+dist
+tests
+/src/generated

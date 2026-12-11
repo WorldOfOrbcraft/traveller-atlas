@@ -1,0 +1,36 @@
+{
+  "id": "world-kusyu",
+  "kind": "world",
+  "title": {
+    "en": "Kusyu",
+    "zh": "库苏（Kusyu）"
+  },
+  "summary": {
+    "en": "Kusyu is the Aslan homeworld at hex 1226 in the Dark Nebula sector, with a Universal World Profile of A876976-E. It lies within the Aslan Hierate, which the Tlaukhu council of 29 great clans rules.",
+    "zh": "库苏是阿斯兰人的故乡，位于暗云星区1226坐标，通用星球概况为A876976-E。它位于阿斯兰统阶境内，统阶由29个大氏族组成的Tlaukhu议会统治。"
+  },
+  "body": {
+    "en": "Kusyu is the homeworld of the Aslan. It lies at hex 1226 in the Dark Nebula sector, and its Universal World Profile is A876976-E. The Dark Nebula sector is Aslan Hierate territory, so Kusyu sits inside the Hierate's space. Its starport is coded A, on a scale of codes from A to E and X.\n\nThe Aslan descend from pouncing predators and are carnivores. Each hand has a dewclaw. Their society keeps strict gender roles. Males are associated with land, honour and war, while females are associated with trade, industry, science and administration. Land is the measure of status.\n\nThe Hierate is ruled by the Tlaukhu, a council of the 29 great clans. As the homeworld, Kusyu is where these clans and their traditions are most visible. The Aslan Border Wars with humans ended long before 1105, so by 1105 that conflict is long over. Kusyu is therefore the Aslan counterpart to Terra: Terra is the origin of humaniti, while Kusyu is the origin of the Aslan.\n\nSeveral details of Kusyu are not yet confirmed. The map gives its hex, its profile and its status as the homeworld, but the planet's government type and population rating in M1105 are not verified. This article relies on the map data for those points. Reaching Kusyu from elsewhere in the Hierate is a matter of jumps of one to six parsecs, each taking about a week.",
+    "zh": "库苏是阿斯兰人的故乡，位于暗云星区1226坐标，通用星球概况为A876976-E。暗云星区属于阿斯兰统阶的领土，因此库苏位于统阶境内。其星港代码为A，星港代码分为A至E及X。\n\n阿斯兰人是食肉动物，由扑击型捕食者演化而来，每只手上都有一枚悬爪（dewclaw）。他们的社会性别角色严格：男性与土地、荣誉和战争相关，女性则与贸易、工业、科学和行政相关。土地是衡量地位的标准。\n\n统阶由Tlaukhu统治，这是一个由29个大氏族组成的议会。作为故乡，库苏是这些氏族及其传统最为显著的地方。阿斯兰与人类之间的边境战争早在1105年之前就已结束，因此到1105年，这场冲突早已结束。因此库苏可与地球相对照：地球是人类的起源，而库苏是阿斯兰人的起源。\n\n关于库苏的部分细节尚未确认。地图确认了其坐标、通用星球概况与故乡地位，但1105年该星球的政府形式与人口等级尚未核实。本条目对这些内容仅依据地图数据。从统阶其他地方前往库苏，需要一至六秒差距的跃迁，每次约需一周。"
+  },
+  "links": {
+    "world": "Dark-1226"
+  },
+  "related": [
+    "aslan-hierate",
+    "aslan",
+    "uwp",
+    "sectors-and-subsectors"
+  ],
+  "sources": [
+    {
+      "title": "The Aslan Hierate",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Traveller Map",
+      "publisher": "https://travellermap.com",
+      "locator": "Sector data, Second Survey"
+    }
+  ]
+}

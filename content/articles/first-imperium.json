@@ -1,0 +1,42 @@
+{
+  "id": "first-imperium",
+  "kind": "history",
+  "title": {
+    "en": "First Imperium",
+    "zh": "第一帝国（Ziru Sirka）"
+  },
+  "summary": {
+    "en": "The First Imperium, called Ziru Sirka, was proclaimed by the Vilani in -5400 and ruled from Vland. It lost the Interstellar Wars to Terra in -2219, and its fall opened the Rule of Man.",
+    "zh": "第一帝国（Ziru Sirka）由维兰人于-5400年宣告建立，以Vland为统治中心。它在-2219年的星际战争中败于地球，其覆灭开启了人治时代。"
+  },
+  "body": {
+    "en": "The First Imperium, known to its own people as Ziru Sirka, the Grand Empire of Stars, was proclaimed in -5400, when the Consolidation Wars ended. The Vilani ruled it from Vland. Their government rested on three great bureaux, called shuginii, and on a strict tradition that kept records, taxes and trade under central control. The state was conservative and bureaucratic, and its administration was organised around guilds and bureaux, which made change slow and rules long-lived. Officials and goods moved along jump routes, and each jump took about a week whatever its distance. A ship had to leave the 100-diameter limit of a world before jumping, and it carried fuel for every jump.\n\nThe empire ended in war. From -2408 to -2219 the Terran Confederation, made up of the Solomani of Terra, fought the Ziru Sirka in the Interstellar Wars. The conflict lasted 189 years, and Terra won. The victory handed the Vilani empire to Terran rule. That change opened the Rule of Man, which was proclaimed in -2204 and collapsed in -1776, when the Long Night began.\n\nThe Vilani did not disappear with their defeat. Vilani language and names persist in later material, and two megacorporations named in the atlas, Makhidkarun and Sharurshid, carry Vilani names into the Third Imperium's own era. Those names are among the clearest traces the First Imperium left behind. The Ziru Sirka had ruled the Vilani for more than three thousand years, from -5400 until the war ended in -2219, and that long run ended with the defeat.\n\nThe First Imperium opens the atlas's sequence of human states. Each later era follows from it in order: the Terran victory, the Rule of Man, the Long Night, and finally the Third Imperium, founded in year 0. Its territorial extent is not yet confirmed, and the date of the Vilani first jump, placed near -9235, is not yet confirmed as exact.",
+    "zh": "第一帝国，即其民众所称的Ziru Sirka（意为「星辰大帝国」），于-5400年宣告建立，当时整合战争（Consolidation Wars）刚刚结束。维兰人以Vland为统治中心。其政府依靠三大官署（shuginii）与严格的传统运转，将记录、税收与贸易置于中央控制之下。国家保守而官僚化，行政体系围绕各行会与官署组织，使变革迟缓，规章长期有效。官员与货物沿跃迁航线往来，每次跃迁约需一周，与距离无关。飞船必须先驶离星球的百直径界限才能跃迁，且每次跃迁都需携带燃料。\n\n这个帝国以战争告终。-2408年至-2219年间，由索罗曼尼人组成的地球邦联（Terran Confederation）与Ziru Sirka在星际战争中交战。这场冲突持续了189年，最终地球获胜。胜利使维兰帝国落入地球人的统治之下。这一变化开启了人治时代，该时代于-2204年宣告成立，-1776年崩溃，漫漫长夜随之开始。\n\n维兰人并未随战败而消失。维兰语言与人名在后来的资料中仍然延续，本图集所载的两家大型企业Makhidkarun与Sharurshid，把维兰人的名字带入了第三帝国的时代。这些名字是第一帝国留下的最明显痕迹之一。Ziru Sirka统治维兰人的时间，从-5400年一直延续到-2219年战争结束，长达三千余年，而这一长久的统治随着战败而告终。\n\n第一帝国是本图集人类国家序列的起点。此后各时代依次相接：地球的胜利、人治时代、漫漫长夜，最终是第0年建立的第三帝国。其疆域范围尚未确认；维兰人首次跃迁的年代约在-9235年，但尚未确认为确切日期。"
+  },
+  "links": {},
+  "related": [
+    "long-night",
+    "rule-of-man",
+    "vilani",
+    "humaniti",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": [
+    {
+      "en": "The territorial extent of the Ziru Sirka, and the date of the Vilani first jump (about -9235), are not yet checked against canon.",
+      "zh": "Ziru Sirka的疆域范围，以及维兰人首次跃迁的年代（约为-9235年），尚未对照正典核实。"
+    }
+  ]
+}

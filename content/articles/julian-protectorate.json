@@ -1,0 +1,22 @@
+{
+  "id": "julian-protectorate",
+  "kind": "polity",
+  "title": { "en": "Julian Protectorate", "zh": "朱利安保护国" },
+  "summary": {
+    "en": "The Julian Protectorate is a multi-species confederation of humans and Vargr trailing the Third Imperium, the heir of the coalition that halted Imperial expansion in the Julian War.",
+    "zh": "朱利安保护国是由人类与瓦格尔人（Vargr）组成的多种族邦联，位于第三帝国的后方，是在朱利安战争中阻止帝国扩张的联盟之继承者。"
+  },
+  "body": {
+    "en": "The Julian Protectorate is a multi-species polity of humans and Vargr, lying trailing of the Third Imperium. It is the heir of the coalition that Julian built, and that coalition halted Imperial expansion in the Julian War (175–191). The Protectorate remains independent.\n\nThe Julian War was fought in the Imperium's early centuries, during the pacification campaigns that expanded the Imperium after its founding. The war was fought against the predecessors of the Protectorate and ended without Imperial conquest. Those predecessors kept their independence, and the Protectorate carries that outcome forward into the M1105 era.\n\nBecause the Protectorate is multi-species, its politics combine human and Vargr interests. Its government therefore has to serve both groups. Its trailing position also keeps it on the opposite side of the Imperium from the Spinward Marches frontier, where the Zhodani Consulate and the Frontier Wars are concentrated. The Vargr Extents lie coreward of the Imperium, so the two regions with Vargr populations sit on opposite sides of it.\n\nThe Protectorate's location, its capital, its worlds and its founding date are not yet settled by the atlas data. Check them against the setting's sourcebooks and Traveller Map before relying on any of them. The Julian War's dates and the Protectorate's independence are the only firm points in this outline.",
+    "zh": "朱利安保护国是由人类与瓦格尔人组成的多种族政体，位于第三帝国的后方。它是朱利安所建立的联盟之继承者，该联盟在朱利安战争（175–191）中阻止了帝国的扩张。保护国至今保持独立。\n\n朱利安战争发生在帝国建立后的早期几个世纪，当时帝国正通过绥靖战役扩张。战争针对的是保护国的前身，最终以帝国未能征服告终。这些前身保留了独立地位，而保护国将这一结果延续到了 1105 年代。\n\n由于保护国是多种族国家，其政治同时包含人类与瓦格尔人的利益。因此保护国的政府必须同时照顾两个群体。它位于帝国的后方，因此与佐丹尼执政国及边境战争集中的旋臂边境分处帝国的两侧。瓦格尔边区位于帝国的向心方向，因此两个有瓦格尔人口的地区分处帝国两侧。\n\n保护国的位置、首府、世界以及建国年份，目前尚未在本图集的数据中确定。使用前应先对照设定资料书与 Traveller Map 核实。朱利安战争的年份与保护国的独立地位，是本概述中确定无疑的两点。"
+  },
+  "links": { "polity": "Jp" },
+  "related": ["third-imperium", "client-states-and-non-aligned", "sword-worlds-confederation", "darrian-confederation", "vargr", "vargr-extents"],
+  "sources": [
+    { "title": "Traveller Core Rulebook", "publisher": "Mongoose Publishing", "year": 2022 },
+    { "title": "MegaTraveller Imperial Encyclopedia", "publisher": "Game Designers' Workshop", "year": 1987 }
+  ],
+  "pending": [
+    { "en": "The Protectorate's location, its capital, its worlds and its founding date are to be checked against the sourcebooks and Traveller Map before the article names them.", "zh": "在本文提及保护国的位置、首府、世界及建国年份之前，需对照资料书与 Traveller Map 核实。" }
+  ]
+}

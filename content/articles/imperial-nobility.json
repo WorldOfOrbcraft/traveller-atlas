@@ -1,0 +1,37 @@
+{
+  "id": "imperial-nobility",
+  "kind": "organisation",
+  "title": {
+    "en": "Imperial nobility",
+    "zh": "帝国贵族"
+  },
+  "summary": {
+    "en": "The Imperial nobility is the ruling class of the Third Imperium beneath the Emperor, holding titles from Knight to Archduke. Its assembly, the Moot, meets on Capital.",
+    "zh": "帝国贵族是皇帝之下的统治阶层，持有从骑士到大公（Archduke）的爵位。贵族大会（Moot）是贵族的议会，在首都星召开。"
+  },
+  "body": {
+    "en": "The Imperial nobility sits beneath the Emperor and holds much of the Imperium's government. Its titles, in ascending order, are Knight, Baronet, Baron, Marquis, Viscount, Count, Duke and Archduke. Titles carry land and responsibility, and rank, office and the duties attached to a title all vary from one noble to another. Each rank is a step above the one before it in the list, so a Viscount outranks a Baron and is outranked by a Count.\n\nThe Moot is the assembly of the nobles, and it meets on Capital. The Imperium's domains are archduchies, each under an Archduke. The atlas's data names seven of them: Deneb, Vland, Ilelish, Sylea, Antares, Sol and Gateway. A domain is a political region administered in the Emperor's name, and its Archduke answers for it. Some domain names are also names of worlds, such as Sylea, so a reader should check whether a name refers to a domain or a planet.\n\nThe nobility matters to this atlas because domains and worlds are often described through their noble rulers, and a noble's relationship with the Emperor shapes trade, military support and local loyalty. For a referee, a noble household offers patrons, rivals and obligations, and a title can bring privilege as well as danger. Duties and expectations come with a title, and a noble's words carry weight in official settings. Whatever the rank, a noble's reputation is shaped by how well they keep the duties of the title.\n\nTitles come from the throne, and a rank marks how far up the structure its holder stands. The Moot gathers the nobility on Capital, so a noble's standing is visible there to peers and to the government alike. Because a title sets its holder's duties, a player who takes on a noble role should know the rank before the story begins, since a Knight and an Archduke face very different expectations.",
+    "zh": "帝国贵族位于皇帝之下，掌握帝国政务的大部分。其爵位从低到高依次为：骑士（Knight）、准男爵（Baronet）、男爵（Baron）、侯爵（Marquis）、子爵（Viscount）、伯爵（Count）、公爵（Duke）和大公（Archduke）。爵位附带土地与责任，各位贵族的等级、职务以及所承担的职责各不相同。每个爵位都高于列表中排在它之前的爵位，因此子爵高于男爵，而低于伯爵。\n\n贵族大会（Moot）是贵族的议会，在首都星召开。帝国的领地为大公领（archduchy），每一处都由一位大公统治。本图集的数据列出其中七处：德内布（Deneb）、弗兰德（Vland）、伊莱利什（Ilelish）、塞利亚（Sylea）、安塔瑞斯（Antares）、索尔（Sol）和门户（Gateway）。领地是以皇帝名义管理的政治区域，由其大公负责。有些领地的名字同时也是世界的名字，例如塞利亚（Sylea），因此读者应当分辨某个名字指的是领地还是星球。\n\n本图集关注贵族，是因为领地与世界常以其统治贵族来描述，而贵族与皇帝之间的关系则影响着贸易、军事支持与地方的忠诚。对主持人而言，贵族家族可以提供庇护者、对手与义务，爵位既可能带来特权，也可能带来危险。爵位附带的职责与期望不可推卸，贵族在正式场合的言辞也具有分量。无论爵位高低，贵族的声誉都取决于其履行爵位职责的程度。\n\n爵位由皇座授予，等级表明其持有者在这一体系中的位置。贵族大会（Moot）在首都星聚集贵族，因此贵族的地位在那里对同侪与政府同样可见。爵位决定持有者的职责，扮演贵族的玩家应当在故事开始前就知道自己的等级，因为骑士与大公所面对的期望截然不同。"
+  },
+  "links": {
+    "polity": "Im"
+  },
+  "related": [
+    "imperial-domains",
+    "third-imperium",
+    "imperial-navy",
+    "megacorporations",
+    "humaniti"
+  ],
+  "sources": [
+    {
+      "title": "The Third Imperium",
+      "publisher": "Mongoose Publishing"
+    },
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

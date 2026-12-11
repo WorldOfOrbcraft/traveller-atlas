@@ -1,0 +1,33 @@
+{
+  "id": "imperial-navy",
+  "kind": "organisation",
+  "title": {
+    "en": "Imperial Navy",
+    "zh": "帝国海军"
+  },
+  "summary": {
+    "en": "The Imperial Navy is the armed service of the Third Imperium, separate from the Scout Service. Subsector and planetary navies operate alongside it, and in 1105 the Spinward Marches fleets face the Zhodani Consulate.",
+    "zh": "帝国海军是第三帝国的武装力量，独立于侦察局。星分区海军与行星海军也与之并存；至 1105 年，旋臂边境的舰队正面对佐丹尼执政国（Zhodani Consulate）。"
+  },
+  "body": {
+    "en": "The Imperial Navy is the armed service of the Third Imperium. Its job is to defend the Imperium's worlds against piracy and invasion, and to project force across sectors when a crisis demands it. The Navy is separate from the Scout Service, although both work within the same Imperial framework. The presence of its ships is also a visible sign of Imperial authority, on the frontier as much as in the core.\n\nOther armed forces also exist. Subsector navies and planetary navies operate alongside the Imperial Navy, so a traveller may meet several kinds of armed service on one route. In 1105 the fleets of the Spinward Marches face the Zhodani Consulate, and the Frontier Wars between the Imperium and the Zhodani date back to 589. The Fifth Frontier War begins in 1107, two years after the atlas's year, and the Sword Worlds side with the Zhodani in it.\n\nNaval ships are refuelled and repaired at starports like any other ship, so the Navy depends on the same starports and jump routes as the merchants. For a referee, the Navy is a source of patrols, convoys, sieges and security contacts. Its officers and crews offer characters a career with its obligations, and its movements can change the risks along a trade route. The Navy is a reminder that the Imperium is held together by force as well as by trade and the Xboat network. A fleet that can reach a threatened system quickly is worth more than one that must travel for weeks.\n\nNaval service is one way that people from different worlds meet, train together and carry their loyalties back into civilian life. Each service keeps its own chain of command, so a naval crew takes its orders from the Navy and a Scout crew takes its orders from the Scout Service.",
+    "zh": "帝国海军是第三帝国的武装力量，负责保卫帝国的世界、抵御海盗与入侵，并在危机需要时跨星区投送力量。海军与侦察局分属不同系统，但两者都在帝国的同一框架内工作。其舰船的存在也是帝国权威的可见标志，在边境与核心地带同样如此。\n\n除帝国海军之外，还有星分区海军与行星海军并存，因此旅行者在同一条航线上可能遇到几种不同的武装力量。至 1105 年，旋臂边境的舰队正面对佐丹尼执政国，而帝国与佐丹尼之间的边境战争可追溯至 589 年。第五次边境战争始于 1107 年，即本图集年份之后两年，届时索德世界（Sword Worlds）站在佐丹尼一方参战。\n\n海军舰船与帝国境内的商船一样，在星港补充燃料并接受维修，因此海军与商人依赖相同的星港和跃迁航线。对主持人而言，海军是巡逻、护航、围城以及安全联络人的来源。其军官和船员为角色提供职业道路与相应的责任，海军的行动也可能改变一条贸易航线沿途的风险。海军提醒人们：帝国的统一既依靠武力，也依靠贸易与 X 快船网络传递的信息。能迅速抵达受威胁星系的舰队，比需要数周才能抵达的舰队更有价值。\n\n海军服役是来自不同世界的人相识、共同训练，并把忠诚带回平民生活的一种途径。每支部队都有自己的指挥链，因此海军船员听命于海军，侦察船员听命于侦察局。"
+  },
+  "links": {
+    "polity": "Im"
+  },
+  "related": [
+    "scout-service",
+    "starports",
+    "imperial-nobility",
+    "interstellar-wars",
+    "third-imperium"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    }
+  ]
+}

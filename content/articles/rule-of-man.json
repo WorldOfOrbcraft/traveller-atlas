@@ -1,0 +1,36 @@
+{
+  "id": "rule-of-man",
+  "kind": "history",
+  "title": {
+    "en": "Rule of Man",
+    "zh": "人治时代（Rule of Man）"
+  },
+  "summary": {
+    "en": "The Rule of Man was the Terran-led human empire that took over the Vilani worlds after the Interstellar Wars. It was proclaimed in -2204 and collapsed in -1776, when the Long Night began.",
+    "zh": "人治时代是星际战争之后地球人接管维兰星球所建立的人类帝国。它于-2204年宣告成立，-1776年崩溃，漫漫长夜随之开始。"
+  },
+  "body": {
+    "en": "The Rule of Man is the name the atlas gives to the second human empire, also called the Second Imperium, and setting material calls it the Ramshackle Empire. Terrans took over the Vilani empire after the Interstellar Wars, and the new state was proclaimed in -2204. It sits between the First Imperium, whose rule ended with that war, and the Long Night that followed its collapse. The atlas's history therefore runs from the First Imperium through this empire to the Long Night.\n\nThe Rule of Man was founded on the Terran victory. The Solomani of Terra now governed the worlds that had belonged to the Ziru Sirka, inheriting the worlds, routes and settlements the Vilani had built, but under a different ruling people. The nickname Ramshackle Empire points to how loosely the state held together. Readers comparing it with the Vilani government before it should keep that contrast in mind: the Vilani state was conservative and bureaucratic, while the Terran state was a patchwork.\n\nThe Rule of Man lasted from -2204 until its collapse in -1776, a span of 428 years. That collapse began the Long Night, which ran for 1776 years until the Third Imperium was founded in year 0. Compared with the Long Night, the Rule of Man was a short age, but it was long enough to be a full period of human history in its own right. Each jump took about a week whatever its distance, and a ship had to leave a world's 100-diameter limit before jumping, so routes that lapsed were costly to restore.\n\nReaders placing this period in the atlas's timeline should keep three points in order. The Interstellar Wars ended in -2219, the Rule of Man was proclaimed in -2204, and it collapsed in -1776. The periods run in sequence from the First Imperium's proclamation in -5400, with only short intervals between them.",
+    "zh": "人治时代是本图集对第二个人类帝国的称呼，也称第二帝国。设定资料中又称其为「松散的帝国」（Ramshackle Empire）。星际战争之后，地球人接管了维兰帝国，新国家于-2204年宣告成立。它位于第一帝国与其后的漫漫长夜之间：第一帝国随战争落幕，漫漫长夜则始于人治时代的崩溃。因此，本图集的历史脉络是从第一帝国经由此帝国，通向漫漫长夜。\n\n人治时代以地球的胜利为基础。索罗曼尼人统治了原属Ziru Sirka的星球，继承了维兰人建立的星球、航线与定居点，但统治者已换成另一个人类族群。「松散的帝国」这一别称说明了该国的凝聚力有多弱。读者若将其与此前保守而官僚化的维兰政府相比，应留意这一反差：维兰国家以官僚体系著称，而地球人的国家则更为松散。\n\n人治时代从-2204年宣告成立，到-1776年崩溃，历时428年。其崩溃开启了漫漫长夜，该时代持续了1776年，直至第0年第三帝国建立。与之相比，人治时代较为短暂，但它仍是人类历史上一段完整的时期。每次跃迁约需一周，与距离无关，飞船须先驶离星球的百直径界限，因此已废弃的航线恢复起来代价高昂。\n\n读者在本图集的时间线上定位这一时期时，应记住三个节点的先后：星际战争于-2219年结束，人治时代于-2204年宣告成立，于-1776年崩溃。自-5400年第一帝国建立以来，各时期依次相接，彼此之间只有短暂的间隔。"
+  },
+  "links": {},
+  "related": [
+    "first-imperium",
+    "long-night",
+    "interstellar-wars",
+    "humaniti"
+  ],
+  "sources": [
+    {
+      "title": "Traveller Core Rulebook",
+      "publisher": "Mongoose Publishing",
+      "year": 2022
+    },
+    {
+      "title": "MegaTraveller Imperial Encyclopedia",
+      "publisher": "Game Designers' Workshop",
+      "year": 1987
+    }
+  ],
+  "pending": []
+}

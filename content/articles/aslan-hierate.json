@@ -1,0 +1,22 @@
+{
+  "id": "aslan-hierate",
+  "kind": "polity",
+  "title": { "en": "Aslan Hierate", "zh": "阿斯兰统阶" },
+  "summary": {
+    "en": "The Aslan Hierate is the state of the Aslan, carnivores descended from pouncing predators, ruled by a council of 29 great clans from its homeworld of Kusyu.",
+    "zh": "阿斯兰统阶是阿斯兰人（Aslan）的国家。阿斯兰人是由扑击型猛兽演化而来的肉食性种族，由二十九个大氏族组成的议会统治，母星为库秀（Kusyu）。"
+  },
+  "body": {
+    "en": "The Aslan Hierate is the state of the Aslan, a non-human species of carnivores descended from pouncing predators. Its homeworld is Kusyu, at hex 1226 in the Dark Nebula sector, with the world profile A876976-E. Kusyu is the Hierate's centre. The Dark Nebula sector is Aslan Hierate territory, so the sector and its worlds belong to the Aslan state.\n\nThe Hierate is ruled by the Tlaukhu, a council of the 29 great clans. Land is the measure of status among the Aslan, so a clan's standing follows from the land it holds.\n\nAslan society divides roles by gender. Males are responsible for land, honour and war. Females run trade, industry, science and administration. Each Aslan has a dewclaw on each hand.\n\nThe Aslan Border Wars with humans ended long before 1105, so the Hierate's relations with the human states of the M1105 era are no longer shaped by open war on its frontier. The Dark Nebula sector and its worlds, including Kusyu, appear in the Second Survey data on Traveller Map. The Aslan Hierate sourcebook describes the Tlaukhu, the clans and the state's institutions in more detail.",
+    "zh": "阿斯兰统阶是阿斯兰人的国家。阿斯兰人是一种非人类的肉食性种族，其祖先是扑击型猛兽。母星库秀位于暗云星区（Dark Nebula）1226 格，世界档案为 A876976-E，是统阶的中心。暗云星区是阿斯兰统阶的领土。\n\n统阶由 Tlaukhu 统治，即二十九个大氏族组成的议会。在阿斯兰人中，土地是地位的衡量标准，因此氏族的地位取决于其所占有的土地。\n\n阿斯兰社会按性别划分职责。男性负责土地、荣誉与战争，女性则掌管贸易、工业、科学与行政。每位阿斯兰人的双手各有一枚悬爪（dewclaw），\n\n阿斯兰人与人类之间的边境战争早在 1105 年之前就已结束，因此统阶与 1105 年代人类国家之间的关系，已不再由边境上的公开战争所决定。暗云星区及其世界（包括库秀）可在 Traveller Map 的第二次测绘数据中查到。《The Aslan Hierate》一书更详细地介绍了 Tlaukhu、各氏族与国家制度。"
+  },
+  "links": { "polity": "As", "world": "Dark-1226" },
+  "related": ["kkree", "third-imperium", "zhodani-consulate", "solomani-confederation", "client-states-and-non-aligned", "world-kusyu", "sector-spinward-marches", "aslan"],
+  "sources": [
+    { "title": "The Aslan Hierate", "publisher": "Mongoose Publishing" },
+    { "title": "Traveller Map", "publisher": "https://travellermap.com", "locator": "Sector data, Second Survey" }
+  ],
+  "pending": [
+    { "en": "The names of the 29 great clans that sit on the Tlaukhu are to be checked against The Aslan Hierate sourcebook before the article names any of them.", "zh": "在本文列出任何氏族之前，需对照《The Aslan Hierate》核实 Tlaukhu 中二十九个大氏族的名称。" }
+  ]
+}
