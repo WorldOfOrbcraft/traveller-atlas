@@ -1,8 +1,9 @@
 /** The map of charted space: territories (Orbcraft region layers drawn with drawPlaneRegions), the sector and
  *  subsector grid, routes and worlds, on a plane frame in parsecs. Sector chunks load as the view reaches them. */
 import { useEffect, useRef } from 'react'
-import { geoIdentity, type GeoProjection } from 'd3-geo'
+import type { GeoProjection } from 'd3-geo'
 import { drawPlaneRegions, placeMapLabels } from '@dajiaohuang/orbcraft/overlays'
+import { defaultGestures, mountCameraView, planeCameras, tapPick } from '@dajiaohuang/orbcraft/view/interact'
 import { regionArea, regionAt, regionLabelPoint, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { hexAt, hexPoint, latticeRing, localHex, SECTOR_H, SECTOR_W, UX, UY } from './hex'
 import { loadCapitals, loadedSector, loadSector, loadTerritory, sectorAt, SECTORS, type SectorChunk } from './data'
@@ -31,21 +32,22 @@ export const worldView = (id: string, k = 42): View | null => {
 
 const ZONE = { A: '#e0a526', R: '#d9483b' } as Record<string, string>
 
-function projectionFor(view: View, width: number, height: number): GeoProjection {
-  return geoIdentity().reflectY(true).scale(view.k).translate([width / 2 - view.x * view.k, height / 2 + view.y * view.k]) as unknown as GeoProjection
-}
+/** The camera of Orbcraft's plane frames: x and y in parsecs, k = 2^zoom pixels per parsec (unitWidth 256). */
+const FRAME = { extent: EXTENT, unitWidth: 256 }
+const LIMITS = { min: Math.log2(1.2), max: Math.log2(240) }
+const cameraOf = (v: View) => ({ longitude: v.x, latitude: v.y, zoom: Math.log2(v.k) })
+type Controller = ReturnType<typeof mountCameraView>['controller']
 
-export default function MapCanvas({ lang, view: initial, selected, onPick, onView, polityNames }: {
+export default function MapCanvas({ lang, view: initial, selected, onPick, polityNames }: {
   lang: Lang
   view: View | null
   selected: string | null
   onPick: (pick: MapPick | null) => void
-  onView?: (view: View) => void
   polityNames: Record<string, string>
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const state = useRef({
-    view: null as View | null, width: 0, height: 0, frame: 0,
+    view: null as View | null, width: 0, height: 0, controller: null as Controller | null,
     territory: null as { polities: RegionLayer; allegiances: RegionLayer } | null,
     capitals: null as [number, number, string, string, string, number][] | null,
     labels: new Map<string, [number, number] | null>(),
@@ -62,7 +64,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
     if (!initial) return
     const s = state.current
     s.view = { ...initial }
-    draw.current()
+    s.controller?.jumpTo(cameraOf(initial))
   }, [initial?.x, initial?.y, initial?.k])
   useEffect(() => { draw.current() }, [selected, lang, polityNames])
 
@@ -71,21 +73,26 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
     const ctx = canvas.getContext('2d')!
     const s = state.current
     let alive = true
-    const schedule = () => { if (!s.frame) s.frame = requestAnimationFrame(paint) }
+    const schedule = () => mounted.invalidate()
     draw.current = schedule
-    let viewTimer = 0
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(devicePixelRatio || 1, 2)
-      s.width = rect.width; s.height = rect.height
-      canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      s.view ??= fitView(rect.width, rect.height)
-      schedule()
-    }
-    const observer = new ResizeObserver(resize)
-    observer.observe(canvas)
+    // Orbcraft's camera view: drag, pinch, wheel and keys (with inertia), a tap picks; each change draws one frame.
+    const mounted = mountCameraView(canvas, {
+      model: planeCameras(FRAME), camera: cameraOf(s.view ?? { x: 0, y: 0, k: 1.2 }), limits: LIMITS,
+      pixelRatio: () => Math.min(devicePixelRatio || 1, 2),
+      gestures: [...defaultGestures(), tapPick({ onPick: pick })],
+      render({ viewport, pixelRatio, camera, projection }) {
+        const width = Math.round(viewport.width * pixelRatio), height = Math.round(viewport.height * pixelRatio)
+        if (canvas.width !== width) canvas.width = width
+        if (canvas.height !== height) canvas.height = height
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+        s.width = viewport.width; s.height = viewport.height
+        s.view = { x: camera.longitude, y: camera.latitude, k: 2 ** camera.zoom }
+        // The camera clips at the viewport's edge, where d3 would stroke the cut as a border: clip just outside it.
+        paint(s.view, projection.clipExtent([[-8, -8], [viewport.width + 8, viewport.height + 8]]))
+      },
+    })
+    s.controller = mounted.controller
+    if (!s.view) { const { viewport } = mounted.measure(); mounted.controller.jumpTo(cameraOf(fitView(viewport.width, viewport.height))) }
 
     loadTerritory().then(t => { if (alive) { s.territory = t; s.labels.clear(); s.bySize = null; schedule() } }).catch(console.error)
     loadCapitals().then(c => { if (alive) { s.capitals = c; schedule() } }).catch(console.error)
@@ -103,13 +110,9 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
       return { out, gx0, gx1, gy0, gy1 }
     }
 
-    function paint() {
-      s.frame = 0
-      const view = s.view
-      if (!view || !s.width) return
+    function paint(view: View, projection: GeoProjection) {
       const { width, height } = s
       const k = view.k
-      const projection = projectionFor(view, width, height)
       const P = (x: number, y: number) => [x * k + width / 2 - view.x * k, -y * k + height / 2 + view.y * k] as const
       ctx.fillStyle = '#080b10'
       ctx.fillRect(0, 0, width, height)
@@ -265,52 +268,13 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
       canvas.dataset.k = k.toFixed(2)
       if (s.territory && !performance.getEntriesByName('map-drawn').length) performance.mark('map-drawn')
       canvas.dataset.worlds = String(chunks.reduce((n, c) => n + c.worlds.length, 0))
-      clearTimeout(viewTimer)
-      viewTimer = window.setTimeout(() => onViewRef.current?.({ ...view }), 250)
     }
 
-    // Gestures: drag to pan, wheel and pinch to zoom, click to pick.
-    const pointers = new Map<number, { x: number; y: number }>()
-    let moved = 0, pinch = 0
-    const zoomAt = (factor: number, px: number, py: number) => {
-      const v = s.view!
-      const k = Math.max(1.2, Math.min(240, v.k * factor))
-      const wx = v.x + (px - s.width / 2) / v.k, wy = v.y - (py - s.height / 2) / v.k
-      s.view = { k, x: wx - (px - s.width / 2) / k, y: wy + (py - s.height / 2) / k }
-      schedule()
-    }
-    const local = (e: { clientX: number; clientY: number }) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
-    const down = (e: PointerEvent) => {
-      canvas.setPointerCapture(e.pointerId)
-      pointers.set(e.pointerId, local(e))
-      if (pointers.size === 1) moved = 0
-      if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y) }
-    }
-    const move = (e: PointerEvent) => {
-      const prev = pointers.get(e.pointerId)
-      if (!prev || !s.view) return
-      const now = local(e)
-      if (pointers.size === 1) {
-        moved += Math.abs(now.x - prev.x) + Math.abs(now.y - prev.y)
-        s.view = { ...s.view, x: s.view.x - (now.x - prev.x) / s.view.k, y: s.view.y + (now.y - prev.y) / s.view.k }
-        schedule()
-      } else if (pointers.size === 2) {
-        pointers.set(e.pointerId, now)
-        const [a, b] = [...pointers.values()]
-        const d = Math.hypot(a.x - b.x, a.y - b.y)
-        if (pinch) zoomAt(d / pinch, (a.x + b.x) / 2, (a.y + b.y) / 2)
-        pinch = d; moved = 99
-        return
-      }
-      pointers.set(e.pointerId, now)
-    }
-    const up = (e: PointerEvent) => {
-      const had = pointers.has(e.pointerId)
-      pointers.delete(e.pointerId)
-      if (pointers.size < 2) pinch = 0
-      if (!had || moved > 6 || pointers.size || !s.view) return
-      const p = local(e)
-      const wx = s.view.x + (p.x - s.width / 2) / s.view.k, wy = s.view.y - (p.y - s.height / 2) / s.view.k
+    /** A tap: the hex under it, its world when the sector is loaded, and the territories there. */
+    function pick(pixel: [number, number]) {
+      const v = s.view
+      if (!v) return
+      const wx = v.x + (pixel[0] - s.width / 2) / v.k, wy = v.y - (pixel[1] - s.height / 2) / v.k
       const h = hexAt([wx, wy]), at = localHex(h.gx, h.gy)
       const sector = sectorAt(at.sx, at.sy)
       if (!sector) { onPickRef.current(null); return }
@@ -323,41 +287,15 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, onVie
         allegiance: s.territory ? regionAt(s.territory.allegiances, point) : undefined,
       })
     }
-    const wheel = (e: WheelEvent) => { e.preventDefault(); const p = local(e); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), p.x, p.y) }
-    const key = (e: KeyboardEvent) => {
-      if (!s.view) return
-      const step = 60 / s.view.k
-      const moves: Record<string, () => void> = {
-        '+': () => zoomAt(1.4, s.width / 2, s.height / 2), '=': () => zoomAt(1.4, s.width / 2, s.height / 2), '-': () => zoomAt(1 / 1.4, s.width / 2, s.height / 2),
-        ArrowLeft: () => { s.view = { ...s.view!, x: s.view!.x - step } }, ArrowRight: () => { s.view = { ...s.view!, x: s.view!.x + step } },
-        ArrowUp: () => { s.view = { ...s.view!, y: s.view!.y + step } }, ArrowDown: () => { s.view = { ...s.view!, y: s.view!.y - step } },
-      }
-      if (moves[e.key]) { e.preventDefault(); moves[e.key](); schedule() }
-    }
-    canvas.addEventListener('pointerdown', down)
-    canvas.addEventListener('pointermove', move)
-    canvas.addEventListener('pointerup', up)
-    canvas.addEventListener('pointercancel', up)
-    canvas.addEventListener('wheel', wheel, { passive: false })
-    canvas.addEventListener('keydown', key)
-    ;(canvas as HTMLCanvasElement & { zoomBy?: (f: number) => void }).zoomBy = f => zoomAt(f, s.width / 2, s.height / 2)
     return () => {
       alive = false
-      observer.disconnect()
-      cancelAnimationFrame(s.frame); s.frame = 0
-      clearTimeout(viewTimer)
-      canvas.removeEventListener('pointerdown', down)
-      canvas.removeEventListener('pointermove', move)
-      canvas.removeEventListener('pointerup', up)
-      canvas.removeEventListener('pointercancel', up)
-      canvas.removeEventListener('wheel', wheel)
-      canvas.removeEventListener('keydown', key)
+      s.controller = null
+      mounted.dispose()
     }
   }, [])
 
   const onPickRef = useRef(onPick); onPickRef.current = onPick
-  const onViewRef = useRef(onView); onViewRef.current = onView
-  const zoom = (f: number) => (canvasRef.current as HTMLCanvasElement & { zoomBy?: (f: number) => void })?.zoomBy?.(f)
+  const zoom = (f: number) => state.current.controller?.zoomBy(Math.log2(f), [state.current.width / 2, state.current.height / 2])
   return (
     <div className="map-wrap">
       <canvas ref={canvasRef} className="map-canvas" tabIndex={0} aria-label={lang === 'zh' ? '星图' : 'Star map'} />
