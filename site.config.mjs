@@ -1,6 +1,6 @@
 /** The site kit's configuration (Orbcraft 0.17 `orbcraft-site`): vercel.json is written from it (`orbcraft-site vercel`),
  *  the build is precompressed with exactly the extensions the rewrites serve (`orbcraft-site precompress`), served by
- *  that vercel.json (`orbcraft-site serve`, scripts/perf.ts), smoke-tested (`orbcraft-site smoke`) and checked
+ *  that vercel.json (`orbcraft-site serve`, `bun run perf` = orbcraft-phone-perf --site), smoke-tested (`orbcraft-site smoke`) and checked
  *  (`orbcraft-site check`: vercel.json against the build, .vercelignore, docs/licensing.md). */
 import { defineSite } from '@dajiaohuang/orbcraft/site'
 

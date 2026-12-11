@@ -36,3 +36,7 @@ capability (not as a patch for this site). Newest first.
    panel) are measured by a separate local script. General need: `SmokeCheck`/`act` results that can return measures
    (`{name, ms}`), collected in the report beside page load times, so budgets for interactions can live in the
    configuration.
+
+## Orbcraft 0.20.0 (2026-12-12)
+- Done by 0.20: scripts/perf.ts (serveVercel + measurePages) is now `orbcraft-phone-perf --site`.
+- Still open: the hex lattice frame helper (sector/subsector/hex, need #3), which 0.20 left for a frames/geometry line.
