@@ -13,12 +13,12 @@
     "precompress": "orbcraft-site precompress",
     "test": "bun test tests",
     "perf:size": "bun scripts/perf-size.ts",
-    "perf": "bun scripts/perf.ts",
+    "perf": "orbcraft-phone-perf --site --runs 3 --mark map-drawn --pages /zh/,/en/world/Spin-1910,/zh/sector/Spin,/zh/article/third-imperium",
     "smoke": "orbcraft-site smoke",
     "check": "bun run build && bun run test && orbcraft-site precompress && bun run perf:size && orbcraft-site check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.20.0.tgz",
     "d3-geo": "3.1.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"

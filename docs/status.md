@@ -42,7 +42,7 @@ From 0.15.9 to 0.17.0 (vendor tarball sha256 3259a8fb…3351). Not deployed.
 | 0.16 `/data/shapefile`, `/data/contours`, `/geodesy/locate` | not applicable: no GIS input, no terrain, positions are given |
 | 0.16 `/raster` Worker painting | not adopted: TBT on the map page is 0–140 ms; the main thread is not the bottleneck |
 | 0.16 plane camera, `fitPlaneCamera`, `planeScaleBar`, `afterFirstPaint` | **adopted** via 0.17 `planeCameras` (below); scale bar not yet (a parsec bar would fit; listed in Remaining) |
-| 0.16 `/perf`, `orbcraft-phone-perf` | **adopted**: scripts/perf.ts uses `measurePages`; the map sets `performance.mark('map-drawn')` |
+| 0.16 `/perf`, `orbcraft-phone-perf` | **adopted**: `bun run perf` is `orbcraft-phone-perf --site` (0.20; scripts/perf.ts removed); the map sets `performance.mark('map-drawn')` |
 | 0.17 `ringWinding`/`rewindForD3`/`windForSphere`/`caps: 'd3'`/`sphereSurface` | not applicable: no sphere |
 | 0.17 `/content/levels` | not adopted: hex territories at 3 digits, 72.8 KB br, loaded after first paint; one level suffices at every zoom |
 | 0.17 `./content/model` | **adopted**: `ClaimLink.locator` replaces the free-text `pages` pointer, checked with `modelProfile`; placements, names-only, realms, relative eras not applicable (positions come from the data; full-text site; one realm; Imperial dates are plain years) |
