@@ -11,6 +11,7 @@
  *  regions on an integer lattice, and Orbcraft's dissolveRegions merges them by allegiance and again by polity. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { checkRegionTopology, dissolveRegions, encodeRegionLayers, regionLayerStats, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
+import { roundingGuard } from '@dajiaohuang/orbcraft/content/repair'
 import { globalHex, latticeRing, neighbours, UX, UY, type Hex } from '../src/hex.ts'
 import { territoryColor } from '../src/palette.ts'
 import { buildArticles } from './articles.ts'
@@ -142,7 +143,9 @@ for (const layer of [byPolity, byAllegiance]) {
   const problems = checkRegionTopology(layer)
   if (problems.length) throw new Error(`${layer.id}: ${problems.length} topology problems, first ${JSON.stringify(problems[0])}`)
 }
-const bytes = encodeRegionLayers([polities, domains], { digits: 3 })
+// roundingGuard decodes the 3-digit encoding and checks its topology again (repairing and re-encoding if rounding
+// broke a border); with nothing to repair the bytes are those of the plain encoding.
+const bytes = encodeRegionLayers([polities, domains], { digits: 3, verify: roundingGuard })
 writeFileSync(`${out}/territory.bin`, bytes)
 
 const used = new Set(byAllegiance.regions.map(r => String(r.attributes?.code)))
