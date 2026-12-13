@@ -1,3 +1,4 @@
+import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
 /** The map of charted space: territories (Orbcraft region layers drawn with drawPlaneRegions), the sector and
  *  subsector grid, routes and worlds, on a plane frame in parsecs. Sector chunks load as the view reaches them. */
 import { useEffect, useRef } from 'react'
@@ -266,7 +267,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         ctx.fillStyle = label.color; ctx.fillText(label.text, label.x, label.y + 4)
       }
       canvas.dataset.k = k.toFixed(2)
-      if (s.territory && !performance.getEntriesByName('map-drawn').length) performance.mark('map-drawn')
+      if (s.territory) markDrawn()
       canvas.dataset.worlds = String(chunks.reduce((n, c) => n + c.worlds.length, 0))
     }
 
@@ -306,3 +307,5 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     </div>
   )
 }
+
+const markDrawn = createDrawMarker('map-drawn', 'page')
