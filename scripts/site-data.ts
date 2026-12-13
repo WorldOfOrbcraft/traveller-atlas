@@ -1,3 +1,4 @@
+import { hexPartition } from '@dajiaohuang/orbcraft/content/hex'
 /** Builds src/generated from the cached Traveller Map files (scripts/fetch-travellermap.ts):
  *  - sectors.json: the sectors, their subsectors, sources and credits;
  *  - allegiances.json: every allegiance code with its name, polity and number of worlds;
@@ -12,7 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { checkRegionTopology, dissolveRegions, encodeRegionLayers, regionLayerStats, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { roundingGuard } from '@dajiaohuang/orbcraft/content/repair'
-import { globalHex, latticeRing, neighbours, UX, UY, type Hex } from '../src/hex.ts'
+import { globalHex, latticeRing, grid, UX, UY, type Hex } from '../src/hex.ts'
 import { territoryColor } from '../src/palette.ts'
 import { buildArticles } from './articles.ts'
 
@@ -92,20 +93,10 @@ for (const s of manifest.sectors) {
 const covered = new Set(manifest.sectors.map(s => `${s.x},${s.y}`))
 const inside = ({ gx, gy }: Hex) => covered.has(`${Math.floor((gx - 1) / 32)},${Math.floor((gy - 1) / 40)}`)
 const unaligned = (code: string) => /^(Na|Cs|--|XX|\?\?)/.test(code) || !code
-const claim = new Map<string, { code: string; d: number }>()
-let frontier = [...owners.values()].filter(o => !unaligned(o.code)).sort((a, b) => a.order - b.order).map(o => o.hex)
-for (const h of frontier) claim.set(key(h), { code: owners.get(key(h))!.code, d: 0 })
-for (let d = 1; d <= TERRITORY_RANGE; d++) {
-  const next: Hex[] = []
-  for (const h of frontier) for (const n of neighbours(h)) {
-    const k = key(n)
-    if (claim.has(k) || !inside(n) || owners.has(k)) continue // a world's own hex is its own, aligned or not
-    claim.set(k, { code: claim.get(key(h))!.code, d }); next.push(n)
-  }
-  frontier = next
-}
-const cells: Region[] = [...claim.entries()].map(([k, { code }]) => {
-  const [gx, gy] = k.split(',').map(Number)
+const seeds = [...owners.values()].filter(o => !unaligned(o.code)).sort((a, b) => a.order - b.order)
+const claim = hexPartition(grid, seeds.map(o => ({ hex: o.hex, value: o.code })), TERRITORY_RANGE,
+  h => inside(h) && !owners.has(key(h))) // Unaligned worlds keep their own hex.
+const cells: Region[] = [...claim.entries()].map(([k, { value: code, hex: { gx, gy } }]) => {
   return { id: k, name: { en: k }, kind: 'space', geometry: { type: 'Polygon', coordinates: [latticeRing({ gx, gy })] }, attributes: { code } }
 })
 const cellLayer: RegionLayer = { id: 'cells', title: { en: 'Hexes' }, regions: cells, claims: [] }
