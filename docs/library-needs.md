@@ -40,3 +40,7 @@ capability (not as a patch for this site). Newest first.
 ## Orbcraft 0.20.0 (2026-12-12)
 - Done by 0.20: scripts/perf.ts (serveVercel + measurePages) is now `orbcraft-phone-perf --site`.
 - Still open: the hex lattice frame helper (sector/subsector/hex, need #3), which 0.20 left for a frames/geometry line.
+
+## Orbcraft 0.23.0 (2026-12-15)
+- Adopted: `localized` behind `pick` (and `Text` is the library's `LocalizedText`).
+- Still open: `hexLattice`/`hexPartition` (0.21) are not adopted yet; the sector/subsector/hex frame stays site code.
