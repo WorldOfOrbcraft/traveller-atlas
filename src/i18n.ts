@@ -1,6 +1,9 @@
+import { localized, type LocalizedText } from '@dajiaohuang/orbcraft/content'
+
 export type Lang = 'zh' | 'en'
-export interface Text { en: string; zh?: string }
-export const pick = (text: Text | undefined, lang: Lang): string => (text ? (lang === 'zh' ? text.zh ?? text.en : text.en) : '')
+export type Text = LocalizedText
+/** Text in the language, else English: the library's `localized`. */
+export const pick = (text: Text | undefined, lang: Lang): string => localized(text, lang)
 
 const UI = {
   title: { en: 'Traveller Atlas', zh: '旅行者星图' },
