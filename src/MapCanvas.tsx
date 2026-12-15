@@ -243,7 +243,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         // Orbcraft's point cloud: the worlds in view projected once, filled by class (wet and dry), picked by distance.
         const cloud = s.cloud
         cloud.update(s.dots.items, { width, height, padding: 20, project: d => P(d.x, d.y) })
-        fillCloudClasses(ctx, cloud, r, { by: d => d.water, style: water => water ? '#6fb7ff' : '#e9e2d0', order: [false, true] })
+        fillCloudClasses(ctx, cloud, r, { by: d => d.water, style: water => water ? '#6fb7ff' : '#e9e2d0', keepOrder: true })
         const xy = cloud.screen
         for (const i of cloud.visible) {
           const d = s.dots.items[i], px = xy[2 * i], py = xy[2 * i + 1]
