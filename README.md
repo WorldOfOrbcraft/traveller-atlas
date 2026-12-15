@@ -15,7 +15,7 @@ Traveller Map data terms and how the site follows them.
 ```sh
 bun install
 bun run fetch      # once: Traveller Map data into .cache/ (not in git)
-bun run check      # data, typecheck, build, unit tests, first-screen budget, vercel.json
+bun run check      # data, typecheck, build, unit tests, first-screen size (printed), vercel.json
 bun run smoke      # interaction checks in a local Chrome (after build)
 bun run precompress && bun run perf   # phone load measurements on the precompressed build
 ```

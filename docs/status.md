@@ -1,7 +1,7 @@
 # Status (first version, 2026-12-11)
 
 ## Measured
-- First screen (entry JS + CSS, Brotli 11): 83.9 KB of the 160 KB budget (`bun run perf:size`).
+- First screen (entry JS + CSS, Brotli 11): 83.9 KB (`bun run perf:size`, printed; no budget since the 0.25.0 upgrade).
 - Phone, local Chrome with Lighthouse-mobile-like throttling (4× CPU, 150 ms RTT, 1.6 Mbit/s), median of 3, precompressed build
   (`bun run precompress && bun run perf`): `/zh/` LCP 1,088 ms · `/en/world/Spin-1910` 1,104 ms · `/zh/sector/Spin` 1,140 ms ·
   `/zh/article/third-imperium` 1,688 ms. TBT estimate 47–140 ms.
@@ -79,4 +79,4 @@ Added: site.config.mjs (54 lines, of which the map-interaction smoke step is 18)
   `/zh/article/third-imperium` 1784 → 1800 ms. One earlier attempt lost its browser to an outside close and was rerun.
 - Interactions (desktop, CPU 4×, medians of 5, two runs with the order swapped): drag 30 steps 1702–1736 → 1723–1790
   ms, wheel 10 notches 878–893 → 876–893 ms, zoom button to frame 84–90 → 85–88 ms, tap to panel 64–72 → 64–66 ms:
-  the same within noise. Budgets kept: first screen 160 KB br, phone LCP ≤ 2.5 s.
+  the same within noise. (Budgets then: first screen 160 KB br, phone LCP ≤ 2.5 s; none are enforced since 0.25.0.)
