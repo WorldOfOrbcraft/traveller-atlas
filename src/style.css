@@ -76,4 +76,7 @@ table.worlds td.small { white-space: normal; }
 .article .lead { font-size: 1.08em; color: var(--muted); }
 .article-list li { margin: 4px 0; }
 .pending { border-left: 3px solid #e0a526; padding-left: 12px; }
+.to-check { font-size: 12px; color: #b07a10; white-space: nowrap; }
+.pending .to-check { margin-right: 2px; }
+.filter { display: block; margin: 8px 0; }
 blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--muted); font-size: .9em; }

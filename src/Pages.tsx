@@ -1,5 +1,7 @@
 /** Every page apart from the map: worlds, sectors, polities, articles and the about page. Loaded on demand. */
 import { useEffect, useMemo, useState } from 'react'
+import { LocatorCite, VerificationMark } from '@dajiaohuang/orbcraft/react/model'
+import { sourceLocator } from './articleSource'
 import { A, useAllegiances } from './App'
 import { FETCHED, loadArticle, loadArticleIndex, loadSector, loadWorld, MILIEU, sectorAt, sectorByAbbr, SECTORS, type Article, type ArticleHead, type SectorChunk, type SectorInfo, type WorldRow } from './data'
 import { globalHex, hexDistance, localHex } from './hex'
@@ -180,15 +182,23 @@ function PolityPage({ lang, base }: { lang: Lang; base: string }) {
 }
 
 const KINDS: [string, string, string][] = [['polity', 'Polities', '政体'], ['species', 'Sophonts', '智慧种族'], ['history', 'History', '历史'], ['organisation', 'Institutions', '机构'], ['concept', 'Concepts', '概念'], ['sector', 'Sectors', '星区'], ['world', 'Worlds', '世界']]
+/** The site's word for an open point (Orbcraft's VerificationMark, `unverified`). */
+const TO_CHECK = { unverified: { en: 'To be checked', zh: '待核' } }
+const toCheck = (n: number) => ({ unverified: { en: `${n} to be checked`, zh: `${n} 处待核` } })
 function ArticlesPage({ lang }: { lang: Lang }) {
-  const list = useArticles()
+  const all = useArticles()
+  // Editors' filter: only the articles with points still to be checked.
+  const [open, setOpen] = useState(false)
+  const pending = all.filter(a => a.toCheck).length
+  const list = open ? all.filter(a => a.toCheck) : all
   return (
     <article className="page">
       <h1>{ui('articles', lang)}</h1>
       <p className="small muted">{lang === 'zh' ? '条目由本站以自己的话写成，概述官方设定，并注明出处；不确定之处标为「待核」。' : 'Articles are written in this site’s own words, summarise the published setting and cite their sources; uncertain points are marked "to be checked".'}</p>
+      {pending > 0 && <label className="filter small"><input type="checkbox" checked={open} onChange={e => setOpen(e.target.checked)} /> {lang === 'zh' ? `只看有待核之处的条目（${pending}）` : `Only articles with points to check (${pending})`}</label>}
       {KINDS.map(([kind, en, zh]) => {
         const items = list.filter(a => a.kind === kind)
-        return items.length ? <section key={kind}><h2>{lang === 'zh' ? zh : en}</h2><ul className="article-list">{items.map(a => <li key={a.id}><A to={href(lang, { page: 'article', id: a.id })}>{pick(a.title, lang)}</A><span className="muted"> — {pick(a.summary, lang)}</span></li>)}</ul></section> : null
+        return items.length ? <section key={kind}><h2>{lang === 'zh' ? zh : en}</h2><ul className="article-list">{items.map(a => <li key={a.id}><A to={href(lang, { page: 'article', id: a.id })}>{pick(a.title, lang)}</A>{a.toCheck ? <> <VerificationMark verification="unverified" language={lang} labels={toCheck(a.toCheck)} className="to-check" /></> : null}<span className="muted"> — {pick(a.summary, lang)}</span></li>)}</ul></section> : null
       })}
     </article>
   )
@@ -210,9 +220,9 @@ function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
       {article.links?.world && <p><A to={href(lang, { page: 'world', id: article.links?.world })}>{lang === 'zh' ? '世界资料 →' : 'World data →'}</A> · <A to={href(lang, { page: 'map', at: article.links?.world })}>{ui('openMap', lang)} →</A></p>}
       {article.links?.sector && <p><A to={href(lang, { page: 'sector', abbr: article.links?.sector })}>{lang === 'zh' ? '星区资料 →' : 'Sector data →'}</A></p>}
       {article.links?.polity && <p><A to={href(lang, { page: 'polity', base: article.links?.polity })}>{lang === 'zh' ? '政体资料 →' : 'Polity data →'}</A></p>}
-      {article.pending?.length ? <section className="pending"><h2>{ui('pending', lang)}</h2><ul>{article.pending.map((p, i) => <li key={i}>{pick(p, lang)}</li>)}</ul></section> : null}
+      {article.pending?.length ? <section className="pending"><h2>{ui('pending', lang)}</h2><ul>{article.pending.map((p, i) => <li key={i}><VerificationMark verification="unverified" language={lang} labels={TO_CHECK} compact className="to-check" /> {pick(p, lang)}</li>)}</ul></section> : null}
       {article.related?.length ? <section><h2>{ui('related', lang)}</h2><p>{article.related.map(r => { const a = list.find(x => x.id === r); return a ? <span key={r}><A to={href(lang, { page: 'article', id: r })}>{pick(a.title, lang)}</A>　</span> : null })}</p></section> : null}
-      <section className="sources"><h2>{ui('sourcesHeading', lang)}</h2><ul>{article.sources.map((s, i) => <li key={i}><i>{s.title}</i>{s.publisher ? `, ${s.publisher}` : ''}{s.year ? `, ${s.year}` : ''}{s.locator ? ` — ${s.locator}` : ''}{s.url ? <> · <a href={s.url} rel="noopener">{s.url}</a></> : null}</li>)}</ul></section>
+      <section className="sources"><h2>{ui('sourcesHeading', lang)}</h2><ul>{article.sources.map((s, i) => <li key={i}><i>{s.title}</i>{s.publisher ? `, ${s.publisher}` : ''}{s.year ? `, ${s.year}` : ''}{s.locator ? <> — <LocatorCite locator={sourceLocator(s)} language={lang} /></> : null}{s.url ? <> · <a href={s.url} rel="noopener">{s.url}</a></> : null}</li>)}</ul></section>
       <p className="small muted">{lang === 'zh' ? '本条目为本站编写的设定概述（编辑内容），不是官方文本。' : 'This article is an editorial summary of the published setting written for this site, not official text.'}</p>
     </article>
   )
