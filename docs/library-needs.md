@@ -50,3 +50,11 @@ capability (not as a patch for this site). Newest first.
 - Still open, need 1: a clip margin for plane cameras (the site widens `clipExtent` by 8 px in `render`).
 - Still open, need 5: a `placeMapLabels`-equivalent candidate generator for `./labels`, so the engine can change before the placements do; polity names from `drawPlaneRegions` have no painter, so `labelAnchors`/`labelCandidates` of 0.24 do not reach them.
 - Not adopted this round: `createPointCloud` for the world dots (the hex-cell tap must stay the primary pick, and the cloud has to be rebuilt as sectors load), one `projection` path in place of `P()` (goes with the point cloud), and `VerificationMark`/`LocatorCite` with search facets for the articles (the 24 open checks need the `ClaimLink.locator` / `NameRecord.verification` shape in scripts/articles.ts first).
+
+## Orbcraft 0.25.0 (2026-12-15)
+- Resolved need 1: `planeCameras(FRAME, {clipMargin: 8})`; the site no longer widens `clipExtent` in `render`.
+- Closed: the first-screen budget. `firstScreen: {from: 'html'}` only says what to measure; `bun run perf:size` prints and fails on nothing.
+- Adopted: one projection path (the hand-written `P()` calls the camera's projection, 6e-14 px apart; taps invert through it); `createPointCloud` with `fillCloudClasses` for the world dots (the hex under a tap still picks first, the nearest dot within 8 px when that hex has no world); `VerificationMark` and `LocatorCite` on articles, with an "only articles with points to check" filter on the list.
+- Still open, need 5: no candidate generator with `placeMapLabels`' four places and costs, so the labels stay on `placeMapLabels` (the site keeps today's placements until the engine can change on its own).
+- Not adopted: search facets (`verificationFacet` reads `NameRecord.verification`; these articles record open points as text, so the filter sits on the articles list instead of the search box).
+- New: `fillCloudClasses` draws class after class, so where a wet and a dry world's dots overlap the class order decides which is on top, not the source order; a `keepOrder` option (one pass, the style set per change) would keep the old look at no cost when classes interleave rarely.
