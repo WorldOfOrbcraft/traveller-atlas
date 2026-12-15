@@ -4,6 +4,7 @@ import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
 import { useEffect, useRef } from 'react'
 import type { GeoProjection } from 'd3-geo'
 import { drawPlaneRegions, placeMapLabels } from '@dajiaohuang/orbcraft/overlays'
+import { createPointCloud, fillCloudClasses } from '@dajiaohuang/orbcraft/overlays/cloud'
 import { defaultGestures, mountCameraView, planeCameras, tapPick } from '@dajiaohuang/orbcraft/view/interact'
 import { regionArea, regionAt, regionLabelPoint, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { hexAt, hexPoint, latticeRing, localHex, SECTOR_H, SECTOR_W, UX, UY } from './hex'
@@ -33,8 +34,12 @@ export const worldView = (id: string, k = 42): View | null => {
 
 const ZONE = { A: '#e0a526', R: '#d9483b' } as Record<string, string>
 
-/** The camera of Orbcraft's plane frames: x and y in parsecs, k = 2^zoom pixels per parsec (unitWidth 256). */
+/** The camera of Orbcraft's plane frames: x and y in parsecs, k = 2^zoom pixels per parsec (unitWidth 256). The camera
+ *  clips at the viewport's edge, where d3 would stroke the cut as a border, so it clips 8 px outside it (clipMargin). */
 const FRAME = { extent: EXTENT, unitWidth: 256 }
+const CAMERAS = planeCameras(FRAME, { clipMargin: 8 })
+/** A world of a loaded sector, as the point cloud holds it. */
+interface WorldDot { id: string; x: number; y: number; name: string; uwp: string; zone: string; capital: boolean; water: boolean }
 const LIMITS = { min: Math.log2(1.2), max: Math.log2(240) }
 const cameraOf = (v: View) => ({ longitude: v.x, latitude: v.y, zoom: Math.log2(v.k) })
 type Controller = ReturnType<typeof mountCameraView>['controller']
@@ -53,6 +58,9 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     capitals: null as [number, number, string, string, string, number][] | null,
     labels: new Map<string, [number, number] | null>(),
     bySize: null as (readonly [Region, number])[] | null,
+    projection: null as GeoProjection | null,
+    // The worlds of the loaded sectors in view (rebuilt when that set changes) and their dots on screen.
+    dots: { key: '', items: [] as WorldDot[] }, cloud: createPointCloud<WorldDot>(),
     selected, lang, polityNames,
   })
   const draw = useRef<() => void>(() => {})
@@ -78,7 +86,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     draw.current = schedule
     // Orbcraft's camera view: drag, pinch, wheel and keys (with inertia), a tap picks; each change draws one frame.
     const mounted = mountCameraView(canvas, {
-      model: planeCameras(FRAME), camera: cameraOf(s.view ?? { x: 0, y: 0, k: 1.2 }), limits: LIMITS,
+      model: CAMERAS, camera: cameraOf(s.view ?? { x: 0, y: 0, k: 1.2 }), limits: LIMITS,
       pixelRatio: () => Math.min(devicePixelRatio || 1, 2),
       gestures: [...defaultGestures(), tapPick({ onPick: pick })],
       render({ viewport, pixelRatio, camera, projection }) {
@@ -88,8 +96,8 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
         s.width = viewport.width; s.height = viewport.height
         s.view = { x: camera.longitude, y: camera.latitude, k: 2 ** camera.zoom }
-        // The camera clips at the viewport's edge, where d3 would stroke the cut as a border: clip just outside it.
-        paint(s.view, projection.clipExtent([[-8, -8], [viewport.width + 8, viewport.height + 8]]))
+        s.projection = projection
+        paint(s.view, projection)
       },
     })
     s.controller = mounted.controller
@@ -114,7 +122,8 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     function paint(view: View, projection: GeoProjection) {
       const { width, height } = s
       const k = view.k
-      const P = (x: number, y: number) => [x * k + width / 2 - view.x * k, -y * k + height / 2 + view.y * k] as const
+      // Everything is placed with the camera's projection (parsecs to CSS pixels), as the territories are.
+      const P = (x: number, y: number) => projection([x, y]) as [number, number]
       ctx.fillStyle = '#080b10'
       ctx.fillRect(0, 0, width, height)
       const { out: sectors, gx0, gx1, gy0, gy1 } = visibleSectors(view)
@@ -219,22 +228,26 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       }
       if (showWorlds) {
         const r = Math.max(1.6, Math.min(6, k / 9))
-        for (const chunk of chunks) for (const w of chunk.worlds) {
+        const key = chunks.map(c => c.abbr).join()
+        if (s.dots.key !== key) s.dots = { key, items: chunks.flatMap(chunk => chunk.worlds.map((w): WorldDot => {
           const [x, y] = hexPoint({ gx: chunk.x * SECTOR_W + Number(w[0].slice(0, 2)), gy: chunk.y * SECTOR_H + Number(w[0].slice(2)) })
-          const [px, py] = P(x, y)
-          if (px < -20 || py < -20 || px > width + 20 || py > height + 20) continue
-          const water = /^.{3}[1-9A]/.test(w[2])
-          ctx.fillStyle = water ? '#6fb7ff' : '#e9e2d0'
-          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill()
-          if (ZONE[w[5]] && k >= 20) { ctx.strokeStyle = ZONE[w[5]]; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke() }
+          return { id: `${chunk.abbr}-${w[0]}`, x, y, name: w[1], uwp: w[2], zone: w[5], capital: /\bC[xsp]\b/.test(w[4]), water: /^.{3}[1-9A]/.test(w[2]) }
+        })) }
+        // Orbcraft's point cloud: the worlds in view projected once, filled by class (wet and dry), picked by distance.
+        const cloud = s.cloud
+        cloud.update(s.dots.items, { width, height, padding: 20, project: d => P(d.x, d.y) })
+        fillCloudClasses(ctx, cloud, r, { by: d => d.water, style: water => water ? '#6fb7ff' : '#e9e2d0', order: [false, true] })
+        const xy = cloud.screen
+        for (const i of cloud.visible) {
+          const d = s.dots.items[i], px = xy[2 * i], py = xy[2 * i + 1]
+          if (ZONE[d.zone] && k >= 20) { ctx.strokeStyle = ZONE[d.zone]; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke() }
           if (k >= 28) {
-            const capital = /\bC[xsp]\b/.test(w[4])
-            ctx.font = `${capital ? '600 ' : ''}${Math.min(13, 9 + k / 20)}px system-ui, sans-serif`
-            const text = k >= 70 ? `${w[1]} ${w[2]}` : w[1]
-            if (text) labels.push({ id: `${chunk.abbr}-${w[0]}`, x: px, y: py + r + 1, width: ctx.measureText(text).width, text, color: capital ? '#ffe3a3' : '#d6dde6', font: ctx.font })
+            ctx.font = `${d.capital ? '600 ' : ''}${Math.min(13, 9 + k / 20)}px system-ui, sans-serif`
+            const text = k >= 70 ? `${d.name} ${d.uwp}` : d.name
+            if (text) labels.push({ id: d.id, x: px, y: py + r + 1, width: ctx.measureText(text).width, text, color: d.capital ? '#ffe3a3' : '#d6dde6', font: ctx.font })
           }
         }
-      }
+      } else s.cloud.update([], { width, height, project: () => null })
       // Capitals and populous worlds between the two scales.
       if (s.capitals && k >= 3 && k < 28) {
         const min = k < 6 ? 2 : k < 12 ? 1 : 0
@@ -271,11 +284,18 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       canvas.dataset.worlds = String(chunks.reduce((n, c) => n + c.worlds.length, 0))
     }
 
-    /** A tap: the hex under it, its world when the sector is loaded, and the territories there. */
+    /** A tap: the hex under it, its world when the sector is loaded, and the territories there. A tap on a hex without
+     *  a world takes the nearest world dot within 8 px instead (the point cloud's pick), so a near miss still picks. */
     function pick(pixel: [number, number]) {
-      const v = s.view
-      if (!v) return
-      const wx = v.x + (pixel[0] - s.width / 2) / v.k, wy = v.y - (pixel[1] - s.height / 2) / v.k
+      const projection = s.projection
+      if (!projection) return
+      let [wx, wy] = projection.invert!(pixel)!
+      const under = hexAt([wx, wy]), here = localHex(under.gx, under.gy)
+      const hereChunk = sectorAt(here.sx, here.sy) && loadedSector(sectorAt(here.sx, here.sy)!.abbr)
+      if (!hereChunk?.worlds.some(w => w[0] === here.hex)) {
+        const near = s.cloud.pick(pixel, 8)
+        if (near) [wx, wy] = [near.item.x, near.item.y]
+      }
       const h = hexAt([wx, wy]), at = localHex(h.gx, h.gy)
       const sector = sectorAt(at.sx, at.sy)
       if (!sector) { onPickRef.current(null); return }
