@@ -13,8 +13,8 @@ export interface SectorInfo {
 }
 export interface Allegiance { name: string; base: string; short: string; count: number; territory: boolean }
 export interface Polity { name: string; color: string; worlds: number }
-export interface ArticleHead { id: string; kind: string; title: Required<Text>; summary: Required<Text>; links: { polity?: string; world?: string; sector?: string } }
-export interface Article extends Omit<ArticleHead, "links"> { links?: ArticleHead["links"]; body: Required<Text>; related?: string[]; sources: { title: string; publisher?: string; year?: number; locator?: string; url?: string }[]; pending?: Required<Text>[] }
+export interface ArticleHead { id: string; kind: string; title: Required<Text>; summary: Required<Text>; links: { polity?: string; world?: string; sector?: string }; /** How many points are still to be checked. */ toCheck?: number }
+export interface Article extends Omit<ArticleHead, "links" | "toCheck"> { links?: ArticleHead["links"]; body: Required<Text>; related?: string[]; sources: { title: string; publisher?: string; year?: number; locator?: string; url?: string }[]; pending?: Required<Text>[] }
 
 export const SECTORS = sectorsData.sectors as SectorInfo[]
 export const FETCHED = sectorsData.fetched
