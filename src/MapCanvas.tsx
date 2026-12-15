@@ -3,11 +3,11 @@ import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
  *  subsector grid, routes and worlds, on a plane frame in parsecs. Sector chunks load as the view reaches them. */
 import { useEffect, useRef } from 'react'
 import type { GeoProjection } from 'd3-geo'
-import { createMapLabels, MAP_LABEL_HEIGHT, MAP_LABEL_LAYOUT, mapLabelCandidates } from '@dajiaohuang/orbcraft/labels'
+import { addAreaLabels, createMapLabels, drawMapLabel, MAP_LABEL_HEIGHT, MAP_LABEL_LAYOUT, mapLabelCandidates } from '@dajiaohuang/orbcraft/labels'
 import { drawPlaneRegions } from '@dajiaohuang/orbcraft/overlays'
 import { createPointCloud, fillCloudClasses } from '@dajiaohuang/orbcraft/overlays/cloud'
 import { defaultGestures, mountCameraView, planeCameras, tapPick } from '@dajiaohuang/orbcraft/view/interact'
-import { regionArea, regionAt, regionLabelPoint, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
+import { regionArea, regionAt, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { hexAt, hexPoint, latticeRing, localHex, SECTOR_H, SECTOR_W, UX, UY } from './hex'
 import { loadCapitals, loadedSector, loadSector, loadTerritory, sectorAt, SECTORS, type SectorChunk } from './data'
 import type { Lang } from './i18n'
@@ -57,7 +57,6 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     view: null as View | null, width: 0, height: 0, controller: null as Controller | null,
     territory: null as { polities: RegionLayer; allegiances: RegionLayer } | null,
     capitals: null as [number, number, string, string, string, number][] | null,
-    labels: new Map<string, [number, number] | null>(),
     bySize: null as (readonly [Region, number])[] | null,
     projection: null as GeoProjection | null,
     // The worlds of the loaded sectors in view (rebuilt when that set changes) and their dots on screen.
@@ -104,7 +103,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     s.controller = mounted.controller
     if (!s.view) { const { viewport } = mounted.measure(); mounted.controller.jumpTo(cameraOf(fitView(viewport.width, viewport.height))) }
 
-    loadTerritory().then(t => { if (alive) { s.territory = t; s.labels.clear(); s.bySize = null; schedule() } }).catch(console.error)
+    loadTerritory().then(t => { if (alive) { s.territory = t; s.bySize = null; schedule() } }).catch(console.error)
     loadCapitals().then(c => { if (alive) { s.capitals = c; schedule() } }).catch(console.error)
 
     function visibleSectors(view: View) {
@@ -190,29 +189,26 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         }
       }
 
-      // Polity names when zoomed out.
-      // Orbcraft's label set (createMapLabels), asked for the four places placeMapLabels tried (mapLabelCandidates with
-      // MAP_LABEL_LAYOUT's gaps), so the names sit where they always did; the first 400 names within reach, in this order.
+      // Orbcraft's label set (createMapLabels). World and capital names are asked for the four places placeMapLabels
+      // tried (mapLabelCandidates with MAP_LABEL_LAYOUT's gaps); the first 400 names within reach, in this order.
       const labels = createMapLabels<{ color: string }>()
       let named = 0
       const addName = (id: string, x: number, y: number, text: string, color: string, font: string) => {
         if (x > -100 && x < width + 100 && named++ < 400) labels.point(x, y, ctx.measureText(text).width, MAP_LABEL_HEIGHT, text, { id, font, candidates: mapLabelCandidates, source: { color } })
       }
+      // Polity names when zoomed out: area names (addAreaLabels), each at its polity's anchors (the pole of its largest
+      // part, its centre, its next parts) with shifted copies, then smaller or moved before it is left out; the room a
+      // polity gives on the canvas is its priority, so the great powers keep their names when names collide. The
+      // smallest wait for zoom, as before.
       if (s.territory && k < 7) {
         ctx.font = '600 12px system-ui, sans-serif'
-        // Largest first, so that placeMapLabels keeps the great powers when names collide; the smallest wait for zoom.
         s.bySize ??= [...s.territory.polities.regions].map(r => [r, regionArea(r)] as const).sort((a, b) => b[1] - a[1])
-        const min = 600 / (k * k)
-        for (const [region, area] of s.bySize) {
-          if (area < min) break
-          const base = String(region.attributes?.base)
-          let at = s.labels.get(region.id)
-          if (at === undefined) { at = regionLabelPoint(region)?.point as [number, number] ?? null; s.labels.set(region.id, at) }
-          if (!at) continue
-          const text = s.polityNames[base] ?? region.name.en
-          const [x, y] = P(at[0], at[1])
-          addName(region.id, x, y, text, '#f3e6c8', ctx.font)
-        }
+        const min = 600 / (k * k), font = ctx.font
+        const polities: Region[] = []
+        for (const [region, area] of s.bySize) { if (area < min) break; polities.push(region) }
+        addAreaLabels(labels, polities.map(region => ({ id: region.id, geometry: region.geometry, source: { color: '#f3e6c8' },
+          text: s.polityNames[String(region.attributes?.base)] ?? region.name.en })), (p: readonly [number, number]) => P(p[0], p[1]),
+        { measure: text => [ctx.measureText(text).width + 4, MAP_LABEL_HEIGHT], font })
       }
 
       // Worlds and routes of loaded sectors.
@@ -282,6 +278,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       const placed = labels.layout({ ...MAP_LABEL_LAYOUT, width, height, keepOut: [[width - 52, 0, width, 110]] })
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'
       for (const label of placed) {
+        if (label.request.kind === 'region') { drawMapLabel(ctx, label, { fill: label.request.data!.source!.color, halo: '#05070acc', haloWidth: 3 }); continue }
         const { text, font } = label.request.data!, [left, top] = label.box
         ctx.font = font!
         ctx.lineWidth = 3; ctx.strokeStyle = '#05070acc'; ctx.strokeText(text, left, top + 4)
