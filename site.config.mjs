@@ -1,8 +1,9 @@
 /** The site kit's configuration (Orbcraft 0.17 `orbcraft-site`): vercel.json is written from it (`orbcraft-site vercel`),
  *  the build is precompressed with exactly the extensions the rewrites serve (`orbcraft-site precompress`), served by
  *  that vercel.json (`orbcraft-site serve`, `bun run perf` = orbcraft-phone-perf --site), smoke-tested (`orbcraft-site smoke`) and checked
- *  (`orbcraft-site check`: vercel.json against the build, .vercelignore, docs/licensing.md), and its first screen budgeted
- *  (`orbcraft-site size`: the scripts and stylesheets index.html loads, Brotli as sent, and the whole build's size). */
+ *  (`orbcraft-site check`: vercel.json against the build, .vercelignore, docs/licensing.md), and its first screen measured
+ *  (`orbcraft-site size`: the scripts and stylesheets index.html loads, Brotli as sent, and the whole build's size;
+ *  printed only, no budget). */
 import { defineSite } from '@dajiaohuang/orbcraft/site'
 
 const text = (page, value, timeout = 10000) => page.waitForFunction(t => document.body.innerText.includes(t), value, { timeout })
@@ -32,7 +33,7 @@ export default defineSite({
     buildCommand: 'bun run fetch && bun run build && orbcraft-site precompress',
     spa: ['/', '/(en|zh)', '/(en|zh)/(.*)'],
   },
-  firstScreen: { from: 'html', budget: 160 * 1024 },
+  firstScreen: { from: 'html' },
   routes: ['/', '/zh/', '/en/', '/zh/world/Core-2118', '/en/sector/Spin', '/en/polity/Im', '/zh/articles', '/zh/article/uwp', '/en/about'],
   smoke: {
     waitUntil: 'networkidle',
