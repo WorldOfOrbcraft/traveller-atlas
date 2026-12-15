@@ -23,6 +23,10 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .hits { position: absolute; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; z-index: 10; max-height: 60vh; overflow: auto; }
 .hits li { padding: 6px 10px; cursor: pointer; }
 .hits li.on, .hits li:hover { background: #ffffff12; }
+.hits li.facets, .hits li.facets:hover { background: none; cursor: default; font-size: .8rem; border-bottom: 1px solid var(--line); }
+.hits .facets fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.hits .facets legend { display: none; }
+.hits .facets input { width: auto; margin: 0 .3rem 0 0; }
 .kind { font-size: .75em; color: var(--accent); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
 .muted { color: var(--muted); }
 .small { font-size: .86em; }
