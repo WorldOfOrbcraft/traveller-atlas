@@ -3,7 +3,8 @@ import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
  *  subsector grid, routes and worlds, on a plane frame in parsecs. Sector chunks load as the view reaches them. */
 import { useEffect, useRef } from 'react'
 import type { GeoProjection } from 'd3-geo'
-import { drawPlaneRegions, placeMapLabels } from '@dajiaohuang/orbcraft/overlays'
+import { createMapLabels, MAP_LABEL_HEIGHT, MAP_LABEL_LAYOUT, mapLabelCandidates } from '@dajiaohuang/orbcraft/labels'
+import { drawPlaneRegions } from '@dajiaohuang/orbcraft/overlays'
 import { createPointCloud, fillCloudClasses } from '@dajiaohuang/orbcraft/overlays/cloud'
 import { defaultGestures, mountCameraView, planeCameras, tapPick } from '@dajiaohuang/orbcraft/view/interact'
 import { regionArea, regionAt, regionLabelPoint, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
@@ -190,7 +191,13 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       }
 
       // Polity names when zoomed out.
-      const labels: { id: string; x: number; y: number; width: number; text: string; color: string; font: string; dot?: number }[] = []
+      // Orbcraft's label set (createMapLabels), asked for the four places placeMapLabels tried (mapLabelCandidates with
+      // MAP_LABEL_LAYOUT's gaps), so the names sit where they always did; the first 400 names within reach, in this order.
+      const labels = createMapLabels<{ color: string }>()
+      let named = 0
+      const addName = (id: string, x: number, y: number, text: string, color: string, font: string) => {
+        if (x > -100 && x < width + 100 && named++ < 400) labels.point(x, y, ctx.measureText(text).width, MAP_LABEL_HEIGHT, text, { id, font, candidates: mapLabelCandidates, source: { color } })
+      }
       if (s.territory && k < 7) {
         ctx.font = '600 12px system-ui, sans-serif'
         // Largest first, so that placeMapLabels keeps the great powers when names collide; the smallest wait for zoom.
@@ -204,7 +211,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
           if (!at) continue
           const text = s.polityNames[base] ?? region.name.en
           const [x, y] = P(at[0], at[1])
-          labels.push({ id: region.id, x, y, width: ctx.measureText(text).width, text, color: '#f3e6c8', font: ctx.font })
+          addName(region.id, x, y, text, '#f3e6c8', ctx.font)
         }
       }
 
@@ -244,7 +251,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
           if (k >= 28) {
             ctx.font = `${d.capital ? '600 ' : ''}${Math.min(13, 9 + k / 20)}px system-ui, sans-serif`
             const text = k >= 70 ? `${d.name} ${d.uwp}` : d.name
-            if (text) labels.push({ id: d.id, x: px, y: py + r + 1, width: ctx.measureText(text).width, text, color: d.capital ? '#ffe3a3' : '#d6dde6', font: ctx.font })
+            if (text) addName(d.id, px, py + r + 1, text, d.capital ? '#ffe3a3' : '#d6dde6', ctx.font)
           }
         }
       } else s.cloud.update([], { width, height, project: () => null })
@@ -258,7 +265,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
           if (px < 0 || py < 0 || px > width || py > height) continue
           ctx.font = `${rank >= 2 ? '600 ' : ''}11px system-ui, sans-serif`
           if (!showWorlds) { ctx.fillStyle = rank === 3 ? '#ffd36b' : '#f0e6d2'; ctx.beginPath(); ctx.arc(px, py, rank >= 2 ? 2.6 : 1.8, 0, Math.PI * 2); ctx.fill() }
-          labels.push({ id: `${abbr}-${hex}`, x: px, y: py + 3, width: ctx.measureText(name).width, text: name, color: rank >= 2 ? '#ffe3a3' : '#d6dde6', font: ctx.font, dot: rank })
+          addName(`${abbr}-${hex}`, px, py + 3, name, rank >= 2 ? '#ffe3a3' : '#d6dde6', ctx.font)
         }
       }
 
@@ -272,12 +279,13 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         }
       }
 
-      const placed = placeMapLabels(labels.filter(l => l.x > -100 && l.x < width + 100).slice(0, 400), width, height, { keepOut: [[width - 52, 0, width, 110]] })
+      const placed = labels.layout({ ...MAP_LABEL_LAYOUT, width, height, keepOut: [[width - 52, 0, width, 110]] })
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'
       for (const label of placed) {
-        ctx.font = label.font
-        ctx.lineWidth = 3; ctx.strokeStyle = '#05070acc'; ctx.strokeText(label.text, label.x, label.y + 4)
-        ctx.fillStyle = label.color; ctx.fillText(label.text, label.x, label.y + 4)
+        const { text, font } = label.request.data!, [left, top] = label.box
+        ctx.font = font!
+        ctx.lineWidth = 3; ctx.strokeStyle = '#05070acc'; ctx.strokeText(text, left, top + 4)
+        ctx.fillStyle = label.request.data!.source!.color; ctx.fillText(text, left, top + 4)
       }
       canvas.dataset.k = k.toFixed(2)
       if (s.territory) markDrawn()
