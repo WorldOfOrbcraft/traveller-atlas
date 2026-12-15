@@ -43,4 +43,10 @@ capability (not as a patch for this site). Newest first.
 
 ## Orbcraft 0.23.0 (2026-12-15)
 - Adopted: `localized` behind `pick` (and `Text` is the library's `LocalizedText`).
-- Still open: `hexLattice`/`hexPartition` (0.21) are not adopted yet; the sector/subsector/hex frame stays site code.
+- Correction (2026-12-15): `hexLattice({offset: 'even-q', yUp: true})` (src/hex.ts) and `hexPartition` (scripts/site-data.ts, jump-2 claims) were already adopted; only the sector/subsector/CCRR conversions stay site code.
+
+## Orbcraft 0.24.0 (2026-12-15)
+- Resolved: the first-screen budget is `firstScreen: {from: 'html', budget: 160 KiB}` with `orbcraft-site size` (the `perf:size` script); scripts/perf-size.ts is gone (same 2 files, 88.0 KiB Brotli 11; the whole build, 100 files, is the size command's `upload` line).
+- Still open, need 1: a clip margin for plane cameras (the site widens `clipExtent` by 8 px in `render`).
+- Still open, need 5: a `placeMapLabels`-equivalent candidate generator for `./labels`, so the engine can change before the placements do; polity names from `drawPlaneRegions` have no painter, so `labelAnchors`/`labelCandidates` of 0.24 do not reach them.
+- Not adopted this round: `createPointCloud` for the world dots (the hex-cell tap must stay the primary pick, and the cloud has to be rebuilt as sectors load), one `projection` path in place of `P()` (goes with the point cloud), and `VerificationMark`/`LocatorCite` with search facets for the articles (the 24 open checks need the `ClaimLink.locator` / `NameRecord.verification` shape in scripts/articles.ts first).
