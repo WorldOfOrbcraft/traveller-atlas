@@ -22,8 +22,8 @@ async function mapInteractions(page) {
   await page.click('.map-zoom button:first-child')
   await page.waitForFunction(k => Number(document.querySelector('canvas')?.dataset.k) > k, k0, { timeout: 5000 })
   await page.fill('.search input', 'Rhylanor')
-  await page.waitForSelector('.hits li', { timeout: 10000 })
-  if (!(await page.textContent('.hits li'))?.includes('Rhylanor')) throw new Error('search does not find Rhylanor')
+  await page.waitForSelector('.hits li:not(.facets)', { timeout: 10000 })
+  if (!(await page.textContent('.hits li:not(.facets)'))?.includes('Rhylanor')) throw new Error('search does not find Rhylanor')
   await page.keyboard.press('Enter')
   await page.waitForFunction(() => location.search.includes('at=Spin-2716'), null, { timeout: 5000 })
 }
