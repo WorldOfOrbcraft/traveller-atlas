@@ -13,7 +13,8 @@ import { hexPartition } from '@dajiaohuang/orbcraft/content/hex'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { checkRegionTopology, dissolveRegions, encodeRegionLayers, regionLayerStats, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { roundingGuard } from '@dajiaohuang/orbcraft/content/repair'
-import { globalHex, latticeRing, grid, UX, UY, type Hex } from '../src/hex.ts'
+import { globalHex, latticeRing, grid, localHex, UX, UY, type Hex } from '../src/hex.ts'
+import type { RecordedRoute } from '../src/routes.ts'
 import { territoryColor } from '../src/palette.ts'
 import { buildArticles } from './articles.ts'
 
@@ -47,6 +48,7 @@ const owners = new Map<string, { hex: Hex; code: string; order: number }>() // h
 const sectors: unknown[] = []
 const capitals: [number, number, string, string, string, number][] = []
 const search: [string, string][] = []
+const routesBySector = new Map(manifest.sectors.map(s => [`${s.x},${s.y}`, [] as RecordedRoute[]]))
 const key = (h: Hex) => `${h.gx},${h.gy}`
 let total = 0, order = 0
 
@@ -78,6 +80,9 @@ for (const s of manifest.sectors) {
   const routes = (meta.Routes ?? []).map(r => {
     const a = globalHex(s.x + (r.StartOffsetX ?? 0), s.y + (r.StartOffsetY ?? 0), r.Start)
     const b = globalHex(s.x + (r.EndOffsetX ?? 0), s.y + (r.EndOffsetY ?? 0), r.End)
+    const start = localHex(a.gx, a.gy), end = localHex(b.gx, b.gy)
+    const record: RecordedRoute = [a.gx, a.gy, b.gx, b.gy, r.Allegiance ?? '', r.Type ?? '', s.abbreviation]
+    for (const position of new Set([`${start.sx},${start.sy}`, `${end.sx},${end.sy}`])) routesBySector.get(position)?.push(record)
     return [a.gx, a.gy, b.gx, b.gy, r.Allegiance ?? '', r.Type ?? ''] as const
   })
   writeFileSync(`${out}/sector/${s.abbreviation}.json`, JSON.stringify({ abbr: s.abbreviation, x: s.x, y: s.y, worlds, routes }))
@@ -87,6 +92,11 @@ for (const s of manifest.sectors) {
     source: meta.DataFile?.Source ?? '', author: meta.DataFile?.Author ?? '', publisher: meta.DataFile?.Publisher ?? '',
     products: (meta.Products ?? []).map(p => ({ title: p.Title ?? '', author: p.Author ?? '', publisher: p.Publisher ?? '' })),
   })
+}
+
+mkdirSync(`${out}/routes`, { recursive: true })
+for (const s of manifest.sectors) {
+  writeFileSync(`${out}/routes/${s.abbreviation}.json`, JSON.stringify(routesBySector.get(`${s.x},${s.y}`)))
 }
 
 // Territories: a multi-source breadth-first search over hexes inside the covered sectors.

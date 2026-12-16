@@ -1,0 +1,21 @@
+{
+  "id": "spinward-border-routes",
+  "kind": "sector",
+  "title": {
+    "en": "Routes across the Spinward Marches border",
+    "zh": "旋臂边境的跨星区航线"
+  },
+  "summary": {
+    "en": "Follow recorded M1105 routes from the Spinward Marches into Deneb, the Trojan Reach and Beyond.",
+    "zh": "沿 M1105 航线记录，从旋臂边境进入迪内布、特洛伊疆域与 Beyond 星区。"
+  },
+  "body": {
+    "en": "On the trailing edge, Deneb begins across a hex-column seam. Read Mora (Spin 3124) and Gulistan (Dene 0124) on either side of that seam. Farther coreward, the route records connect Junidy (Spin 3202) with Marz (Dene 0201), Natoko (Spin 3209) with Teh (Dene 0208), and Margesi (Spin 3212) with Fennec (Dene 0311). Farther rimward, the Deneb metadata also records a link from Inkekush (Dene 0233) to Trin (Spin 3235).\n\nAt the rimward border, follow Romar (Spin 2140) to Cyan (Troj 2102) and Dodds (Spin 2739) to Bleak (Troj 2902). In the spinward corner, a record from Beyond connects Kazar (Beyo 3001) with Raweh (Spin 0139). Some pairs appear in both sectors' metadata in opposite order. The map highlights the segment when you select either endpoint. The endpoint order is the record's order and gives no information about traffic direction or frequency.",
+    "zh": "在拖尾方向，迪内布与旋臂边境相接。莫拉（Spin 3124）和古利斯坦（Dene 0124）位于这条星区边界两侧。从这里向星核一侧看，记录还有 Junidy（Spin 3202）至 Marz（Dene 0201）、Natoko（Spin 3209）至 Teh（Dene 0208），以及 Margesi（Spin 3212）至 Fennec（Dene 0311）。靠近外缘，迪内布元数据还记录了 Inkekush（Dene 0233）至 Trin（Spin 3235）的航段。\n\n在外缘边界，可沿 Romar（Spin 2140）至 Cyan（Troj 2102）、Dodds（Spin 2739）至 Bleak（Troj 2902）两段进入特洛伊疆域。偏旋臂一角，Beyond 星区元数据中的一条航线将 Kazar（Beyo 3001）与 Raweh（Spin 0139）相连。部分航段在两边星区各有一条端点顺序相反的记录。地图上选中任一端点即可高亮航段。端点顺序只反映记录中的排列，无法据此判断通航方向或班次。"
+  },
+  "links": { "sector": "Spin" },
+  "related": ["sector-spinward-marches", "xboat-network"],
+  "sources": [
+    { "title": "Traveller Map, Second Survey M1105", "locator": "Spinward Marches, Deneb, Trojan Reach and Beyond cached sector metadata, Routes (Start, End and sector offsets); matching world names in the Hex and Name columns" }
+  ]
+}

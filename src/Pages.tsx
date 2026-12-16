@@ -5,11 +5,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { LocatorCite, VerificationMark } from '@dajiaohuang/orbcraft/react/model'
 import { sourceLocator } from './articleSource'
 import { A, useAllegiances } from './App'
-import { FETCHED, loadArticle, loadArticleIndex, loadSector, loadWorld, MILIEU, sectorAt, sectorByAbbr, SECTORS, type Article, type ArticleHead, type SectorChunk, type SectorInfo, type WorldRow } from './data'
+import { FETCHED, loadArticle, loadArticleIndex, loadRoutes, loadSector, loadWorld, MILIEU, sectorAt, sectorByAbbr, SECTORS, type Article, type ArticleHead, type SectorChunk, type SectorInfo, type WorldRow } from './data'
 import { globalHex, hexDistance, localHex } from './hex'
 import { pick, ui, type Lang } from './i18n'
 import { allegianceName, polityName } from './names'
 import { href, type Route } from './router'
+import { routeEndpoints, type RecordedRoute } from './routes'
 import { BASES, parseUwp, population, readPbg, readRemarks, TRADE, ZONES } from './uwp'
 
 export default function Pages({ lang, route }: { lang: Lang; route: Route }) {
@@ -70,22 +71,21 @@ function WorldPage({ lang, id }: { lang: Lang; id: string }) {
       if (!live) return
       setNearby(out.sort((a, b) => a.d - b.d || a.name.localeCompare(b.name)))
       const links = new Map<string, (typeof connections)[number]>()
-      const byAbbr = new Map(chunks.map(chunk => [chunk.abbr, chunk]))
-      for (const chunk of chunks) for (const [ax, ay, bx, by, allegiance, type] of chunk.routes) {
+      for (const [ax, ay, bx, by, allegiance, type, source] of await loadRoutes(w.sector.abbr)) {
         const startsHere = ax === here.gx && ay === here.gy
         if (!startsHere && (bx !== here.gx || by !== here.gy)) continue
         const [gx, gy] = startsHere ? [bx, by] : [ax, ay]
         const endpoint = localHex(gx, gy)
         const sector = sectorAt(endpoint.sx, endpoint.sy)
-        const world = sector && byAbbr.get(sector.abbr)?.worlds.find(row => row[0] === endpoint.hex)
-        links.set([gx, gy, allegiance, type, chunk.abbr].join(','), {
+        const world = sector && (await loadSector(sector.abbr)).worlds.find(row => row[0] === endpoint.hex)
+        links.set([gx, gy, allegiance, type, source].join(','), {
           name: [world?.[1], sector?.name ?? `(${endpoint.sx}, ${endpoint.sy})`, endpoint.hex].filter(Boolean).join(' · '),
           id: sector && world ? `${sector.abbr}-${endpoint.hex}` : undefined,
-          type, allegiance, source: sectorByAbbr.get(chunk.abbr)!,
+          type, allegiance, source: sectorByAbbr.get(source)!,
         })
       }
-      setConnections([...links.values()])
-    })
+      if (live) setConnections([...links.values()])
+    }).catch(console.error)
     return () => { live = false }
   }, [id, lang])
   if (data === undefined) return <StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage>
@@ -183,10 +183,44 @@ function SectorPage({ lang, abbr }: { lang: Lang; abbr: string }) {
           </table></div>
         )}
       </section>
+      <SectorRoutes key={abbr} lang={lang} sector={sector} />
       <RelatedArticles lang={lang} match={a => a.links.sector === abbr} />
       <Credits lang={lang} sector={sector} />
     </article>
   )
+}
+
+function SectorRoutes({ lang, sector }: { lang: Lang; sector: SectorInfo }) {
+  const [routes, setRoutes] = useState<RecordedRoute[]>([])
+  useEffect(() => {
+    let live = true
+    loadRoutes(sector.abbr).then(rows => { if (live) setRoutes(rows) }).catch(console.error)
+    return () => { live = false }
+  }, [sector.abbr])
+  const crossSector = routes.map(route => ({ route, endpoints: routeEndpoints(route) }))
+    .filter(({ endpoints: [a, b] }) => a.sx !== b.sx || a.sy !== b.sy)
+  if (!crossSector.length) return null
+  const zh = lang === 'zh'
+  return <section>
+    <h2>{zh ? '跨星区航线' : 'Cross-sector routes'} ({crossSector.length})</h2>
+    <p>{zh
+      ? '点选端点可在地图上查看对应六角格。距离以六角格间距计，来源指记录该航段的星区元数据。'
+      : 'Open either endpoint to find its hex on the map. Distances are measured on the hex grid. The source identifies the sector metadata that records the segment.'}</p>
+    <div className="table-wrap"><table className="worlds">
+      <thead><tr><th>{zh ? '起点' : 'Start'}</th><th>{zh ? '终点' : 'End'}</th><th>{ui('parsecs', lang)}</th><th>{zh ? '类型 / 效忠' : 'Type / allegiance'}</th><th>{ui('source', lang)}</th></tr></thead>
+      <tbody>{crossSector.map(({ route: [ax, ay, bx, by, allegiance, type, source], endpoints }, i) => <tr key={i}>
+        {endpoints.map(({ sx, sy, hex }, j) => {
+          const target = sectorAt(sx, sy)
+          return <td key={j}>{target
+            ? <A to={href(lang, { page: 'map', at: `${target.abbr}-${hex}` })}>{target.name} {hex}</A>
+            : `(${sx}, ${sy}) ${hex}`}</td>
+        })}
+        <td>{hexDistance({ gx: ax, gy: ay }, { gx: bx, gy: by })}</td>
+        <td><code>{[type, allegiance].filter(Boolean).join(' / ') || '—'}</code></td>
+        <td><A to={href(lang, { page: 'sector', abbr: source })}>{source}</A></td>
+      </tr>)}</tbody>
+    </table></div>
+  </section>
 }
 
 function PolityPage({ lang, base }: { lang: Lang; base: string }) {
