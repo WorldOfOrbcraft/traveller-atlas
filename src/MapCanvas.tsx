@@ -11,7 +11,8 @@ import { createPointCloud, fillCloudClasses } from '@dajiaohuang/orbcraft/overla
 import { defaultGestures, mountCameraView, planeCameras, tapPick } from '@dajiaohuang/orbcraft/view/interact'
 import { regionArea, regionAt, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 import { hexAt, hexPoint, latticeRing, localHex, SECTOR_H, SECTOR_W, UX, UY } from './hex'
-import { loadCapitals, loadedSector, loadSector, loadTerritory, sectorAt, SECTORS, type SectorChunk } from './data'
+import { loadCapitals, loadedSector, loadRoutes, loadSector, loadTerritory, sectorAt, SECTORS, sectorByAbbr, type SectorChunk } from './data'
+import type { RecordedRoute } from './routes'
 import type { Lang } from './i18n'
 
 export interface View { x: number; y: number; k: number }
@@ -70,7 +71,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     projection: null as GeoProjection | null,
     // The worlds of the loaded sectors in view (rebuilt when that set changes) and their dots on screen.
     dots: { key: '', items: [] as WorldDot[] }, cloud: createPointCloud<WorldDot>(),
-    selected, lang, polityNames,
+    selected, selectedRoutes: [] as RecordedRoute[], lang, polityNames,
   })
   const draw = useRef<() => void>(() => {})
   state.current.selected = selected
@@ -85,6 +86,22 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
     s.controller?.jumpTo(cameraOf(initial))
   }, [initial?.x, initial?.y, initial?.k])
   useEffect(() => { draw.current() }, [selected, lang, polityNames])
+  useEffect(() => {
+    const s = state.current
+    s.selectedRoutes = []
+    if (!selected) return
+    const [abbr, hex] = selected.split('-')
+    const sector = sectorByAbbr.get(abbr)
+    if (!sector || !hex) return
+    const gx = sector.x * SECTOR_W + Number(hex.slice(0, 2)), gy = sector.y * SECTOR_H + Number(hex.slice(2))
+    let live = true
+    loadRoutes(abbr).then(routes => {
+      if (!live) return
+      s.selectedRoutes = routes.filter(([ax, ay, bx, by]) => (ax === gx && ay === gy) || (bx === gx && by === gy))
+      draw.current()
+    }).catch(console.error)
+    return () => { live = false }
+  }, [selected])
 
   useEffect(() => {
     const canvas = canvasRef.current!
@@ -248,6 +265,14 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
           ctx.stroke()
         }
         ctx.setLineDash([])
+        ctx.strokeStyle = chart.point.selected
+        ctx.lineWidth = 2.5
+        ctx.beginPath()
+        for (const [ax, ay, bx, by] of s.selectedRoutes) {
+          ctx.moveTo(...P(...hexPoint({ gx: ax, gy: ay })))
+          ctx.lineTo(...P(...hexPoint({ gx: bx, gy: by })))
+        }
+        ctx.stroke()
       }
       if (showWorlds) {
         const r = Math.max(1.6, Math.min(6, k / 9))

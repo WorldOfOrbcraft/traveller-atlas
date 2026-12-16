@@ -3,6 +3,7 @@ import type { RegionLayer } from '@dajiaohuang/orbcraft/content'
 import sectorsData from './generated/sectors.json'
 import territoryUrl from './generated/territory.bin?url'
 import type { Text } from './i18n'
+import type { RecordedRoute } from './routes'
 
 /** hex, name, UWP, bases, remarks, zone, PBG, allegiance, stars, {Ix}, (Ex), [Cx], nobility, worlds in system. */
 export type WorldRow = [string, string, string, string, string, string, string, string, string, string, string, string, string, number]
@@ -23,6 +24,8 @@ export const sectorByAbbr = new Map(SECTORS.map(s => [s.abbr, s]))
 export const sectorAt = (x: number, y: number) => SECTORS.find(s => s.x === x && s.y === y)
 
 const once = <T>(load: () => Promise<T>) => { let p: Promise<T> | null = null; return () => (p ??= load()) }
+const routeChunks = import.meta.glob<RecordedRoute[]>('./generated/routes/*.json', { import: 'default' })
+export const loadRoutes = (abbr: string) => routeChunks[`./generated/routes/${abbr}.json`]()
 
 const chunks = import.meta.glob<SectorChunk>('./generated/sector/*.json', { import: 'default' })
 const sectorCache = new Map<string, Promise<SectorChunk>>()
