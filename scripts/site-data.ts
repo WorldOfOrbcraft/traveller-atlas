@@ -78,7 +78,7 @@ for (const s of manifest.sectors) {
   const routes = (meta.Routes ?? []).map(r => {
     const a = globalHex(s.x + (r.StartOffsetX ?? 0), s.y + (r.StartOffsetY ?? 0), r.Start)
     const b = globalHex(s.x + (r.EndOffsetX ?? 0), s.y + (r.EndOffsetY ?? 0), r.End)
-    return [a.gx, a.gy, b.gx, b.gy, r.Allegiance ?? r.Type ?? ''] as const
+    return [a.gx, a.gy, b.gx, b.gy, r.Allegiance ?? '', r.Type ?? ''] as const
   })
   writeFileSync(`${out}/sector/${s.abbreviation}.json`, JSON.stringify({ abbr: s.abbreviation, x: s.x, y: s.y, worlds, routes }))
   sectors.push({

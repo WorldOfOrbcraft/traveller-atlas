@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { usePath, useSearch } from '@dajiaohuang/orbcraft/react/shell'
+export { navigate } from '@dajiaohuang/orbcraft/react/shell'
 import type { Lang } from './i18n'
 
 export type Route =
@@ -38,27 +39,6 @@ export function href(lang: Lang, route: Route): string {
   }
 }
 
-export function navigate(to: string) {
-  history.pushState(null, '', to)
-  dispatchEvent(new PopStateEvent('popstate'))
-  scrollTo(0, 0)
-}
-
 export function useLocation() {
-  const [loc, setLoc] = useState(() => parse(location.pathname, location.search))
-  useEffect(() => {
-    const update = () => setLoc(parse(location.pathname, location.search))
-    addEventListener('popstate', update)
-    return () => removeEventListener('popstate', update)
-  }, [])
-  return loc
-}
-
-/** A click handler for internal links: plain clicks navigate in place, modified clicks open as usual. */
-export function onLink(event: React.MouseEvent<HTMLAnchorElement>) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  const a = event.currentTarget
-  if (a.origin !== location.origin) return
-  event.preventDefault()
-  navigate(a.pathname + a.search)
+  return parse(usePath(), useSearch())
 }

@@ -6,7 +6,7 @@ import type { Text } from './i18n'
 
 /** hex, name, UWP, bases, remarks, zone, PBG, allegiance, stars, {Ix}, (Ex), [Cx], nobility, worlds in system. */
 export type WorldRow = [string, string, string, string, string, string, string, string, string, string, string, string, string, number]
-export interface SectorChunk { abbr: string; x: number; y: number; worlds: WorldRow[]; routes: [number, number, number, number, string][] }
+export interface SectorChunk { abbr: string; x: number; y: number; worlds: WorldRow[]; routes: [number, number, number, number, string, string][] }
 export interface SectorInfo {
   name: string; abbr: string; x: number; y: number; worlds: number; routes: number; subsectors: string[]
   source: string; author: string; publisher: string; products: { title: string; author: string; publisher: string }[]

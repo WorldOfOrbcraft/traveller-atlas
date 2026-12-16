@@ -3,6 +3,20 @@
 What this site still writes itself because Orbcraft has no general capability for it, written as the general
 capability (not as a patch for this site). Newest first.
 
+## Orbcraft 0.27.0 (2026-12-16)
+
+- Adopted the star-chart CSS preset and tokens, shared shell/router, language switch, search combobox, zoom
+  controls, map card, route legend, swatches and loading states. The URL still owns the language and world focus.
+  The chart uses the dark star-chart drawing preset. Article colours follow the system setting.
+- The cached Second Survey records now keep route type and allegiance separately. The map distinguishes the
+  explicit Trade and J-5 types and adds the hex number and UWP to close-up world labels. World pages show
+  route endpoints and their source sectors from the local and neighbouring sector chunks. Political overlays
+  remain derived from the same claims and the geometry stays byte-identical.
+- No fantasy packs or legacy bearing adapters are used. The plane hex topology does not use spherical thin-ring
+  winding. Shared component CSS supplies the visuals, and smoke uses current classes or accessible selectors.
+- Still a source gap: published border geometry and additional worlds/routes cannot be established from the
+  cached records alone. The colour categories and hex semantics stay in this atlas.
+
 ## After adopting 0.17.0 (2026-12-11)
 
 1. **Plane camera clipping margin.** `createPlaneProjection` (and so `planeCameras(frame).project`, the projection

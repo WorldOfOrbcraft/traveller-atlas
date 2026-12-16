@@ -1,3 +1,5 @@
+import { Swatch } from '@dajiaohuang/orbcraft/react/map-ui'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 /** Every page apart from the map: worlds, sectors, polities, articles and the about page. Loaded on demand. */
 import { useEffect, useMemo, useState } from 'react'
 import { LocatorCite, VerificationMark } from '@dajiaohuang/orbcraft/react/model'
@@ -45,10 +47,11 @@ function Credits({ lang, sector }: { lang: Lang; sector: SectorInfo }) {
 function WorldPage({ lang, id }: { lang: Lang; id: string }) {
   const [data, setData] = useState<{ sector: SectorInfo; row: WorldRow; chunk: SectorChunk } | null | undefined>(undefined)
   const [nearby, setNearby] = useState<{ id: string; name: string; uwp: string; d: number }[]>([])
+  const [connections, setConnections] = useState<{ name: string; id?: string; type: string; allegiance: string; source: SectorInfo }[]>([])
   const meta = useAllegiances()
   useEffect(() => {
     let live = true
-    setData(undefined); setNearby([])
+    setData(undefined); setNearby([]); setConnections([])
     loadWorld(id).then(async w => {
       if (!live) return
       setData(w)
@@ -64,11 +67,28 @@ function WorldPage({ lang, id }: { lang: Lang; id: string }) {
         const h = globalHex(c.x, c.y, r[0]), d = hexDistance(here, h)
         if (d > 0 && d <= 2) out.push({ id: `${c.abbr}-${r[0]}`, name: r[1] || r[0], uwp: r[2], d })
       }
-      if (live) setNearby(out.sort((a, b) => a.d - b.d || a.name.localeCompare(b.name)))
+      if (!live) return
+      setNearby(out.sort((a, b) => a.d - b.d || a.name.localeCompare(b.name)))
+      const links = new Map<string, (typeof connections)[number]>()
+      const byAbbr = new Map(chunks.map(chunk => [chunk.abbr, chunk]))
+      for (const chunk of chunks) for (const [ax, ay, bx, by, allegiance, type] of chunk.routes) {
+        const startsHere = ax === here.gx && ay === here.gy
+        if (!startsHere && (bx !== here.gx || by !== here.gy)) continue
+        const [gx, gy] = startsHere ? [bx, by] : [ax, ay]
+        const endpoint = localHex(gx, gy)
+        const sector = sectorAt(endpoint.sx, endpoint.sy)
+        const world = sector && byAbbr.get(sector.abbr)?.worlds.find(row => row[0] === endpoint.hex)
+        links.set([gx, gy, allegiance, type, chunk.abbr].join(','), {
+          name: [world?.[1], sector?.name ?? `(${endpoint.sx}, ${endpoint.sy})`, endpoint.hex].filter(Boolean).join(' · '),
+          id: sector && world ? `${sector.abbr}-${endpoint.hex}` : undefined,
+          type, allegiance, source: sectorByAbbr.get(chunk.abbr)!,
+        })
+      }
+      setConnections([...links.values()])
     })
     return () => { live = false }
   }, [id, lang])
-  if (data === undefined) return <p className="loading">{ui('loading', lang)}</p>
+  if (data === undefined) return <StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage>
   if (!data) return <NotFound lang={lang} />
   const { sector, row } = data
   const [hex, name, uwp, bases, remarks, zone, pbg, code, stars, ix, ex, cx, nobility, w] = row
@@ -107,6 +127,15 @@ function WorldPage({ lang, id }: { lang: Lang; id: string }) {
         {nearby.length ? <ul className="cols">{nearby.map(n => <li key={n.id}><A to={href(lang, { page: 'world', id: n.id })}>{n.name}</A> <code>{n.uwp}</code> <span className="muted">{n.d} {ui('parsecs', lang)}</span></li>)}</ul>
           : <p className="muted">{lang === 'zh' ? '跃迁 2 以内没有其他世界。' : 'No other world within jump-2.'}</p>}
       </section>
+      {connections.length > 0 && <section>
+        <h2>{lang === 'zh' ? '已记录航线' : 'Recorded routes'}</h2>
+        <ul>{connections.map((route, i) => <li key={i}>
+          {route.id ? <A to={href(lang, { page: 'world', id: route.id })}>{route.name}</A> : route.name}
+          {route.type && <> · <code>{route.type}</code></>}
+          {route.allegiance && <> · <code>{route.allegiance}</code></>}
+          <span className="muted"> · <A to={href(lang, { page: 'sector', abbr: route.source.abbr })}>{route.source.name}</A></span>
+        </li>)}</ul>
+      </section>}
       <RelatedArticles lang={lang} match={a => a.links.world === id} />
       <Credits lang={lang} sector={sector} />
     </article>
@@ -147,7 +176,7 @@ function SectorPage({ lang, abbr }: { lang: Lang; abbr: string }) {
       </section>
       <section>
         <h2>{sub === null ? (lang === 'zh' ? '全部世界' : 'All worlds') : `${String.fromCharCode(65 + sub)} · ${sector.subsectors[sub]}`} ({shown.length})</h2>
-        {!chunk ? <p className="loading">{ui('loading', lang)}</p> : (
+        {!chunk ? <StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage> : (
           <div className="table-wrap"><table className="worlds">
             <thead><tr><th>Hex</th><th>{lang === 'zh' ? '名称' : 'Name'}</th><th>UWP</th><th>{ui('bases', lang)}</th><th>{ui('remarks', lang)}</th><th>{lang === 'zh' ? '区' : 'Zone'}</th><th>{ui('allegiance', lang)}</th></tr></thead>
             <tbody>{shown.map(w => <tr key={w[0]}><td>{w[0]}</td><td><A to={href(lang, { page: 'world', id: `${abbr}-${w[0]}` })}>{w[1] || '—'}</A></td><td><code>{w[2]}</code></td><td>{w[3]}</td><td className="small">{w[4]}</td><td>{w[5]}</td><td><code>{w[7]}</code></td></tr>)}</tbody>
@@ -162,14 +191,14 @@ function SectorPage({ lang, abbr }: { lang: Lang; abbr: string }) {
 
 function PolityPage({ lang, base }: { lang: Lang; base: string }) {
   const meta = useAllegiances()
-  if (!meta) return <p className="loading">{ui('loading', lang)}</p>
+  if (!meta) return <StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage>
   const polity = meta.polities[base]
   const members = Object.entries(meta.allegiances).filter(([, a]) => a.base === base).sort((a, b) => b[1].count - a[1].count)
   if (!polity && !members.length) return <NotFound lang={lang} />
   const name = polityName(base, polity?.name ?? members[0][1].name, lang)
   return (
     <article className="page">
-      <h1><span className="swatch big" style={{ background: polity?.color }} /> {name}</h1>
+      <h1>{polity && <Swatch item={{ color: polity.color }} />} {name}</h1>
       {polity && <p>{lang === 'zh' ? `本图覆盖范围内共 ${polity.worlds} 个成员世界。` : `${polity.worlds} member worlds within the area this atlas covers.`}</p>}
       <section>
         <h2>{ui('members', lang)}</h2>
@@ -208,7 +237,7 @@ function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
   const [article, setArticle] = useState<Article | null | undefined>(undefined)
   const list = useArticles()
   useEffect(() => { setArticle(undefined); loadArticle(id).then(a => { setArticle(a); if (a) document.title = `${pick(a.title, lang)} · ${ui('title', lang)}` }) }, [id, lang])
-  if (article === undefined) return <p className="loading">{ui('loading', lang)}</p>
+  if (article === undefined) return <StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage>
   if (!article) return <NotFound lang={lang} />
   const other = lang === 'zh' ? 'en' : 'zh'
   return (
