@@ -1,3 +1,5 @@
+import { ZoomControls } from '@dajiaohuang/orbcraft/react/map-ui'
+import { mergeTheme, themeFor } from '@dajiaohuang/orbcraft/themes'
 import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
 /** The map of charted space: territories (Orbcraft region layers drawn with drawPlaneRegions), the sector and
  *  subsector grid, routes and worlds, on a plane frame in parsecs. Sector chunks load as the view reaches them. */
@@ -33,6 +35,13 @@ export const worldView = (id: string, k = 42): View | null => {
   return { x, y, k }
 }
 
+const chart = mergeTheme(themeFor('starChart', 'dark'), {
+  background: '#080b10',
+  region: { stroke: { stroke: '#0b0f14' }, group: { stroke: '#d8c9a4aa', width: 1.4 } },
+  graticule: { stroke: '#7f93a866' },
+  point: { fill: '#e9e2d0', selected: '#ffd36b' },
+  label: { place: { fill: '#d6dde6', halo: '#05070acc', haloWidth: 3 } },
+})
 const ZONE = { A: '#e0a526', R: '#d9483b' } as Record<string, string>
 
 /** The camera of Orbcraft's plane frames: x and y in parsecs, k = 2^zoom pixels per parsec (unitWidth 256). The camera
@@ -124,7 +133,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       const k = view.k
       // Everything is placed with the camera's projection (parsecs to CSS pixels), as the territories are.
       const P = (x: number, y: number) => projection([x, y]) as [number, number]
-      ctx.fillStyle = '#080b10'
+      ctx.fillStyle = chart.background
       ctx.fillRect(0, 0, width, height)
       const { out: sectors, gx0, gx1, gy0, gy1 } = visibleSectors(view)
 
@@ -132,10 +141,10 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       if (s.territory) {
         const layer = k < 7 ? s.territory.polities : s.territory.allegiances
         drawPlaneRegions(ctx, projection, layer, {
-          fill: r => String(r.attributes?.color ?? '#556'), fillOpacity: k < 7 ? 0.42 : 0.3, stroke: '#0b0f14', strokeWidth: k < 7 ? 0.6 : 1,
+          fill: r => String(r.attributes?.color ?? '#556'), fillOpacity: k < 7 ? 0.42 : 0.3, stroke: chart.region.stroke.stroke, strokeWidth: k < 7 ? 0.6 : 1,
         })
         // Polity outlines over the allegiance fills.
-        if (k >= 7) drawPlaneRegions(ctx, projection, s.territory.polities, { fill: () => null, stroke: '#d8c9a4aa', strokeWidth: 1.4 })
+        if (k >= 7) drawPlaneRegions(ctx, projection, s.territory.polities, { fill: () => null, stroke: chart.region.group.stroke, strokeWidth: chart.region.group.width })
       }
 
       // Hex grid when hexes are large.
@@ -154,7 +163,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         const [x0, y0] = P(colX(sec.x * SECTOR_W), rowY(sec.y * SECTOR_H)), [x1, y1] = P(colX((sec.x + 1) * SECTOR_W), rowY((sec.y + 1) * SECTOR_H))
         ctx.rect(x0, y0, x1 - x0, y1 - y0)
       }
-      ctx.strokeStyle = '#7f93a866'; ctx.lineWidth = 1; ctx.stroke()
+      ctx.strokeStyle = chart.graticule.stroke; ctx.lineWidth = 1; ctx.stroke()
       if (k >= 5) {
         ctx.beginPath()
         for (const sec of sectors) for (let i = 1; i < 4; i++) {
@@ -193,8 +202,8 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
       // tried (mapLabelCandidates with MAP_LABEL_LAYOUT's gaps); the first 400 names within reach, in this order.
       const labels = createMapLabels<{ color: string }>()
       let named = 0
-      const addName = (id: string, x: number, y: number, text: string, color: string, font: string) => {
-        if (x > -100 && x < width + 100 && named++ < 400) labels.point(x, y, ctx.measureText(text).width, MAP_LABEL_HEIGHT, text, { id, font, candidates: mapLabelCandidates, source: { color } })
+      const addName = (id: string, x: number, y: number, text: string, color: string, font: string, priority = 0) => {
+        if (x > -100 && x < width + 100 && named++ < 400) labels.point(x, y, ctx.measureText(text).width, MAP_LABEL_HEIGHT, text, { id, font, priority, candidates: mapLabelCandidates, source: { color } })
       }
       // Polity names when zoomed out: area names (addAreaLabels), each at its polity's anchors (the pole of its largest
       // part, its centre, its next parts) with shifted copies, then smaller or moved before it is left out; the room a
@@ -220,14 +229,25 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         else loadSector(sec.abbr).then(schedule, console.error)
       }
       if (k >= 12) {
-        ctx.lineWidth = Math.max(1, k / 18); ctx.strokeStyle = '#4fb3a2aa'
-        ctx.beginPath()
-        for (const chunk of chunks) for (const [ax, ay, bx, by] of chunk.routes) {
-          const [x1, y1] = hexPoint({ gx: ax, gy: ay }), [x2, y2] = hexPoint({ gx: bx, gy: by })
-          const [p1, q1] = P(x1, y1), [p2, q2] = P(x2, y2)
-          ctx.moveTo(p1, q1); ctx.lineTo(p2, q2)
+        // Type is explicit in the cached metadata; missing types use the generic route stroke.
+        const routeStyles = [
+          { type: '', stroke: '#4fb3a2aa', dash: [] },
+          { type: 'Trade', stroke: '#9bdac5cc', dash: [4, 3] },
+          { type: 'J-5', stroke: '#cfb3ffcc', dash: [9, 4] },
+        ]
+        ctx.lineWidth = Math.max(1, Math.min(3, k / 18))
+        for (const { type, stroke, dash } of routeStyles) {
+          ctx.strokeStyle = stroke
+          ctx.setLineDash(dash)
+          ctx.beginPath()
+          for (const chunk of chunks) for (const [ax, ay, bx, by, , recordedType] of chunk.routes) {
+            if (type ? recordedType !== type : recordedType === 'Trade' || recordedType === 'J-5') continue
+            const [p1, q1] = P(...hexPoint({ gx: ax, gy: ay })), [p2, q2] = P(...hexPoint({ gx: bx, gy: by }))
+            ctx.moveTo(p1, q1); ctx.lineTo(p2, q2)
+          }
+          ctx.stroke()
         }
-        ctx.stroke()
+        ctx.setLineDash([])
       }
       if (showWorlds) {
         const r = Math.max(1.6, Math.min(6, k / 9))
@@ -239,20 +259,22 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         // Orbcraft's point cloud: the worlds in view projected once, filled by class (wet and dry), picked by distance.
         const cloud = s.cloud
         cloud.update(s.dots.items, { width, height, padding: 20, project: d => P(d.x, d.y) })
-        fillCloudClasses(ctx, cloud, r, { by: d => d.water, style: water => water ? '#6fb7ff' : '#e9e2d0', keepOrder: true })
+        fillCloudClasses(ctx, cloud, r, { by: d => d.water, style: water => water ? '#6fb7ff' : chart.point.fill, keepOrder: true })
         const xy = cloud.screen
+        if (k >= 70) for (const i of cloud.visible) labels.marker(xy[2 * i], xy[2 * i + 1], r + 1)
         for (const i of cloud.visible) {
           const d = s.dots.items[i], px = xy[2 * i], py = xy[2 * i + 1]
           if (ZONE[d.zone] && k >= 20) { ctx.strokeStyle = ZONE[d.zone]; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke() }
-          if (k >= 28) {
+          if (k >= 20 && (d.capital || k >= 28)) {
             ctx.font = `${d.capital ? '600 ' : ''}${Math.min(13, 9 + k / 20)}px system-ui, sans-serif`
-            const text = k >= 70 ? `${d.name} ${d.uwp}` : d.name
-            if (text) addName(d.id, px, py + r + 1, text, d.capital ? '#ffe3a3' : '#d6dde6', ctx.font)
+            const hex = d.id.slice(-4)
+            const text = k >= 70 ? [hex, d.name, d.uwp].filter(Boolean).join(' · ') : d.name
+            if (text) addName(d.id, px, py + r + 1, text, d.capital ? '#ffe3a3' : chart.label.place.fill, ctx.font, d.id === s.selected ? 2 : Number(d.capital))
           }
         }
       } else s.cloud.update([], { width, height, project: () => null })
       // Capitals and populous worlds between the two scales.
-      if (s.capitals && k >= 3 && k < 28) {
+      if (s.capitals && k >= 3 && k < 20) {
         const min = k < 6 ? 2 : k < 12 ? 1 : 0
         for (const [gx, gy, name, abbr, hex, rank] of s.capitals) {
           if (rank < min) continue
@@ -261,7 +283,7 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
           if (px < 0 || py < 0 || px > width || py > height) continue
           ctx.font = `${rank >= 2 ? '600 ' : ''}11px system-ui, sans-serif`
           if (!showWorlds) { ctx.fillStyle = rank === 3 ? '#ffd36b' : '#f0e6d2'; ctx.beginPath(); ctx.arc(px, py, rank >= 2 ? 2.6 : 1.8, 0, Math.PI * 2); ctx.fill() }
-          addName(`${abbr}-${hex}`, px, py + 3, name, rank >= 2 ? '#ffe3a3' : '#d6dde6', ctx.font)
+          addName(`${abbr}-${hex}`, px, py + 3, name, rank >= 2 ? '#ffe3a3' : chart.label.place.fill, ctx.font)
         }
       }
 
@@ -270,18 +292,18 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
         const v = worldView(s.selected)
         if (v) {
           const [px, py] = P(v.x, v.y)
-          ctx.strokeStyle = '#ffd36b'; ctx.lineWidth = 2
+          ctx.strokeStyle = chart.point.selected; ctx.lineWidth = 2
           ctx.beginPath(); ctx.arc(px, py, Math.max(7, k / 3), 0, Math.PI * 2); ctx.stroke()
         }
       }
 
-      const placed = labels.layout({ ...MAP_LABEL_LAYOUT, width, height, keepOut: [[width - 52, 0, width, 110]] })
+      const placed = labels.layout({ ...MAP_LABEL_LAYOUT, width, height, keepOut: [[width - 62, 0, width, 110]] })
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'
       for (const label of placed) {
-        if (label.request.kind === 'region') { drawMapLabel(ctx, label, { fill: label.request.data!.source!.color, halo: '#05070acc', haloWidth: 3 }); continue }
+        if (label.request.kind === 'region') { drawMapLabel(ctx, label, { fill: label.request.data!.source!.color, halo: chart.label.place.halo, haloWidth: chart.label.place.haloWidth }); continue }
         const { text, font } = label.request.data!, [left, top] = label.box
         ctx.font = font!
-        ctx.lineWidth = 3; ctx.strokeStyle = '#05070acc'; ctx.strokeText(text, left, top + 4)
+        ctx.lineWidth = chart.label.place.haloWidth; ctx.strokeStyle = chart.label.place.halo; ctx.strokeText(text, left, top + 4)
         ctx.fillStyle = label.request.data!.source!.color; ctx.fillText(text, left, top + 4)
       }
       canvas.dataset.k = k.toFixed(2)
@@ -321,14 +343,12 @@ export default function MapCanvas({ lang, view: initial, selected, onPick, polit
   }, [])
 
   const onPickRef = useRef(onPick); onPickRef.current = onPick
-  const zoom = (f: number) => state.current.controller?.zoomBy(Math.log2(f), [state.current.width / 2, state.current.height / 2])
+  const zoom = { zoomBy: (delta: number) => state.current.controller?.zoomBy(delta, [state.current.width / 2, state.current.height / 2]) }
   return (
     <div className="map-wrap">
       <canvas ref={canvasRef} className="map-canvas" tabIndex={0} aria-label={lang === 'zh' ? '星图' : 'Star map'} />
-      <div className="map-zoom">
-        <button type="button" onClick={() => zoom(1.5)} aria-label="Zoom in">+</button>
-        <button type="button" onClick={() => zoom(1 / 1.5)} aria-label="Zoom out">−</button>
-      </div>
+      <ZoomControls controller={zoom} step={Math.log2(1.5)} orientation="vertical" className="map-zoom"
+        labels={lang === 'zh' ? { group: '缩放', in: '放大', out: '缩小' } : undefined} />
     </div>
   )
 }

@@ -1,16 +1,18 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { LanguageToggle, Link, SiteShell } from '@dajiaohuang/orbcraft/react/shell'
+import { Legend, MapCard, Swatch } from '@dajiaohuang/orbcraft/react/map-ui'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
+import { lazy, useEffect, useMemo, useState } from 'react'
 import MapCanvas, { worldView, type MapPick, type View } from './MapCanvas'
 import { loadAllegiances, loadWorld, sectorByAbbr, type Allegiance, type Polity, type WorldRow } from './data'
 import { pick, ui, type Lang } from './i18n'
 import { allegianceName, polityName } from './names'
-import { href, navigate, onLink, useLocation, type Route } from './router'
+import { href, navigate, useLocation, type Route } from './router'
 import Search from './Search'
 
 const Pages = lazy(() => import('./Pages'))
 
-export function A({ to, children, className }: { to: string; children: React.ReactNode; className?: string }) {
-  return <a href={to} onClick={onLink} className={className}>{children}</a>
-}
+export { Link as A } from '@dajiaohuang/orbcraft/react/shell'
+const A = Link
 
 export function useAllegiances() {
   const [data, setData] = useState<{ allegiances: Record<string, Allegiance>; polities: Record<string, Polity> } | null>(null)
@@ -22,28 +24,24 @@ export default function App() {
   const { lang, route } = useLocation()
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
-    if (!/^\/(zh|en)(\/|$)/.test(location.pathname)) history.replaceState(null, '', href(lang, route))
+    const root = document.documentElement
+    root.classList.toggle('map', route.page === 'map')
+    if (route.page === 'map') root.dataset.ocTheme = 'dark'
+    else delete root.dataset.ocTheme
+    if (!/^\/(zh|en)(\/|$)/.test(location.pathname)) navigate(href(lang, route), { replace: true })
   }, [lang, route])
-  const other: Lang = lang === 'zh' ? 'en' : 'zh'
   const nav: [Route, string][] = [[{ page: 'map' }, ui('map', lang)], [{ page: 'articles' }, ui('articles', lang)], [{ page: 'about' }, ui('about', lang)]]
   return (
-    <div className={`app page-${route.page}`}>
-      <header className="top">
-        <A to={href(lang, { page: 'map' })} className="brand">{ui('title', lang)}</A>
-        <nav>{nav.map(([r, label]) => <A key={r.page} to={href(lang, r)} className={route.page === r.page ? 'on' : ''}>{label}</A>)}</nav>
-        <Search lang={lang} />
-        <a className="lang" href={href(other, route)} onClick={onLink} hrefLang={other}>{ui('language', lang)}</a>
-      </header>
-      <main>
-        {route.page === 'map' ? <MapPage lang={lang} at={route.at} /> : (
-          <Suspense fallback={<p className="loading">{ui('loading', lang)}</p>}><Pages lang={lang} route={route} /></Suspense>
-        )}
-      </main>
-      <footer className="notice">
-        <p>{ui('disclaimer', lang)}</p>
-        <p>{ui('dataNote', lang)} <A to={href(lang, { page: 'about' })}>{ui('about', lang)}</A></p>
-      </footer>
-    </div>
+    <SiteShell className={`app page-${route.page}`} layout="wide" brand={ui('title', lang)}
+      home={href(lang, { page: 'map' })} search={<Search lang={lang} />}
+      nav={nav.map(([entry, label]) => ({ to: href(lang, entry), label, match: () => route.page === entry.page }))}
+      language={<LanguageToggle languages={[{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }]}
+        value={lang} onChange={next => navigate(href(next, route))} />}
+      labels={{ skip: lang === 'zh' ? '跳至正文' : 'Skip to content', navigation: lang === 'zh' ? '主导航' : 'Main' }}
+      fallback={<StateMessage kind="loading" language={lang}>{ui('loading', lang)}</StateMessage>}
+      notice={<><p>{ui('disclaimer', lang)}</p><p>{ui('dataNote', lang)} <A to={href(lang, { page: 'about' })}>{ui('about', lang)}</A></p></>}>
+      {route.page === 'map' ? <MapPage lang={lang} at={route.at} /> : <Pages lang={lang} route={route} />}
+    </SiteShell>
   )
 }
 
@@ -67,7 +65,9 @@ function MapPage({ lang, at }: { lang: Lang; at?: string }) {
     <div className="map-page">
       <MapCanvas lang={lang} view={target} selected={selected} polityNames={names}
         onPick={p => { setPicked(p); if (at) history.replaceState(null, '', href(lang, { page: 'map' })) }} />
-      <aside className={`panel ${panelOpen ? 'open' : ''}`} aria-live="polite">
+      <aside className="panel" aria-live="polite">
+        <MapCard static onClose={panelOpen ? () => { setPicked(null); if (at) navigate(href(lang, { page: 'map' }), { replace: true }) } : undefined}
+          closeLabel={lang === 'zh' ? '关闭' : 'Close'}>
         {!panelOpen && <p className="hint">{ui('zoomHint', lang)}</p>}
         {world && (
           <section>
@@ -85,14 +85,20 @@ function MapPage({ lang, at }: { lang: Lang; at?: string }) {
         )}
         {(code || base) && meta && (
           <section className="polity-box">
-            {base && meta.polities[base] && <p><span className="swatch" style={{ background: meta.polities[base].color }} />
+            {base && meta.polities[base] && <p><Swatch item={{ color: meta.polities[base].color }} />
               <A to={href(lang, { page: 'polity', base })}>{names[base]}</A></p>}
             {code && meta.allegiances[code] && <p className="small">{ui('allegiance', lang)}: {allegianceName(meta.allegiances[code].name, lang)} <code>{code}</code></p>}
           </section>
         )}
         {picked?.sector && <p className="small"><A to={href(lang, { page: 'sector', abbr: picked.sector })}>{lang === 'zh' ? '星区：' : 'Sector: '}{sectorByAbbr.get(picked.sector)?.name}</A></p>}
-        {panelOpen && <button type="button" className="close" onClick={() => setPicked(null)} aria-label="Close">×</button>}
+
+        {panelOpen && <Legend label={lang === 'zh' ? '航线图例' : 'Route legend'} items={[
+          { kind: 'line', color: '#4fb3a2', label: lang === 'zh' ? '航线' : 'Route' },
+          { kind: 'line', color: '#9bdac5', dash: '4 3', label: 'Trade' },
+          { kind: 'line', color: '#cfb3ff', dash: '9 4', label: 'J-5' },
+        ]} />}
         <p className="small muted">{ui('territoryNote', lang)}</p>
+        </MapCard>
       </aside>
     </div>
   )

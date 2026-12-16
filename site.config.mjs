@@ -22,8 +22,8 @@ async function mapInteractions(page) {
   await page.click('.map-zoom button:first-child')
   await page.waitForFunction(k => Number(document.querySelector('canvas')?.dataset.k) > k, k0, { timeout: 5000 })
   await page.fill('.search input', 'Rhylanor')
-  await page.waitForSelector('.hits li:not(.facets)', { timeout: 10000 })
-  if (!(await page.textContent('.hits li:not(.facets)'))?.includes('Rhylanor')) throw new Error('search does not find Rhylanor')
+  await page.waitForSelector('.oc-search-hit', { timeout: 10000 })
+  if (!(await page.textContent('.oc-search-hit'))?.includes('Rhylanor')) throw new Error('search does not find Rhylanor')
   await page.keyboard.press('Enter')
   await page.waitForFunction(() => location.search.includes('at=Spin-2716'), null, { timeout: 5000 })
 }
@@ -40,7 +40,7 @@ export default defineSite({
     routes: [
       { path: '/zh/', mark: 'map-drawn', canvas: true, act: async page => { if (!page.url().endsWith('/zh/')) throw new Error(`root moved to ${page.url()}`) } },
       { path: '/en/?at=Spin-1910', name: 'regina', canvas: true, act: mapInteractions },
-      { path: '/en/world/Spin-1910', act: page => text(page, 'A788899-C') },
+      { path: '/en/world/Spin-1910', act: async page => { await text(page, 'A788899-C'); await text(page, 'Recorded routes') } },
       { path: '/zh/world/Core-2118', act: page => text(page, '星港') },
       { path: '/zh/sector/Spin', act: page => text(page, 'Regina') },
       { path: '/en/polity/Im', act: page => text(page, 'Domain of Deneb') },
