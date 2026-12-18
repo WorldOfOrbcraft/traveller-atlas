@@ -18,7 +18,7 @@
     "check": "bun run build && bun run test && orbcraft-site precompress && bun run perf:size && orbcraft-site check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.27.0.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.29.0.tgz",
     "d3-geo": "3.1.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
