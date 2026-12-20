@@ -1,5 +1,6 @@
 import { Swatch } from '@dajiaohuang/orbcraft/react/map-ui'
 import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
+import { Breadcrumbs } from '@dajiaohuang/orbcraft/react/shell'
 /** Every page apart from the map: worlds, sectors, polities, articles and the about page. Loaded on demand. */
 import { useEffect, useMemo, useState } from 'react'
 import { LocatorCite, VerificationMark } from '@dajiaohuang/orbcraft/react/model'
@@ -103,7 +104,7 @@ function WorldPage({ lang, id }: { lang: Lang; id: string }) {
     ['population', profile.population], ['government', profile.government], ['law', profile.law], ['tech', profile.tech]] as const) : []
   return (
     <article className="page">
-      <p className="crumbs"><A to={href(lang, { page: 'sector', abbr: sector.abbr })}>{sector.name}</A> / {subName || sub} / {hex}</p>
+      <Breadcrumbs className="crumbs" separator="/" label={lang === 'zh' ? '路径' : 'Breadcrumb'} items={[{ label: sector.name, href: href(lang, { page: 'sector', abbr: sector.abbr }) }, { label: subName || sub }, { label: hex }]} />
       <h1>{name || hex} <code className="uwp">{uwp}</code></h1>
       <p><A to={href(lang, { page: 'map', at: id })}>{ui('openMap', lang)} →</A></p>
       <section>
@@ -276,7 +277,7 @@ function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
   const other = lang === 'zh' ? 'en' : 'zh'
   return (
     <article className="page article">
-      <p className="crumbs"><A to={href(lang, { page: 'articles' })}>{ui('articles', lang)}</A></p>
+      <Breadcrumbs className="crumbs" label={lang === 'zh' ? '路径' : 'Breadcrumb'} items={[{ label: ui('articles', lang), href: href(lang, { page: 'articles' }) }]} />
       <h1>{pick(article.title, lang)} <span className="muted small">{article.title[other]}</span></h1>
       <p className="lead">{pick(article.summary, lang)}</p>
       {pick(article.body, lang).split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>)}

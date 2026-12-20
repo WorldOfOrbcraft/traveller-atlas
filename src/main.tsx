@@ -5,6 +5,7 @@ import '@dajiaohuang/orbcraft/styles/tokens.css'
 import '@dajiaohuang/orbcraft/styles/base.css'
 import '@dajiaohuang/orbcraft/styles/components.css'
 import '@dajiaohuang/orbcraft/styles/ui.css'
+import '@dajiaohuang/orbcraft/styles/kit.css'
 import '@dajiaohuang/orbcraft/styles/themes/star-chart.css'
 import './style.css'
 
